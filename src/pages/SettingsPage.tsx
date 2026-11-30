@@ -3,6 +3,37 @@ import { db, getSettings, saveSettings, type Settings } from '../db'
 
 const BACKUP_VERSION = 1
 
+const APP_URL = location.href.split('#')[0]
+
+/** A daily repeating calendar event with an alert: the phone's calendar sends the notification. */
+function reminderIcs(time: string) {
+  const [h, m] = time.split(':')
+  const d = new Date()
+  const ymd = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`
+  const ics = [
+    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Hangul Daily//EN', 'BEGIN:VEVENT',
+    `UID:hangul-daily-${Date.now()}@local`, `DTSTAMP:${ymd}T000000`, `DTSTART:${ymd}T${h}${m}00`, 'DURATION:PT15M',
+    'RRULE:FREQ=DAILY', 'SUMMARY:한국어 · Korean study (10–15 min)', `DESCRIPTION:Open Hangul Daily: ${APP_URL}`, `URL:${APP_URL}`,
+    'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:Time for Korean! Even 10 minutes counts.', 'TRIGGER:PT0M', 'END:VALARM',
+    'END:VEVENT', 'END:VCALENDAR',
+  ].join(String.fromCharCode(13, 10))
+  const a = document.createElement('a')
+  a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }))
+  a.download = 'hangul-daily-reminder.ics'
+  a.click()
+}
+
+function googleCalendarLink(time: string) {
+  const [h, m] = time.split(':').map(Number)
+  const d = new Date()
+  const p = (n: number) => String(n).padStart(2, '0')
+  const start = `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}T${p(h)}${p(m)}00`
+  const endD = new Date(d.getFullYear(), d.getMonth(), d.getDate(), h, m + 15)
+  const end = `${endD.getFullYear()}${p(endD.getMonth() + 1)}${p(endD.getDate())}T${p(endD.getHours())}${p(endD.getMinutes())}00`
+  const q = new URLSearchParams({ action: 'TEMPLATE', text: '한국어 · Korean study (10–15 min)', details: `Open Hangul Daily: ${APP_URL}`, dates: `${start}/${end}`, recur: 'RRULE:FREQ=DAILY' })
+  return `https://calendar.google.com/calendar/render?${q}`
+}
+
 async function exportBackup() {
   const data = {
     app: 'hangul-daily',
@@ -92,6 +123,18 @@ export function SettingsPage() {
           <span>Study time</span>
           <input className="input" type="time" value={s.reminderTime} onChange={(e) => update({ reminderTime: e.target.value })} />
         </label>
+        <p>
+          <strong>Daily notification:</strong> the app can't send notifications by itself without a server, so it uses your phone's calendar: a 15-minute event every day at this time, with an alert and a link to the app.
+        </p>
+        <div className="row gap wrap">
+          <a className="btn primary" href={googleCalendarLink(s.reminderTime)} target="_blank" rel="noreferrer">
+            Add to Google Calendar
+          </a>
+          <button className="btn" onClick={() => reminderIcs(s.reminderTime)}>
+            Download for iPhone / other calendars (.ics)
+          </button>
+        </div>
+        <p className="muted small">Changed the time? Delete the old event in your calendar and add it again.</p>
         <p className="muted small">
           Tie it to something you already do every morning ("after my coffee, I open Hangul Daily"). To have Windows open the app automatically at this time, paste this into PowerShell once:
         </p>

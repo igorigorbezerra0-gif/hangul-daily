@@ -33,7 +33,7 @@ export function Placement({ go }: { go: (r: string) => void }) {
   const doneItems = SECTIONS.slice(0, pos.s).reduce((a, s) => a + s.items.length, 0) + pos.i
 
   useEffect(() => {
-    if (phase === 'test' && sec?.id === 'listening' && item) setTimeout(() => speak(item.q, { voice: 'random' }), 200)
+    if (phase === 'test' && item && (sec?.id === 'listening' || item.audio)) setTimeout(() => speak(item.audio ?? item.q, { voice: 'random' }), 200)
   }, [phase, sec?.id, item])
 
   const finish = useCallback(async (ans: Record<string, Outcome[]>) => {
@@ -78,7 +78,7 @@ export function Placement({ go }: { go: (r: string) => void }) {
     const onKey = (e: KeyboardEvent) => {
       const n = Number(e.key)
       if (n >= 1 && n <= options.length) choose(options[n - 1])
-      else if (e.key === 'r' && item && sec.id === 'listening') speak(item.q, { voice: 'random' })
+      else if (e.key === 'r' && item && (sec.id === 'listening' || item.audio)) speak(item.audio ?? item.q, { voice: 'random' })
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
@@ -127,7 +127,16 @@ export function Placement({ go }: { go: (r: string) => void }) {
       </div>
       <div className="flashcard">
         <p className="muted">{sec.desc}</p>
-        {sec.id === 'listening' ? (
+        {item.audio ? (
+          <>
+            <p>
+              <strong>{item.q}</strong>
+            </p>
+            <button className="btn big" onClick={() => speak(item.audio!, { voice: 'random' })}>
+              🔊 Play <span className="kbd">R</span>
+            </button>
+          </>
+        ) : sec.id === 'listening' ? (
           <button className="btn big" onClick={() => speak(item.q, { voice: 'random' })}>
             🔊 Play <span className="kbd">R</span>
           </button>
@@ -193,13 +202,17 @@ function Result({ r, history, go }: { r: PlacementResult; history: PlacementResu
     }),
   ]
 
-  const recs: string[] = []
-  if (pct(h.right, h.total) < 85) recs.push('Hangul is not solid yet: keep the Hangul deck on and do 5 minutes of listening drills per day.')
-  else recs.push('Hangul is solid. Use the fast-track below so you don’t waste reviews on letters.')
-  if (r.vocabEstimate < 800) recs.push('Vocabulary is the main gap. Keep the core decks at 8–10 new words/day; it is the fastest lever for every skill.')
-  if (r.weakGrammar.length) recs.push(`Grammar lessons will start from: ${r.weakGrammar.slice(0, 4).join(', ')}.`)
+  const recs: { t: string; href?: string; label?: string }[] = []
+  if (pct(h.right, h.total) < 85)
+    recs.push({ t: 'Hangul and sound rules are your weakest part. Your path starts there: read the Hangul lesson once (letters, batchim, the 8 sound rules), then the Hangul units drill it with audio.', href: '#/hangul', label: 'Open the Hangul lesson' })
+  else recs.push({ t: 'Hangul is solid. Use the fast-track below so you don’t waste reviews on letters.' })
+  recs.push({
+    t: `Vocabulary: you recognized words at a level of ~${r.vocabEstimate}. Multiple choice overestimates (recognizing ≠ remembering), so the app doesn't count these as learned. Each unit starts with a quick check: words you really know are skipped, the rest you learn.`,
+  })
+  if (r.weakGrammar.length) recs.push({ t: `Grammar to fix first: ${r.weakGrammar.slice(0, 4).join(', ')}. These lessons are in your path, in order.` })
   const l = r.sections.listening
-  if (pct(l.right, l.total) < pct(r.sections.reading.right, r.sections.reading.total)) recs.push('Your listening is behind your reading: play every sentence out loud during reviews and shadow it.')
+  if (pct(l.right, l.total) < pct(r.sections.reading.right, r.sections.reading.total))
+    recs.push({ t: 'Your listening is behind your reading: use the Speak page and shadow each sentence (listen → repeat at the same speed).', href: '#/speak', label: 'Speaking practice' })
 
   return (
     <div className="page">
@@ -225,8 +238,15 @@ function Result({ r, history, go }: { r: PlacementResult; history: PlacementResu
       <div className="card">
         <h3>What this means for your plan</h3>
         <ul>
-          {recs.map((t) => (
-            <li key={t}>{t}</li>
+          {recs.map((x) => (
+            <li key={x.t}>
+              {x.t}{' '}
+              {x.href && (
+                <a className="chip" href={x.href}>
+                  {x.label} →
+                </a>
+              )}
+            </li>
           ))}
         </ul>
         {(canFastLetters || canFastRules) && (

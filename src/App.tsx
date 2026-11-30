@@ -12,6 +12,7 @@ import { Check } from './pages/Check'
 import { Path } from './pages/Path'
 import { Grammar } from './pages/Grammar'
 import { Reader, ReaderList } from './pages/Reader'
+import { Speak } from './pages/Speak'
 import { nextStep, stepRoute } from './progress'
 
 const NAV = [
@@ -19,8 +20,8 @@ const NAV = [
   { r: '#/path', icon: '🗺️', label: 'Path' },
   { r: '#/review', icon: '🃏', label: 'Review' },
   { r: '#/read', icon: '📖', label: 'Read' },
-  { r: '#/drills', icon: '👂', label: 'Drills' },
-  { r: '#/settings', icon: '⚙', label: 'Settings' },
+  { r: '#/speak', icon: '🎤', label: 'Speak' },
+  { r: '#/hangul', icon: '한', label: 'Hangul' },
 ]
 
 /** Computes the next study step and jumps to it. */
@@ -71,6 +72,7 @@ export function App() {
   else if (seg0 === 'read') page = seg1 ? <Reader id={seg1} go={go} /> : <ReaderList go={go} />
   else switch (route) {
     case '#/path': page = <Path go={go} />; break
+    case '#/speak': page = <Speak go={go} />; break
     case '#/review': page = <Review go={go} />; break
     case '#/hangul': page = <HangulLesson go={go} />; break
     case '#/drills': page = <Drills />; break
@@ -84,6 +86,7 @@ export function App() {
     <div className="app">
       <header className="topbar">
         <a className="brand" href="#/">한 Hangul Daily</a>
+        <a className="gear" href="#/settings" aria-label="Settings" title="Settings">⚙</a>
         <nav className="topnav">
           {NAV.map((n) => (
             <a key={n.r} href={n.r} className={route === n.r || (n.r === '#/' && !NAV.some((x) => x.r === route)) ? 'on' : ''}>

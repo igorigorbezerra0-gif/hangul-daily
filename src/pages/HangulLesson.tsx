@@ -1,5 +1,6 @@
 import lesson from '../../content/hangul.json'
 import { Ko, KoText, PlayBtn } from '../components/Ko'
+import { HangulTabs } from '../components/HangulTabs'
 
 interface Section {
   id: string
@@ -15,6 +16,7 @@ export function HangulLesson({ go }: { go: (r: string) => void }) {
   const sections = lesson.sections as Section[]
   return (
     <div className="page lesson">
+      <HangulTabs on="lesson" />
       <h1>{lesson.title}</h1>
       <p className="muted">{lesson.note}</p>
       <nav className="toc">

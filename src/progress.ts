@@ -116,6 +116,7 @@ export type Step =
   | { kind: 'learn'; unit: UnitInfo; count: number }
   | { kind: 'grammar'; unit: UnitInfo }
   | { kind: 'read'; textId: string; title: string }
+  | { kind: 'speak' }
   | { kind: 'check'; unit: UnitInfo }
   | { kind: 'wait'; unit?: UnitInfo; level?: LevelInfo; at: number; reason: string }
   | { kind: 'exam'; level: LevelInfo }
@@ -179,6 +180,10 @@ export async function nextStep(opts: { extra?: boolean } = {}): Promise<Step> {
     const reads = await getReads()
     const t = readingData.texts.find((x) => !reads[x.id] && isTextUnlocked(x.after, ov))
     if (t) return { kind: 'read', textId: t.id, title: t.title }
+    // and speak a little every day once there are sentences to say
+    const spoke = (await db.kv.get('speakDay'))?.value === today()
+    const learned = await db.cards.filter((c) => !!c.srs && c.dir === 'recog' && !c.noteId.startsWith('h')).count()
+    if (!spoke && learned >= 5) return { kind: 'speak' }
   }
   return s
 }
@@ -204,6 +209,7 @@ export function stepRoute(s: Step): string {
     case 'learn': return `#/learn/${s.unit.unit.id}`
     case 'grammar': return `#/grammar/${s.unit.unit.id}`
     case 'read': return `#/read/${s.textId}`
+    case 'speak': return '#/speak'
     case 'check': return `#/check/unit/${s.unit.unit.id}`
     case 'exam': return `#/check/level/${s.level.level.n}`
     default: return '#/'
@@ -217,6 +223,7 @@ export function stepLabel(s: Step): { title: string; sub: string } {
     case 'precheck': return { title: `Unit ${s.unit.unit.title}: quick check`, sub: 'Already know some of these? Words you get right are skipped. 2–3 min.' }
     case 'learn': return { title: `Learn ${s.count} new · ${s.unit.unit.title}`, sub: `${s.unit.introduced}/${s.unit.total} learned in this unit` }
     case 'grammar': return { title: `Grammar: ${s.unit.unit.title}`, sub: 'Short lesson + practice (~8 min). It prepares the sentences of the next unit.' }
+    case 'speak': return { title: 'Speak: shadow 5 sentences', sub: 'Listen, repeat, record yourself and check your pronunciation (~4 min).' }
     case 'read': return { title: `Read: ${s.title}`, sub: 'A short text with only what you already know. Tap words, listen, answer 3 questions (~5 min).' }
     case 'check': return { title: `Unit test · ${s.unit.unit.title}`, sub: `Pass with ${PASS * 100}% to unlock the next unit.` }
     case 'exam': return { title: `Level exam · ${s.level.level.title}`, sub: `Pass with ${PASS * 100}% to unlock the next level.` }
@@ -266,7 +273,7 @@ export function makeQuestions(items: Note[], pool: Note[], max = 20): Question[]
     const distract = (f: (x: Note) => string, ans: string) =>
       shuffle([...new Set(same.map(f).filter((x) => x && x !== ans))]).slice(0, 3)
     if (n.kind === 'letter') {
-      const t = i % 2 === 0 ? 'recog' : 'listen'
+      const t = i % 3 === 2 ? 'recog' : 'listen' // mostly by ear: hear it, pick the letter
       if (t === 'recog') return { note: n, type: t, prompt: n.ko, options: shuffle([n.en, ...distract((x) => x.en, n.en)]), answer: n.en }
       return { note: n, type: t, prompt: '', play: n.ex?.ko, options: shuffle([n.ko, ...distract((x) => x.ko, n.ko)]), answer: n.ko }
     }

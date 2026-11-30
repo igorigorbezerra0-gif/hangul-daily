@@ -19,7 +19,7 @@ interface Stats {
   pacePerWeek: number
   monthDays: Map<string, DayLog>
   monthMinutes: number
-  known: number // estimated known words (placement baseline + new since)
+  known: number // words actually in your reviews (confirmed in the app)
 }
 
 function addDays(d: Date, n: number) {
@@ -49,9 +49,8 @@ export function Dashboard({ go }: { go: (r: string) => void }) {
       const ym = today().slice(0, 7)
       const monthDays = new Map(days.filter((d) => d.date.startsWith(ym)).map((d) => [d.date, d]))
       const learning = wordCards.filter((c) => c.srs).length
-      const sinceTest = lastTest ? wordCards.filter((c) => (c.introducedAt ?? 0) > lastTest.at).length : 0
       setStats({
-        known: Math.max(learning, (lastTest?.vocabEstimate ?? 0) + sinceTest),
+        known: learning,
         words: learning,
         mastered: wordCards.filter((c) => c.srs && c.srs.stability >= 21).length,
         letters: letterCards.filter((c) => c.srs && c.srs.stability >= 4).length,
@@ -216,7 +215,8 @@ export function Dashboard({ go }: { go: (r: string) => void }) {
         <h3>Goal</h3>
         <p className="muted small">
           At {paceLabel} (~{Math.round(pace)} new words/week). Estimates of ±25%.{' '}
-          {last ? `Level: ${last.level} · ~${last.vocabEstimate} words at the last test (${new Date(last.at).toLocaleDateString()}).` : 'Take the placement test to start from your real level.'}
+          Counts only words confirmed in the app (learned in lessons or passed in quick checks).{' '}
+          {last ? `Your test (${new Date(last.at).toLocaleDateString()}) suggests you may recognize ~${last.vocabEstimate} words: the quick check at the start of each unit confirms them and moves you ahead faster.` : 'Take the placement test to start from your real level.'}
         </p>
         <div className="goals">
           {TARGETS.map((t) => {
@@ -232,7 +232,7 @@ export function Dashboard({ go }: { go: (r: string) => void }) {
                 <div className="row between">
                   <strong>{t.label} vocabulary</strong>
                   <span className="muted small">
-                    ~{stats.known}/{t.words} words
+                    {stats.known}/{t.words} words
                   </span>
                 </div>
                 <div className="progress">
@@ -254,6 +254,10 @@ export function Dashboard({ go }: { go: (r: string) => void }) {
         <button className="card link" onClick={() => go('#/drills')}>
           <strong>👂 Listening drills</strong>
           <span className="muted small">Syllables, ㄱ/ㅋ/ㄲ pairs, sound rules</span>
+        </button>
+        <button className="card link" onClick={() => go('#/speak')}>
+          <strong>🎤 Speaking</strong>
+          <span className="muted small">Shadowing, pronunciation check, role-play</span>
         </button>
         <button className="card link" onClick={() => go('#/read')}>
           <strong>📖 Reading</strong>

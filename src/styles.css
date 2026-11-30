@@ -232,3 +232,16 @@ td .ko { font-size: 1.15em; }
 .popup-meaning { font-size: 1.15rem; font-weight: 600; }
 .emoji-sm { font-size: 1.4rem; }
 .rq { margin-bottom: 0.8rem; }
+.gear { order: 3; text-decoration: none; font-size: 1.2rem; color: var(--muted); padding: 0.2rem 0.4rem; }
+.gear:hover { color: var(--text); }
+a.tab { text-decoration: none; }
+.speak-card { gap: 0.8rem; }
+.speak-steps { width: 100%; max-width: 480px; display: flex; flex-direction: column; gap: 0.5rem; text-align: left; }
+.step-row { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+.step-n { width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--accent-soft); display: inline-flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 700; flex: none; }
+.btn.rec { animation: pulse 1s infinite; }
+@keyframes pulse { 50% { opacity: 0.6; } }
+.ok-syl { color: var(--ok); }
+.bad-syl { color: var(--bad); text-decoration: underline wavy; }
+.level.ok { color: var(--ok); }
+.level.bad { color: var(--bad); }

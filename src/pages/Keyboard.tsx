@@ -3,6 +3,7 @@ import core from '../../content/decks/core.json'
 import hangulDeck from '../../content/decks/hangul.json'
 import { KoreanInput } from '../components/KoreanInput'
 import { speak } from '../audio'
+import { HangulTabs } from '../components/HangulTabs'
 
 const words = [...hangulDeck.letters.map((l) => l[2]), ...core.notes.map((n) => n[0])]
 const levels = [
@@ -42,6 +43,7 @@ export function Keyboard() {
 
   return (
     <div className="page">
+      <HangulTabs on="typing" />
       <h1>Korean typing</h1>
       <div className="card">
         <p>

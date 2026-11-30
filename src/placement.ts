@@ -8,6 +8,7 @@ export interface Item {
   lv: number
   point?: string
   text?: string
+  audio?: string // play this instead of showing the question in Korean
 }
 export interface Section {
   id: string

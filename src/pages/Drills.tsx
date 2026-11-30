@@ -4,8 +4,13 @@ import lesson from '../../content/hangul.json'
 import syllables from '../../content/syllables.json'
 import hangulDeck from '../../content/decks/hangul.json'
 import { speak } from '../audio'
+import { HangulTabs } from '../components/HangulTabs'
 
 type Mode = 'see' | 'hear' | 'pairs' | 'rules'
+
+const JAMO_I = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ'.split('')
+const JAMO_V = 'ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ'.split('')
+const JAMO_F = ['', 'ㄱ', 'ㄲ', 'ㄳ', 'ㄴ', 'ㄵ', 'ㄶ', 'ㄷ', 'ㄹ', 'ㄺ', 'ㄻ', 'ㄼ', 'ㄽ', 'ㄾ', 'ㄿ', 'ㅀ', 'ㅁ', 'ㅂ', 'ㅄ', 'ㅅ', 'ㅆ', 'ㅇ', 'ㅈ', 'ㅊ', 'ㅋ', 'ㅌ', 'ㅍ', 'ㅎ']
 
 const pick = <T,>(a: T[]) => a[Math.floor(Math.random() * a.length)]
 
@@ -24,9 +29,15 @@ function makeQ(mode: Mode): Q {
     const pool = syllables.filter((x) => x.ko !== s.ko && x.rom !== s.rom)
     const similar = shuffle(pool.filter((x) => x.rom[0] === s.rom[0] || x.rom.slice(-1) === s.rom.slice(-1))).slice(0, 3)
     const opts = shuffle([s, ...similar.length === 3 ? similar : shuffle(pool).slice(0, 3)])
-    return mode === 'see'
-      ? { prompt: s.ko, play: s.ko, options: opts.map((o) => o.rom), answer: s.rom }
-      : { prompt: '', play: s.ko, options: opts.map((o) => o.ko), answer: s.ko, explain: `${s.ko} = ${s.rom}` }
+    if (mode === 'see') {
+      const parts = (k: string) => {
+        const c = k.charCodeAt(0) - 0xac00
+        const f = c % 28
+        return [JAMO_I[Math.floor(c / 588)], JAMO_V[Math.floor((c % 588) / 28)], ...(f ? [JAMO_F[f]] : [])]
+      }
+      return { prompt: parts(s.ko).join(' + '), play: s.ko, options: opts.map((o) => o.ko), answer: s.ko, explain: `${parts(s.ko).join(' + ')} = ${s.ko}` }
+    }
+    return { prompt: '', play: s.ko, options: opts.map((o) => o.ko), answer: s.ko }
   }
   if (mode === 'pairs') {
     const p = pick(lesson.minimalPairs)
@@ -40,7 +51,7 @@ function makeQ(mode: Mode): Q {
 }
 
 const TITLES: Record<Mode, string> = {
-  see: 'Read the syllable',
+  see: 'Build the syllable',
   hear: 'Hear the syllable',
   pairs: 'Minimal pairs (ㄱ/ㅋ/ㄲ…)',
   rules: 'Sound rules',
@@ -88,6 +99,7 @@ export function Drills() {
 
   return (
     <div className="page">
+      <HangulTabs on="drills" />
       <h1>Listening & reading drills</h1>
       <div className="tabs">
         {(Object.keys(TITLES) as Mode[]).map((m) => (
@@ -99,7 +111,7 @@ export function Drills() {
       <p className="muted small">
         {mode === 'pairs' && 'Each play uses a random voice (3 different speakers), so your ear learns the sound, not one person. Tip: tense sounds raise the pitch of the vowel.'}
         {mode === 'hear' && 'Listen and pick the syllable you heard.'}
-        {mode === 'see' && 'Read the syllable, pick its sound. You hear it after answering.'}
+        {mode === 'see' && 'Put the letters together: which block do they make? You hear it after answering.'}
         {mode === 'rules' && 'How is this word really pronounced?'}
       </p>
       <div className="flashcard">
