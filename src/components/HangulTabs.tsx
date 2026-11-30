@@ -12,6 +12,7 @@ export function HangulTabs({ on }: { on: 'lesson' | 'drills' | 'typing' }) {
           {label}
         </a>
       ))}
+      <a href="#/rules" className="tab">Your rule library</a>
     </div>
   )
 }
