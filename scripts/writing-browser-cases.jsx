@@ -5,6 +5,8 @@ import { db, today } from '../src/db'
 import { CONTENT_VERSION } from '../src/content'
 import { nextStep, todayPlan, stepRoute, UNITS, LEVELS } from '../src/progress'
 import { exportBackup, importBackup } from '../src/backup'
+import { dayKey, passKey, skillStatus, rewards, comprehension, validSkillKey } from '../src/skillGoals'
+import { journeyHistory } from '../src/journey'
 import { loadWorkshop } from '../src/writingProgress'
 import { markKnown } from '../src/srs'
 import { practiceKey } from '../src/writingWorkshop'
@@ -160,6 +162,56 @@ async function run() {
   assert(await get('writeDay') === '2025-02-02', 'Last writing day regressed')
   await restore({ ...incoming, kv: [{ key: 'writeDay', value: '2025-03-01' }] })
   assert(await get('writeDay') === '2025-03-01' && (await get(practiceKey)).b.at === 20, 'Older-format backup lost marks')
+  route('/')
+  await until(() => root.querySelectorAll('.ability').length === 4)
+  assert(root.querySelector('.ability-writing').textContent.includes('1 logged practice day'), 'Writing activity missing')
+  assert(root.scrollWidth <= Math.max(root.clientWidth, window.innerWidth) && root.querySelector('.journey').scrollWidth <= root.querySelector('.journey').clientWidth + 1, 'Home overflows at mobile width')
+  route('/skill/reading')
+  await until(() => button('Compare my attempt'))
+  assert(button('Compare my attempt').disabled, 'Comprehension can be graded without an answer')
+  const option = text => [...root.querySelectorAll('.goal-choices label')].find(l => l.textContent === text).click()
+  option(comprehension[0][0].reading[1])
+  await until(() => !button('Compare my attempt').disabled)
+  click('Compare my attempt')
+  await until(() => button('Save practice'))
+  assert(!button('Save completed situation'), 'Wrong answer offered completion credit')
+  click('Save practice')
+  await until(() => root.textContent.includes('Practice saved'))
+  assert(await get(dayKey('reading', today())) === 1 && !await get(passKey('reading', 0, 0)), 'Practice advanced the goal')
+  for (let v = 0; v < 2; v++) {
+    route('/')
+    await until(() => root.querySelector('.ability-reading'))
+    route('/skill/reading')
+    await until(() => button('Compare my attempt'))
+    option(comprehension[0][v].reading[0])
+    await until(() => !button('Compare my attempt').disabled)
+    click('Compare my attempt')
+    await until(() => button('Save completed situation'))
+    click('Save completed situation')
+    await until(() => root.textContent.includes('Situation completed independently'))
+  }
+  route('/skill/writing')
+  await until(() => button('Show me how'))
+  click('Show me how')
+  await until(() => button('Save practice'))
+  assert(!button('I did this independently'), 'Model view offered independent credit')
+  click('Save practice')
+  await until(() => root.textContent.includes('Practice saved'))
+  const earned = (await journeyHistory()).earned
+  assert(skillStatus('reading', earned).stage === 1 && skillStatus('writing', earned).stage === 0, 'Skills incorrectly advanced')
+  const stats = { cards: 6, days: 2, units: 1, texts: 0, notebooks: 1 }
+  const before = rewards(stats, earned)
+  assert(before.xp === 76 && before.level === 1, 'Unexpected XP or level: ' + before.xp)
+  const skillBackup = { ...incoming, kv: [
+    { key: dayKey('speaking', today()), value: 1 }, { key: passKey('reading', 0, 0), value: 1 },
+    { key: passKey('writing', 8, 9), value: 1 }, { key: dayKey('speaking', '2025-02-30'), value: 1 },
+  ] }
+  await restore(skillBackup)
+  await restore(skillBackup)
+  const restored = (await journeyHistory()).earned
+  assert(rewards(stats, restored).xp === before.xp + 5, 'Duplicate import gave extra points')
+  assert(!validSkillKey('skill:day:speaking:2025-02-30') && !await get(passKey('writing', 8, 9)), 'Invalid goal entry imported')
+  check('Four-skill mobile dashboard, objective scoring, hint handling, independent stages, XP and repeat backup restore')
   let blob
   URL.createObjectURL = file => { blob = file; return 'blob:test' }
   HTMLAnchorElement.prototype.click = () => {}
