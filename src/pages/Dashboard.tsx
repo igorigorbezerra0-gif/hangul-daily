@@ -88,7 +88,7 @@ export function Dashboard({ go }: { go: (r: string) => void }) {
           <div className="continue-title">{label.title}</div>
           <div className="muted small">{label.sub}</div>
           <div className="row gap wrap">
-            {['done', 'wait', 'finished'].includes(step.kind) ? (
+            {['done', 'wait'].includes(step.kind) ? (
               <>
                 {step.kind === 'done' && step.extraLeft > 0 && step.unit && (
                   <button className="btn primary" onClick={() => go(step.unit!.unit.kind === 'grammar' ? `#/grammar/${step.unit!.unit.id}` : `#/learn/${step.unit!.unit.id}`)}>
@@ -144,7 +144,8 @@ export function Dashboard({ go }: { go: (r: string) => void }) {
             ))}
           </div>
         )}
-        <a className="card link" href="#/year"><strong>My year in Korean →</strong><span className="muted small">Practise all four skills and save a monthly check-in.</span></a>
+        <a className="card link" href="#/rules"><strong>My studied rules →</strong><span className="muted small">Find an explanation from a lesson you have studied.</span></a>
+        <a className="card link" href="#/year"><strong>My Korean practice plan →</strong><span className="muted small">Practise daily situations and track your listening, reading, speaking and writing.</span></a>
         {unit && (
           <button className="card link unit-now" onClick={() => go('#/path')}>
             <div className="row between">
@@ -197,11 +198,11 @@ export function Dashboard({ go }: { go: (r: string) => void }) {
         </button>
         <button className="card link" onClick={() => go('#/write')}>
           <strong>✍️ Notebook</strong>
-          <span className="muted small">Handwriting tasks for each unit</span>
+          <span className="muted small">Write on your phone or in your notebook</span>
         </button>
         <button className="card link" onClick={() => go('#/speak')}>
           <strong>🎤 Speaking</strong>
-          <span className="muted small">Shadowing, pronunciation check, role-play</span>
+          <span className="muted small">Record, compare with a model, or practise a role-play</span>
         </button>
         <button className="card link" onClick={() => go('#/read')}>
           <strong>📖 Reading</strong>

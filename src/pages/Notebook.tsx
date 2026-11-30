@@ -1,231 +1,186 @@
-import { useEffect, useState } from 'react'
-import { db, today, type Note } from '../db'
-import { grade } from '../srs'
-import { GRAMMAR_BY_ID, UNITS, type Unit } from '../content'
+﻿import { useEffect, useRef, useState } from 'react'
+import { KoreanInput } from '../components/KoreanInput'
 import { PlayBtn } from '../components/Ko'
-import { notesOf, pathOverview, UNIT_BY_ID, isLearned, type LevelInfo } from '../progress'
+import { UNIT_BY_ID } from '../progress'
+import type { loadWorkshop } from '../writingProgress'
+import { compareWriting, sessionSize } from '../writingWorkshop'
+import './Notebook.css'
 
-interface Item {
-  prompt: string
-  play?: string
-  answer?: string
-  noteId?: string // missed items go back into review
-}
-interface Task {
-  title: string
-  how: string
-  items: Item[]
-}
+type Go = (route: string) => void
+type Workshop = Awaited<ReturnType<typeof loadWorkshop>>
+type UnitRow = Workshop['rows'][number]
+type RoundItem = Workshop['items'][number]
 
-/** The grammar lesson right before a unit in the path (the pattern to practice with its words). */
-function recentGrammar(unit: Unit) {
-  const i = UNITS.findIndex((u) => u.id === unit.id)
-  for (let k = i - 1; k >= 0; k--) if (UNITS[k].kind === 'grammar') return GRAMMAR_BY_ID.get(UNITS[k].id)
-  return undefined
-}
-/** The vocabulary unit right before a grammar lesson (words to build sentences with). */
-function previousVocab(unit: Unit) {
-  const i = UNITS.findIndex((u) => u.id === unit.id)
-  for (let k = i - 1; k >= 0; k--) if (UNITS[k].kind === 'vocab' && UNITS[k].level > 0) return UNITS[k]
-  return UNITS.find((u) => u.id === 'b01')
-}
-
-/**
- * Notebook tasks you can check yourself (no AI needed), built from what the unit taught:
- * copying aloud, dictation, writing full sentences with an answer key, and building your own sentence with a model to compare.
- */
-export async function makeTasks(unit: Unit, allNotes: Note[], round = 0): Promise<Task[]> {
-  // each extra round rotates the notes, so "More writing" gives different sentences
-  const k = allNotes.length ? (round * 5) % allNotes.length : 0
-  const notes = [...allNotes.slice(k), ...allNotes.slice(0, k)]
-  const letters = notes.filter((n) => n.kind === 'letter')
-  const readings = notes.filter((n) => n.kind === 'reading')
-  const words = notes.filter((n) => n.kind === 'word' && n.ex?.ko)
-  const grammar = notes.filter((n) => n.kind === 'grammar' && n.ex)
-  if (letters.length)
-    return [
-      { title: 'Write each letter 5 times', how: 'Say its sound out loud every time. Stroke order: top to bottom, left to right.', items: letters.map((n) => ({ prompt: n.ko, play: n.ex?.ko })) },
-      { title: 'Syllable dictation', how: 'Play, write the syllable you hear, then check.', items: letters.filter((_, i) => i % 2 === 0).slice(0, 8).map((n, i) => ({ prompt: `#${i + 1}`, play: n.ex?.ko, answer: n.ex?.ko, noteId: n.id })) },
-    ]
-  if (readings.length)
-    return [
-      { title: 'Word dictation', how: 'Play, write the word as it is SPELLED, then check.', items: readings.slice(0, 8).map((n, i) => ({ prompt: `#${i + 1}`, play: n.ko, answer: n.ko, noteId: n.id })) },
-      { title: 'Write the real pronunciation', how: 'Next to each word, write how it sounds in Hangul brackets, like 입니다 → [임니다]. Then check.', items: readings.slice(0, 8).map((n) => ({ prompt: n.ko, play: n.ko, answer: `${n.rom} · ${n.info}`, noteId: n.id })) },
-    ]
-  if (grammar.length) {
-    const g = GRAMMAR_BY_ID.get(unit.id)
-    const pv = previousVocab(unit)
-    const vocab = pv ? ((await notesOf([pv.id])) as Note[]).filter((n) => n.kind === 'word') : []
-    return [
-      { title: 'Copy 3 times, out loud', how: 'Write each sentence 3 times while saying it. Underline the grammar part.', items: (g?.ex ?? []).slice(0, 2).map(([ko, en]) => ({ prompt: `${ko}  (${en})`, play: ko })) },
-      { title: 'Write the full sentence', how: 'Write the WHOLE sentence with the right form, then check. Correct mistakes in another color.', items: grammar.slice(0, 5).map((n) => ({ prompt: `${n.ko}  (${n.en})`, play: n.ex!.ko, answer: n.ex!.ko, noteId: n.id })) },
-      {
-        title: 'Build your own sentence',
-        how: `For each word, write one sentence using ${g?.pattern ?? 'this pattern'}. Then compare with the model: did you use the word, the pattern, and the right particles?`,
-        items: vocab.slice(0, 3).map((n, k) => ({ prompt: `${n.ko.split(' / ')[0]} (${n.en})`, answer: `Model with the pattern: ${g?.ex[(k + 2) % (g?.ex.length || 1)]?.[0] ?? ''}  ·  Model with the word: ${n.ex?.ko ?? ''}` })),
-      },
-    ]
-  }
-  const g = recentGrammar(unit)
-  return [
-    { title: 'Copy 3 times, out loud', how: 'Write each sentence 3 times while saying it. Underline the new word.', items: words.slice(0, 3).map((n) => ({ prompt: `${n.ex!.ko}  (${n.ex!.en})`, play: n.ex!.ko })) },
-    { title: 'Dictation', how: 'Play each sentence (🐢 if needed), write it, then check and correct in another color.', items: words.slice(3, 7).map((n, i) => ({ prompt: `#${i + 1}`, play: n.ex!.ko, answer: n.ex!.ko, noteId: n.id })) },
-    {
-      title: 'Build your own sentence',
-      how: g ? `Write one sentence with each word, using ${g.pattern} (your latest grammar). Then compare with the model sentence.` : 'Write one sentence with each word. Then compare with the model sentence.',
-      items: words.slice(7, 11).map((n) => ({ prompt: `${n.ko.split(' / ')[0]} (${n.en})`, answer: `Model: ${n.ex!.ko} (${n.ex!.en})`, noteId: n.id })),
-    },
-  ]
-}
-
-export async function getWrites(): Promise<Record<string, number>> {
-  return ((await db.kv.get('writes'))?.value as Record<string, number>) ?? {}
-}
-
-/** First unit you finished learning that still has no notebook task done. */
-export function nextWriteUnit(levels: LevelInfo[], writes: Record<string, number>) {
-  return levels.flatMap((l) => l.units).find((u) => (u.status === 'passed' || isLearned(u)) && !writes[u.unit.id])
-}
-
-export function NotebookList({ go }: { go: (r: string) => void }) {
-  const [rows, setRows] = useState<{ id: string; title: string; done: boolean; open: boolean }[] | null>(null)
+function useWorkshop(unitId?: string) {
+  const [data, setData] = useState<Workshop | null>(null)
+  const [failed, setFailed] = useState(false)
+  const [attempt, retry] = useState(0)
   useEffect(() => {
-    ;(async () => {
-      const [ov, w] = await Promise.all([pathOverview(), getWrites()])
-      setRows(ov.levels.flatMap((l) => l.units).map((u) => ({ id: u.unit.id, title: u.unit.title, done: !!w[u.unit.id], open: u.status === 'passed' || isLearned(u) })))
-    })()
-  }, [])
-  if (!rows) return <div className="page">Loading…</div>
-  const open = rows.filter((r) => r.open)
-  return (
-    <div className="page">
-      <h1>✍️ Notebook</h1>
-      <p className="muted small">Handwriting makes words stick: you have to recall every letter. Each unit you finish gets a short notebook task (~10 min): copy out loud, dictation, full sentences and your own sentences. Everything has an answer or a model to check yourself, so no one needs to correct it.</p>
-      {open.length === 0 && <p className="muted">Finish your first unit to get your first notebook task.</p>}
-      <div className="units">
-        {open.map((r) => (
-          <div key={r.id} className={`unit ${r.done ? 'passed' : 'current'}`}>
-            <span className="unit-icon">{r.done ? '✓' : '✍️'}</span>
-            <div className="unit-body">
-              <strong>{r.title}</strong>
-            </div>
-            <button className="btn small primary" onClick={() => go(`#/write/${r.id}`)}>
-              {r.done ? 'Again' : 'Open'}
-            </button>
-          </div>
-        ))}
+    let active = true
+    setFailed(false)
+    async function load() {
+      const { loadWorkshop } = await import('../writingProgress')
+      const workshop = await loadWorkshop(unitId)
+      if (active) setData(workshop)
+    }
+    load().catch(() => { if (active) setFailed(true) })
+    return () => { active = false }
+  }, [unitId, attempt])
+  return { data, failed, retry: () => retry(n => n + 1) }
+}
+
+function Loading({ failed, retry }: { failed: boolean; retry: () => void }) {
+  return <div className="page">{failed ? <><p role="alert">Your notebook could not be opened.</p><button className="btn" onClick={retry}>Try again</button></> : 'Opening notebook…'}</div>
+}
+
+function unitStatus(row: UnitRow) {
+  if (row.pending) return `${row.pending} ${row.pending === 1 ? 'item' : 'items'} to revisit`
+  return row.completedAt ? `Last practiced ${new Date(row.completedAt).toLocaleDateString()}` : 'Ready for your first writing session'
+}
+
+export function NotebookList({ go }: { go: Go }) {
+  const { data, failed, retry } = useWorkshop()
+  if (!data) return <Loading failed={failed} retry={retry} />
+  const [first, ...others] = data.rows
+  return <div className="page workshop">
+    <h1>Writing workshop</h1>
+    <p className="muted">Write from memory on your phone or on paper. Each session has up to {sessionSize} prompts from one unit.</p>
+    {first ? <>
+      <section className="card">
+        <h2>{first.unit.title}</h2>
+        <p>{unitStatus(first)}</p>
+        <button className="btn primary" onClick={() => go(`#/write/${first.unit.id}`)}>Start writing</button>
+      </section>
+      {others.length > 0 && <details>
+        <summary>Choose another unit ({others.length})</summary>
+        <ul className="workshop-units">{others.map(row => <li key={row.unit.id}>
+          <a href={`#/write/${row.unit.id}`}>{row.unit.title}</a>
+          <span className="small muted">{unitStatus(row)}</span>
+        </li>)}</ul>
+      </details>}
+    </> : <section className="card">
+      <h2>Your first writing session</h2>
+      <p>Finish learning a unit on the study path to open its workshop.</p>
+      <a className="btn" href="#/path">Go to study path</a>
+    </section>}
+  </div>
+}
+
+type Mode = 'type' | 'paper'
+
+function WritingRound({ unitId, mode, setMode, restart, go }: {
+  unitId: string; mode: Mode; setMode: (m: Mode) => void; restart: () => void; go: Go
+}) {
+  const { data, failed, retry } = useWorkshop(unitId)
+  const [answers, setAnswers] = useState<{ item: RoundItem; again: boolean }[]>([])
+  const [draft, setDraft] = useState('')
+  const [revealed, setRevealed] = useState<'attempt' | 'help' | null>(null)
+  const [saving, setSaving] = useState(false)
+  const [saveError, setSaveError] = useState(false)
+  const busy = useRef(false)
+  const heading = useRef<HTMLHeadingElement>(null)
+  useEffect(() => { if (answers.length) heading.current?.focus() }, [answers.length])
+
+  if (!data) return <Loading failed={failed} retry={retry} />
+  const row = data.rows.find(r => r.unit.id === unitId)
+  if (!row || !data.items.length) return <div className="page workshop">
+    <h1>Writing workshop</h1>
+    <p>{!UNIT_BY_ID.has(unitId) ? 'This unit could not be found.' : row ? 'This unit has no writing prompts yet.' : 'Finish learning this unit on the study path to open its workshop.'}</p>
+    <a className="btn" href="#/write">Back to notebook</a>
+  </div>
+
+  const item = data.items[answers.length]
+  if (!item) {
+    const missed = answers.filter(a => a.again)
+    return <div className="page workshop">
+      <h1 ref={heading} tabIndex={-1}>Session complete</h1>
+      <p>{row.unit.title} · {answers.length} prompts practiced</p>
+      <section className="card">
+        <h2>{missed.length ? 'For your next practice' : 'Your self-check'}</h2>
+        <p>{missed.length ? 'Cover each model and write it once more from memory. These items get priority in your next session.' : 'You marked every response as recalled.'}</p>
+        {missed.length > 0 && <ul className="workshop-recap">{missed.map(({ item: p }) => <li key={p.noteId}>
+          <span>{p.cue}</span><strong lang="ko">{p.model}</strong>
+        </li>)}</ul>}
+      </section>
+      <div className="row gap wrap">
+        <button className="btn primary" onClick={() => go('#/next')}>Continue on my path</button>
+        <button className="btn" onClick={restart}>Start another session</button>
+        <a href="#/write">Choose a unit</a>
       </div>
     </div>
-  )
-}
-
-export function Notebook({ unitId, go }: { unitId: string; go: (r: string) => void }) {
-  const unit = UNIT_BY_ID.get(unitId)
-  const [tasks, setTasks] = useState<Task[] | null>(null)
-  const [shown, setShown] = useState<Set<string>>(new Set())
-  const [marks, setMarks] = useState<Record<string, boolean>>({})
-  const [round, setRound] = useState(0)
-
-  useEffect(() => {
-    if (unit) notesOf([unitId]).then((n) => makeTasks(unit, n, round)).then(setTasks)
-    setShown(new Set())
-    setMarks({})
-  }, [unitId, round]) // eslint-disable-line react-hooks/exhaustive-deps
-
-  if (!unit) return <div className="page">Unit not found.</div>
-  if (!tasks) return <div className="page">Loading…</div>
-
-  const all = tasks.flatMap((t, ti) => t.items.map((it, k) => ({ it, key: `${ti}-${k}` }))).filter((x) => x.it.answer)
-  const missed = all.filter((x) => marks[x.key] === false)
-  const marked = all.filter((x) => x.key in marks).length
-
-  const done = async () => {
-    // what you got wrong comes back in your reviews soon
-    const ids = [...new Set(missed.map((x) => x.it.noteId).filter(Boolean))] as string[]
-    for (const id of ids) {
-      const c = await db.cards.get(`${id}:recog`)
-      if (c?.srs) await grade(c, 1, 0)
-    }
-    const w = await getWrites()
-    w[unitId] = Date.now()
-    await db.kv.put({ key: 'writes', value: w })
-    await db.kv.put({ key: 'writeDay', value: today() })
-    go('#/next')
   }
 
-  return (
-    <div className="page lesson">
-      <div className="muted small">Notebook task</div>
-      <h1>✍️ {unit.title}</h1>
-      <p className="muted small">Grab your notebook. Write the date and the unit name at the top. Do the tasks by hand, then reveal the answers and correct in another color.</p>
-      {tasks.map((t, ti) => (
-        <section key={ti} className="card">
-          <h3>
-            {ti + 1}. {t.title}
-          </h3>
-          <p className="small">{t.how}</p>
-          <div className="nb-items">
-            {t.items.map((it, k) => {
-              const key = `${ti}-${k}`
-              return (
-                <div key={key} className="nb-item">
-                  <div className="row gap wrap">
-                    <span lang="ko" className="nb-prompt">
-                      {it.prompt}
-                    </span>
-                    {it.play && <PlayBtn text={it.play} slow />}
-                    {it.answer && !shown.has(key) && (
-                      <button className="btn small ghost" onClick={() => setShown((sh) => new Set([...sh, key]))}>
-                        Check
-                      </button>
-                    )}
-                  </div>
-                  {it.answer && shown.has(key) && (
-                    <div className="row gap nb-mark">
-                      <button className={`btn small ${marks[key] === true ? 'primary' : ''}`} onClick={() => setMarks((m) => ({ ...m, [key]: true }))}>
-                        ✓ I got it
-                      </button>
-                      <button className={`btn small ${marks[key] === false ? 'danger' : ''}`} onClick={() => setMarks((m) => ({ ...m, [key]: false }))}>
-                        ✗ I missed it
-                      </button>
-                    </div>
-                  )}
-                  {it.answer && shown.has(key) && (
-                    <div className="nb-answer" lang="ko">
-                      {it.answer}
-                    </div>
-                  )}
-                </div>
-              )
-            })}
-          </div>
-        </section>
-      ))}
-      {marked > 0 && (
-        <section className="card">
-          <h3>
-            Result: {marked - missed.length}/{marked} right
-          </h3>
-          {missed.length > 0 ? (
-            <>
-              <p className="small">Write each of these 3 more times, saying it out loud. They'll also come back in your reviews.</p>
-              {missed.map((x) => (
-                <div key={x.key} className="nb-answer" lang="ko">
-                  {x.it.answer}
-                </div>
-              ))}
-            </>
-          ) : (
-            <p className="ok small">Everything right. 👏</p>
-          )}
-        </section>
-      )}
-      <button className="btn block" onClick={() => (setRound(round + 1), window.scrollTo(0, 0))}>
-        ✍️ More writing (new sentences)
-      </button>
-      <button className="btn primary big block" onClick={done}>
-        I wrote it ✓
-      </button>
+  const canReveal = mode === 'paper' || !!draft.trim()
+  const last = answers.length + 1 === data.items.length
+  async function rate(again: boolean) {
+    if (busy.current || !revealed) return
+    busy.current = true
+    setSaving(true)
+    setSaveError(false)
+    try {
+      const { saveWritingStep } = await import('../writingProgress')
+      await saveWritingStep(unitId, item, again, last)
+      setAnswers([...answers, { item, again }])
+      setDraft('')
+      setRevealed(null)
+    } catch {
+      setSaveError(true)
+    } finally {
+      setSaving(false)
+      busy.current = false
+    }
+  }
+
+  return <div className="page workshop">
+    <a className="small" href="#/write">‹ Notebook</a>
+    <h1>{row.unit.title}</h1>
+    <div className="workshop-progress">
+      <span>Prompt {answers.length + 1} of {data.items.length}</span>
+      <progress aria-label="Prompts completed" max={data.items.length} value={answers.length} />
     </div>
-  )
+    <section className="card workshop-prompt" key={item.noteId}>
+      {item.retry && <span className="small muted">From earlier practice</span>}
+      <h2 ref={heading} tabIndex={-1}>{item.title}</h2>
+      <p className="workshop-cue">{item.cue}</p>
+      {item.context && <p>{item.context}</p>}
+      {item.audio && <PlayBtn text={item.audio} label="Listen" slow />}
+      {!revealed ? <>
+        <fieldset className="workshop-modes">
+          <legend>Where are you writing?</legend>
+          {(['type', 'paper'] as const).map(m => <label key={m}>
+            <input type="radio" name="writing-mode" checked={mode === m} onChange={() => setMode(m)} />
+            {m === 'type' ? 'Type here' : 'On paper'}
+          </label>)}
+        </fieldset>
+        {mode === 'type'
+          ? <KoreanInput value={draft} onChange={setDraft} placeholder="Your answer in Korean" showKeyboard={false}
+              onEnter={() => { if (canReveal) setRevealed('attempt') }} />
+          : <p>Write your response in your notebook before you compare.</p>}
+        <div className="row gap wrap">
+          <button className="btn primary" disabled={!canReveal} onClick={() => setRevealed('attempt')}>{mode === 'type' ? 'Compare my answer' : 'I wrote it · compare'}</button>
+          <button className="btn ghost" onClick={() => setRevealed('help')}>I need the model</button>
+        </div>
+      </> : <div className="workshop-feedback" aria-live="polite">
+        {mode === 'type' && draft.trim() && <div><span className="small muted">Your writing</span><p lang="ko">{draft}</p></div>}
+        <div><strong>{item.personal || item.format === 'translate' ? 'One possible model' : 'Model answer'}</strong>
+          <p className="workshop-model" lang="ko">{item.model}</p>{item.meaning && <span className="small muted">{item.meaning}</span>}
+        </div>
+        {revealed === 'attempt' && mode === 'type' && <p>{compareWriting(draft, item)}</p>}
+        {revealed === 'attempt' && mode === 'paper' && <p>Compare your handwritten response with the model and choose your own rating.</p>}
+        <p>{item.check}</p>
+        {revealed === 'help' && <p>Cover the model and try writing it once. You can revisit it in your next session.</p>}
+        <div className="row gap wrap">
+          {revealed === 'attempt' && <button className="btn primary" disabled={saving} onClick={() => rate(false)}>I recalled it</button>}
+          <button className="btn" disabled={saving} onClick={() => rate(true)}>Keep for practice</button>
+        </div>
+        {saveError && <p role="alert">Your rating could not be saved. Select it again to retry.</p>}
+      </div>}
+    </section>
+  </div>
+}
+
+export function Notebook({ unitId, go }: { unitId: string; go: Go }) {
+  const [round, setRound] = useState(0)
+  const [mode, setMode] = useState<Mode>('type')
+  return <WritingRound key={unitId + '/' + round} unitId={unitId} go={go} mode={mode} setMode={setMode} restart={() => setRound(r => r + 1)} />
 }

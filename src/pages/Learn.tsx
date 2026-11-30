@@ -7,13 +7,6 @@ import { GrammarChips, PlayBtn } from '../components/Ko'
 import { KoreanInput } from '../components/KoreanInput'
 import { UNIT_BY_ID, cardsOfUnit, makeQuestions, notesOf, type Question } from '../progress'
 
-/** Which sections of the Hangul lesson explain each Hangul unit. */
-const HANGUL_READ: Record<string, [string, string][]> = {
-  h1: [['a1', 'How a block is built'], ['a2', 'Basic consonants'], ['a4', 'Basic vowels']],
-  h2: [['a3', 'Plain / aspirated / tense'], ['a5', 'Y-vowels'], ['a6', 'ㅐ and ㅔ'], ['a7', 'Compound vowels']],
-  h3: [['a9', 'Final consonants'], ['a10', 'Sound-change rules']],
-}
-
 export function NoteFace({ note, revealed = true }: { note: Note; revealed?: boolean }) {
   return (
     <div className="noteface">
@@ -179,14 +172,9 @@ export function Learn({ unitId, go }: { unitId: string; go: (r: string) => void 
       <div className="progress">
         <div className="progress-bar" style={{ width: `${phase === 'intro' ? ((i + 1) / items.length) * 50 : 50 + (qi / Math.max(1, qs.length)) * 50}%` }} />
       </div>
-      {phase === 'intro' && i === 0 && !revealed && HANGUL_READ[unitId] && (
+      {phase === 'intro' && i === 0 && !revealed && unit.level === 0 && (
         <div className="banner">
-          📖 First, read the explanation for these {unitId === 'h3' ? 'rules' : 'letters'} (2–3 min):{' '}
-          {HANGUL_READ[unitId].map(([id, label]) => (
-            <a key={id} className="chip" href={`#/hangul/${id}`}>
-              {label}
-            </a>
-          ))}
+          <a className="chip" href={`#/hangul/${unitId}`}>Read this unit’s Hangul explanation</a>
         </div>
       )}
       {phase === 'intro' && cur && (
