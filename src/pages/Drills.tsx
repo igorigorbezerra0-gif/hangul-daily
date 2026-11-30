@@ -57,33 +57,52 @@ const TITLES: Record<Mode, string> = {
   rules: 'Sound rules',
 }
 
+const ROUND = 10
+
 export function Drills() {
   const [mode, setMode] = useState<Mode>('pairs')
-  const [q, setQ] = useState<Q>(() => makeQ('pairs'))
+  // a round is a fixed list of questions: it always ends
+  const [queue, setQueue] = useState<Q[]>(() => Array.from({ length: ROUND }, () => makeQ('pairs')))
+  const [idx, setIdx] = useState(0)
   const [chosen, setChosen] = useState<string | null>(null)
-  const [score, setScore] = useState({ ok: 0, total: 0 })
+  const [results, setResults] = useState<{ q: Q; ok: boolean }[]>([])
+  const [retry, setRetry] = useState(false)
 
-  const next = (m = mode) => {
-    const nq = makeQ(m)
-    setQ(nq)
+  const q = queue[idx]
+  const finished = idx >= queue.length
+
+  const play = (x?: Q) => x?.play && mode !== 'see' && setTimeout(() => speak(x.play!, { voice: 'random' }), 150)
+
+  const startRound = (m = mode, list?: Q[]) => {
+    const qs = list ?? Array.from({ length: ROUND }, () => makeQ(m))
+    setQueue(qs)
+    setIdx(0)
+    setResults([])
     setChosen(null)
-    if (m !== 'see' && nq.play) setTimeout(() => speak(nq.play!, { voice: 'random' }), 150)
+    setRetry(!!list)
+    play(qs[0])
   }
 
   useEffect(() => {
-    setScore({ ok: 0, total: 0 })
-    next(mode)
+    startRound(mode)
   }, [mode]) // eslint-disable-line react-hooks/exhaustive-deps
 
+  const next = () => {
+    setChosen(null)
+    setIdx(idx + 1)
+    play(queue[idx + 1])
+  }
+
   const choose = (o: string) => {
-    if (chosen) return
+    if (chosen || !q) return
     setChosen(o)
-    setScore((s) => ({ ok: s.ok + (o === q.answer ? 1 : 0), total: s.total + 1 }))
+    setResults((r) => [...r, { q, ok: o === q.answer }])
     if (q.play && mode === 'see') speak(q.play)
   }
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (!q) return
       const n = Number(e.key)
       if (!chosen && n >= 1 && n <= q.options.length) choose(q.options[n - 1])
       else if (chosen && (e.key === 'Enter' || e.key === ' ')) {
@@ -95,7 +114,53 @@ export function Drills() {
     return () => window.removeEventListener('keydown', onKey)
   })
 
-  const pct = useMemo(() => (score.total ? Math.round((score.ok / score.total) * 100) : 0), [score])
+  const right = results.filter((r) => r.ok).length
+  const missed = results.filter((r) => !r.ok).map((r) => r.q)
+  const pct = useMemo(() => (results.length ? Math.round((right / results.length) * 100) : 0), [results, right])
+
+  if (finished)
+    return (
+      <div className="page">
+        <HangulTabs on="drills" />
+        <div className="card center">
+          <div className="muted small">{retry ? 'Missed ones, round done' : `${TITLES[mode]} · round done`}</div>
+          <div className="level">
+            {right}/{results.length}
+          </div>
+          <p className="muted small">{pct >= 80 ? 'Great ear!' : 'Normal at the start: these contrasts take a few days of short practice. Little and often beats one long session.'}</p>
+        </div>
+        {missed.length > 0 && (
+          <div className="card">
+            <h3>Missed ({missed.length})</h3>
+            <p className="small muted">Listen to each one and its look-alikes, then practice only these once.</p>
+            {missed.map((m, k) => (
+              <div key={k} className="row gap wrap result-row">
+                <strong lang="ko">{m.answer}</strong>
+                {m.play && (
+                  <button className="btn small" onClick={() => speak(m.play!, { voice: 'random' })}>
+                    🔊
+                  </button>
+                )}
+                {m.explain && <span className="muted small">{m.explain}</span>}
+              </div>
+            ))}
+          </div>
+        )}
+        <div className="row gap wrap">
+          {missed.length > 0 && (
+            <button className="btn primary" onClick={() => startRound(mode, missed.map((m) => ({ ...m, options: shuffle(m.options) })))}>
+              Practice the missed ones ({missed.length})
+            </button>
+          )}
+          <button className="btn" onClick={() => startRound(mode)}>
+            New round of {ROUND}
+          </button>
+          <a className="btn ghost" href="#/next">
+            Done
+          </a>
+        </div>
+      </div>
+    )
 
   return (
     <div className="page">
@@ -109,7 +174,7 @@ export function Drills() {
         ))}
       </div>
       <p className="muted small">
-        {mode === 'pairs' && 'Each play uses a random voice (3 different speakers), so your ear learns the sound, not one person. Tip: tense sounds raise the pitch of the vowel.'}
+        {mode === 'pairs' && 'Rounds of 10. Tip: tense sounds (ㄲ ㄸ ㅃ ㅆ ㅉ) make the vowel a bit higher; aspirated ones (ㅋ ㅌ ㅍ ㅊ) have a puff of air. (Settings: add a second voice for ear training.)'}
         {mode === 'hear' && 'Listen and pick the syllable you heard.'}
         {mode === 'see' && 'Put the letters together: which block do they make? You hear it after answering.'}
         {mode === 'rules' && 'Listen. Why does the word sound like this? Pick the rule (the Hangul lesson, section 10, explains each one).'}
@@ -147,13 +212,13 @@ export function Drills() {
               </div>
             )}
             <button className="btn primary" onClick={() => next()}>
-              Next <span className="kbd">Enter</span>
+              {idx + 1 >= queue.length ? 'See results' : 'Next'} <span className="kbd">Enter</span>
             </button>
           </div>
         )}
       </div>
       <p className="muted small center">
-        Score: {score.ok}/{score.total} ({pct}%)
+        {retry ? 'Missed ones' : 'Round'} · {idx + 1}/{queue.length} · {right} right
       </p>
     </div>
   )

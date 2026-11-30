@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { db, getSettings, saveSettings, type Settings } from '../db'
 import { exportBackup, importBackup } from '../backup'
+import { extraVoice, setExtraVoice, speak } from '../audio'
 
 
 
@@ -78,6 +79,22 @@ export function SettingsPage() {
         </label>
       </section>
 
+
+      <section className="card">
+        <h3>Voice</h3>
+        <p className="small">All audio uses a female neural voice. For ear training you can add a male voice to the listening drills (hearing two speakers helps you recognize sounds, not one person).</p>
+        <label className="check">
+          <input
+            type="checkbox"
+            defaultChecked={extraVoice()}
+            onChange={(e) => {
+              setExtraVoice(e.target.checked)
+              if (e.target.checked) speak('달', { voice: 1 })
+            }}
+          />
+          Add the male voice in listening drills
+        </label>
+      </section>
 
       <section className="card">
         <h3>Morning trigger</h3>

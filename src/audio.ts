@@ -35,6 +35,22 @@ function loadManifest() {
 }
 loadManifest()
 
+/** Per-device preference: use the second (male) voice in listening drills. */
+export function extraVoice(): boolean {
+  try {
+    return localStorage.getItem('extraVoice') === '1'
+  } catch {
+    return false
+  }
+}
+export function setExtraVoice(on: boolean) {
+  try {
+    localStorage.setItem('extraVoice', on ? '1' : '0')
+  } catch {
+    /* ignore */
+  }
+}
+
 const onlyKo = (x: string) => x.replace(/[^가-힣]/g, '')
 
 /** Finds the recording even if spacing or punctuation differ slightly. */
@@ -91,7 +107,9 @@ export async function speak(text: string, opts: { voice?: number | 'random'; rat
   const m = await loadManifest()
   const f = m ? findFile(m, t) : undefined
   if (m && f) {
-    const v = opts.voice === 'random' ? f.v[Math.floor(Math.random() * f.v.length)] : f.v.includes(opts.voice ?? 0) ? (opts.voice ?? 0) : f.v[0]
+    // default: the female voice only. The male voice joins "random" plays only if turned on in Settings.
+    const pool = extraVoice() ? f.v : f.v.filter((x) => x === 0)
+    const v = opts.voice === 'random' ? (pool.length ? pool : f.v)[Math.floor(Math.random() * (pool.length || f.v.length))] : f.v.includes(opts.voice ?? 0) ? (opts.voice ?? 0) : f.v[0]
     if (await playUrl(`audio/${m.voices[v]}/${f.h}.mp3`, opts.rate)) return
   }
   const v = 'speechSynthesis' in window ? ttsVoice() : undefined

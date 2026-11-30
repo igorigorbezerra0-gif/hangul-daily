@@ -7,7 +7,8 @@ import edge_tts
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "public" / "audio"
-VOICES = [("sunhi", "ko-KR-SunHiNeural"), ("injoon", "ko-KR-InJoonNeural"), ("hyunsu", "ko-KR-HyunsuMultilingualNeural")]
+# Hyunsu (multilingual) was removed: it glitched on short words. SunHi (female) is the default voice in the app.
+VOICES = [("sunhi", "ko-KR-SunHiNeural"), ("injoon", "ko-KR-InJoonNeural")]
 
 def h(text: str) -> str:
     return hashlib.sha1(text.encode("utf-8")).hexdigest()[:12]
@@ -44,7 +45,7 @@ async def main():
         # isolated syllables/short words are read a bit slower so the sound is clear
         # natural speed: slowing the voice at generation makes it sound artificial (use 🐢 in the app instead)
         rate = "-8%" if len(t) <= 2 else "+0%"
-        vs = [0, 1, 2] if t in multi else [0]
+        vs = [0, 1] if t in multi else [0]
         files[t] = {"h": h(t), "v": vs}
         for i in vs:
             jobs.append(one(sem, t, VOICES[i][0], VOICES[i][1], rate))
