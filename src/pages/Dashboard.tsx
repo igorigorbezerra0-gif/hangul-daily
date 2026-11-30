@@ -205,6 +205,41 @@ export function Dashboard({ go }: { go: (r: string) => void }) {
         </section>
       )}
 
+      <details className="card home-group">
+        <summary>Practice by skill</summary>
+      <section className="grid links">
+        <button className="card link" onClick={() => go('#/hangul')}>
+          <strong>한글 Hangul lesson</strong>
+          <span className="muted small">Letters, sounds, batchim, sound rules</span>
+        </button>
+        <button className="card link" onClick={() => go('#/drills')}>
+          <strong>👂 Listening drills</strong>
+          <span className="muted small">Syllables, ㄱ/ㅋ/ㄲ pairs, sound rules</span>
+        </button>
+        <button className="card link" onClick={() => go('#/write')}>
+          <strong>✍️ Notebook</strong>
+          <span className="muted small">Handwriting tasks for each unit</span>
+        </button>
+        <button className="card link" onClick={() => go('#/speak')}>
+          <strong>🎤 Speaking</strong>
+          <span className="muted small">Shadowing, pronunciation check, role-play</span>
+        </button>
+        <button className="card link" onClick={() => go('#/read')}>
+          <strong>📖 Reading</strong>
+          <span className="muted small">Short texts with what you know</span>
+        </button>
+        <button className="card link" onClick={() => go('#/test')}>
+          <strong>📝 Level test</strong>
+          <span className="muted small">{last ? `Next: ${nextTestDate(last).toLocaleDateString('en', { day: 'numeric', month: 'short' })}` : 'Not taken yet'}</span>
+        </button>
+        <button className="card link" onClick={() => go('#/keyboard')}>
+          <strong>⌨ Korean typing</strong>
+          <span className="muted small">Learn the keyboard layout</span>
+        </button>
+      </section>
+      </details>
+      <details className="card home-group">
+        <summary>Progress and goals</summary>
       <section className="grid stats">
         <div className="stat">
           <div className="stat-n">{stats.words}</div>
@@ -286,36 +321,8 @@ export function Dashboard({ go }: { go: (r: string) => void }) {
         <p className="muted small">Vocabulary is only part of the level; the test also checks grammar, listening and reading.</p>
       </section>
 
-      <section className="grid links">
-        <button className="card link" onClick={() => go('#/hangul')}>
-          <strong>한글 Hangul lesson</strong>
-          <span className="muted small">Letters, sounds, batchim, sound rules</span>
-        </button>
-        <button className="card link" onClick={() => go('#/drills')}>
-          <strong>👂 Listening drills</strong>
-          <span className="muted small">Syllables, ㄱ/ㅋ/ㄲ pairs, sound rules</span>
-        </button>
-        <button className="card link" onClick={() => go('#/write')}>
-          <strong>✍️ Notebook</strong>
-          <span className="muted small">Handwriting tasks for each unit</span>
-        </button>
-        <button className="card link" onClick={() => go('#/speak')}>
-          <strong>🎤 Speaking</strong>
-          <span className="muted small">Shadowing, pronunciation check, role-play</span>
-        </button>
-        <button className="card link" onClick={() => go('#/read')}>
-          <strong>📖 Reading</strong>
-          <span className="muted small">Short texts with what you know</span>
-        </button>
-        <button className="card link" onClick={() => go('#/test')}>
-          <strong>📝 Level test</strong>
-          <span className="muted small">{last ? `Next: ${nextTestDate(last).toLocaleDateString('en', { day: 'numeric', month: 'short' })}` : 'Not taken yet'}</span>
-        </button>
-        <button className="card link" onClick={() => go('#/keyboard')}>
-          <strong>⌨ Korean typing</strong>
-          <span className="muted small">Learn the keyboard layout</span>
-        </button>
-      </section>
+
+      </details>
     </div>
   )
 }

@@ -69,12 +69,19 @@ function ttsVoice(): SpeechSynthesisVoice | undefined {
   return vs.find((v) => /natural|online|neural/i.test(v.name)) ?? vs.find((v) => /google/i.test(v.name)) ?? vs[0]
 }
 
-async function playUrl(url: string, rate = 1): Promise<boolean> {
+let playbackId = 0
+export function stopSpeech() {
+  playbackId++
+  player?.pause()
+  window.speechSynthesis?.cancel()
+}
+
+async function playUrl(url: string, rate: number | undefined, request: number): Promise<boolean> {
   if (!player) return false
   player.pause()
   player.src = url
-  player.defaultPlaybackRate = rate
-  player.playbackRate = rate
+  player.defaultPlaybackRate = rate ?? 1
+  player.playbackRate = rate ?? 1
   ;(player as HTMLAudioElement & { preservesPitch?: boolean }).preservesPitch = true
   try {
     await player.play()
@@ -88,6 +95,7 @@ async function playUrl(url: string, rate = 1): Promise<boolean> {
     // network / decoding hiccup: try once more
     await new Promise((r) => setTimeout(r, 300))
     try {
+      if (request !== playbackId) return true
       player.load()
       await player.play()
       return true
@@ -101,17 +109,19 @@ async function playUrl(url: string, rate = 1): Promise<boolean> {
 export async function speak(text: string, opts: { voice?: number | 'random'; rate?: number } = {}) {
   const t = text.trim()
   if (!t) return
-  player?.pause()
-  speechSynthesis?.cancel()
+  stopSpeech()
+  const request = playbackId
   current = player
   const m = await loadManifest()
+  if (request !== playbackId) return
   const f = m ? findFile(m, t) : undefined
   if (m && f) {
     // default: the female voice only. The male voice joins "random" plays only if turned on in Settings.
     const pool = extraVoice() ? f.v : f.v.filter((x) => x === 0)
     const v = opts.voice === 'random' ? (pool.length ? pool : f.v)[Math.floor(Math.random() * (pool.length || f.v.length))] : f.v.includes(opts.voice ?? 0) ? (opts.voice ?? 0) : f.v[0]
-    if (await playUrl(`audio/${m.voices[v]}/${f.h}.mp3`, opts.rate)) return
+    if (await playUrl(`audio/${m.voices[v]}/${f.h}.mp3`, opts.rate, request)) return
   }
+  if (request !== playbackId) return
   const v = 'speechSynthesis' in window ? ttsVoice() : undefined
   if (!v) {
     // no recorded audio and no Korean voice in this browser: tell the user instead of failing silently

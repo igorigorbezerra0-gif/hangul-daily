@@ -270,3 +270,4 @@ a.tab { text-decoration: none; }
 .typed .ko-input { max-width: none; }
 .nb-mark { margin: 0.3rem 0; }
 .btn.danger { background: var(--bad); border-color: var(--bad); color: #fff; }
+.model-control { border: 0; padding: 0; margin: 0; } .home-group > summary { cursor: pointer; font-weight: 650; } .home-group[open] > summary { margin-bottom: .8rem; }
