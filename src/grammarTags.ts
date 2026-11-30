@@ -1,4 +1,18 @@
-import { GRAMMAR_BY_ID } from './content'
+import { filledSentence, GRAMMAR, GRAMMAR_BY_ID } from './content'
+
+// Authored exercise sentences remain identifiable even for new lessons without a pattern detector.
+const sentenceKey = (s: string) => s.normalize('NFC').replace(/[\s.,!?“”"]/g, '')
+const exerciseLessons = new Map<string, Set<string>>()
+for (const lesson of GRAMMAR) {
+  for (const [question, answer] of lesson.q) {
+    const sentence = filledSentence(question, answer)
+    if (sentence === answer) continue
+    const key = sentenceKey(sentence)
+    const ids = exerciseLessons.get(key) ?? new Set<string>()
+    ids.add(lesson.id)
+    exerciseLessons.set(key, ids)
+  }
+}
 
 const final = (ch: string) => {
   const c = ch.charCodeAt(0) - 0xac00
@@ -6,8 +20,8 @@ const final = (ch: string) => {
 }
 
 /** Detects the main grammar patterns used in a sentence, so cards can link to the lesson. */
-export function grammarTags(s: string): { id: string; title: string }[] {
-  const ids = new Set<string>()
+export function grammarTags(s: string, studied: ReadonlySet<string>): { id: string; title: string }[] {
+  const ids = new Set(exerciseLessons.get(sentenceKey(s)))
   const words = s.replace(/[.,!?]/g, ' ').split(/\s+/).filter(Boolean)
   // past tense: syllable with final ㅆ (not 있) followed by 어 / 지
   for (let i = 0; i < s.length - 1; i++) if (final(s[i]) === 20 && s[i] !== '있' && /[어지]/.test(s[i + 1])) ids.add('g08')
@@ -48,5 +62,5 @@ export function grammarTags(s: string): { id: string; title: string }[] {
   if (/기 때문에/.test(s)) ids.add('h14')
   if (/면서/.test(s)) ids.add('h15')
   if (/고 나서/.test(s)) ids.add('h16')
-  return [...ids].map((id) => ({ id, title: GRAMMAR_BY_ID.get(id)?.title ?? id }))
+  return [...ids].filter(id => studied.has(id)).map(id => ({ id, title: GRAMMAR_BY_ID.get(id)!.title }))
 }

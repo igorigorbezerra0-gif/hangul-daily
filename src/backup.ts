@@ -1,12 +1,16 @@
 import { db, type Card, type DayLog, type KV, type ReviewLog } from './db'
 import { checkKey, isCheckIn } from './year'
+import { mergePractice, practiceKey, type Practice } from './writingWorkshop'
+import { hangulGuides } from './hangulGuides'
 import type { PathState } from './progress'
 import type { PlacementResult } from './placement'
 
 const BACKUP_VERSION = 2
+const guideReadKeys = new Set(hangulGuides.map(guide => 'hangulRead:' + guide.id))
+const isTimestamp = (value: unknown): value is number => typeof value === 'number' && Number.isFinite(value) && value > 0
 
 async function snapshot() {
-  return {
+  return db.transaction('r', [db.cards, db.reviews, db.days, db.kv], async () => ({
     app: 'hangul-daily',
     version: BACKUP_VERSION,
     exportedAt: new Date().toISOString(),
@@ -14,7 +18,7 @@ async function snapshot() {
     reviews: await db.reviews.toArray(),
     days: await db.days.toArray(),
     kv: (await db.kv.toArray()).filter((k) => k.key !== 'contentVersion'),
-  }
+  }))
 }
 
 /** Saves a backup file. On phones it opens the share sheet (WhatsApp, Drive, e-mail…). */
@@ -82,9 +86,30 @@ export async function importBackup(file: File): Promise<{ cards: number; reviews
     const kv = new Map((data.kv as KV[]).map((k) => [k.key, k.value]))
     const get = async <T,>(k: string) => (await db.kv.get(k))?.value as T | undefined
     for (const [key, value] of kv) {
+      if (guideReadKeys.has(key) && isTimestamp(value)) {
+        const local = await get(key)
+        if (!isTimestamp(local) || value > local) await db.kv.put({ key, value })
+        continue
+      }
       if (!checkKey(key) || !isCheckIn(value)) continue
       const local = await get(key)
       if (!isCheckIn(local) || value.updatedAt > local.updatedAt) await db.kv.put({ key, value })
+    }
+    if (kv.has(practiceKey)) {
+      const marks = mergePractice((await get<Practice>(practiceKey)) ?? {}, kv.get(practiceKey))
+      await db.kv.put({ key: practiceKey, value: marks })
+    }
+    const incomingWrites = kv.get('writes')
+    if (incomingWrites && typeof incomingWrites === 'object') {
+      const writes = (await get<Record<string, number>>('writes')) ?? {}
+      for (const [id, at] of Object.entries(incomingWrites)) {
+        if (isTimestamp(at) && at > (writes[id] ?? 0)) writes[id] = at
+      }
+      await db.kv.put({ key: 'writes', value: writes })
+    }
+    const writeDay = kv.get('writeDay')
+    if (typeof writeDay === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(writeDay) && writeDay > ((await get<string>('writeDay')) ?? '')) {
+      await db.kv.put({ key: 'writeDay', value: writeDay })
     }
     const placements = [...((await get<PlacementResult[]>('placements')) ?? []), ...((kv.get('placements') as PlacementResult[]) ?? [])]
     const uniq = [...new Map(placements.map((p) => [p.at, p])).values()].sort((a, b) => a.at - b.at)
