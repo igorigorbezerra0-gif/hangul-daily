@@ -86,6 +86,8 @@ function useRecorder() {
   const [url, setUrl] = useState<string | null>(null)
   const [level, setLevel] = useState(0)
   const [secs, setSecs] = useState(0)
+  const [ready, setReady] = useState(false)
+  const [info, setInfo] = useState('')
   const chunks = useRef<Blob[]>([])
   const raf = useRef(0)
   const timer = useRef(0)
@@ -101,7 +103,12 @@ function useRecorder() {
       cancelAnimationFrame(raf.current)
       clearInterval(timer.current)
       setLevel(0)
-      setUrl(URL.createObjectURL(new Blob(chunks.current, { type: r.mimeType || 'audio/webm' })))
+      setReady(false)
+      // give the mic back right away: phones keep audio on the quiet "call" speaker while the mic is open
+      releaseMic()
+      const blob = new Blob(chunks.current, { type: r.mimeType || 'audio/webm' })
+      setInfo(blob.size < 1500 ? 'empty' : `${Math.round(blob.size / 1024)} KB`)
+      setUrl(blob.size < 1500 ? null : URL.createObjectURL(blob))
       setRec(null)
     }
     // live input level, so you can see the mic is hearing you
@@ -131,9 +138,17 @@ function useRecorder() {
     }, 200)
     r.start(250) // collect data every 250 ms so nothing is lost at the end
     setRec(r)
+    setInfo('')
+    // the first fraction of a second is often lost on phones: only say "speak" once the recorder is running
+    setTimeout(() => setReady(true), 400)
   }
   const stop = () => rec?.state === 'recording' && rec.stop()
-  return { recording: !!rec, url, level, secs, start, stop }
+  /** Fallback: the phone's own recorder (always works), via a file picker with capture. */
+  const fromFile = (f: File) => {
+    setUrl(URL.createObjectURL(f))
+    setInfo('phone recorder')
+  }
+  return { recording: !!rec, url, level, secs, ready, info, start, stop, fromFile }
 }
 
 function stopAllAudio() {
@@ -203,6 +218,7 @@ function SpeakItem({ ko, en, hideKo, onDone }: { ko: string; en: string; hideKo?
               <button className="btn primary rec" onClick={r.stop}>
                 ■ Stop · {r.secs.toFixed(0)}s
               </button>
+              <span className={r.ready ? 'ok small' : 'muted small'}>{r.ready ? 'Speak now' : 'Get ready…'}</span>
               <span className="meter" aria-label="Microphone level">
                 <span style={{ width: `${Math.round(r.level * 100)}%` }} />
               </span>
@@ -212,6 +228,13 @@ function SpeakItem({ ko, en, hideKo, onDone }: { ko: string; en: string; hideKo?
               ● {r.url ? 'Record again' : 'Record yourself'}
             </button>
           )}
+          {!r.recording && (
+            <label className="btn small ghost" title="Records with your phone's own recorder">
+              🎙 Phone recorder
+              <input type="file" accept="audio/*" capture="user" hidden onChange={(e) => e.target.files?.[0] && r.fromFile(e.target.files[0])} />
+            </label>
+          )}
+          {r.info === 'empty' && <span className="bad small">Nothing was recorded. Try again, or use 🎙 Phone recorder.</span>}
           {r.url && !r.recording && (
             <>
               <audio className="my-voice" src={r.url} controls preload="auto" />

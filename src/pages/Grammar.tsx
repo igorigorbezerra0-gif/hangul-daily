@@ -30,7 +30,8 @@ export function Grammar({ id, go }: { id: string; go: (r: string) => void }) {
 
   const startPractice = async () => {
     const notes = (await notesOf([id])) as Note[]
-    setQs(shuffle(makeQuestions(notes, notes, 99)))
+    // every other sentence: type the missing part yourself
+    setQs(shuffle(makeQuestions(notes, notes, 99)).map((q, i) => (i % 2 === 1 ? { ...q, typed: true } : q)))
     setQi(0)
     setPhase('practice')
     window.scrollTo(0, 0)
@@ -40,6 +41,7 @@ export function Grammar({ id, go }: { id: string; go: (r: string) => void }) {
   useEffect(() => {
     if (!q) return
     const onKey = (e: KeyboardEvent) => {
+      if ((e.target as HTMLElement).tagName === 'INPUT') return
       const n = Number(e.key)
       if (n >= 1 && n <= q.options.length) choose(q.options[n - 1])
     }

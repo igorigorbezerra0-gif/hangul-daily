@@ -46,8 +46,8 @@ function makeQ(mode: Mode): Q {
   }
   const r = pick(hangulDeck.readings.filter(([ko, pron]) => `[${ko}]` !== pron))
   const [ko, pron, en, rule] = r
-  const others = shuffle(hangulDeck.readings.filter((x) => x[0] !== ko && x[0].length === ko.length).map((x) => x[1])).slice(0, 1)
-  return { prompt: ko, play: ko, options: shuffle([pron, `[${ko}]`, ...others]), answer: pron, explain: `${ko} ${pron} = ${en} · ${rule}` }
+  const others = shuffle([...new Set(hangulDeck.readings.map((x) => x[3]).filter((x) => x !== rule))]).slice(0, 3)
+  return { prompt: `${ko} → ${pron}`, play: ko, options: shuffle([rule, ...others]), answer: rule, explain: `${ko} ${pron} = ${en} · ${rule}` }
 }
 
 const TITLES: Record<Mode, string> = {
@@ -67,7 +67,7 @@ export function Drills() {
     const nq = makeQ(m)
     setQ(nq)
     setChosen(null)
-    if (m !== 'see' && m !== 'rules' && nq.play) setTimeout(() => speak(nq.play!, { voice: 'random' }), 150)
+    if (m !== 'see' && nq.play) setTimeout(() => speak(nq.play!, { voice: 'random' }), 150)
   }
 
   useEffect(() => {
@@ -79,7 +79,7 @@ export function Drills() {
     if (chosen) return
     setChosen(o)
     setScore((s) => ({ ok: s.ok + (o === q.answer ? 1 : 0), total: s.total + 1 }))
-    if (q.play && (mode === 'see' || mode === 'rules')) speak(q.play)
+    if (q.play && mode === 'see') speak(q.play)
   }
 
   useEffect(() => {
@@ -112,7 +112,7 @@ export function Drills() {
         {mode === 'pairs' && 'Each play uses a random voice (3 different speakers), so your ear learns the sound, not one person. Tip: tense sounds raise the pitch of the vowel.'}
         {mode === 'hear' && 'Listen and pick the syllable you heard.'}
         {mode === 'see' && 'Put the letters together: which block do they make? You hear it after answering.'}
-        {mode === 'rules' && 'How is this word really pronounced?'}
+        {mode === 'rules' && 'Listen. Why does the word sound like this? Pick the rule (the Hangul lesson, section 10, explains each one).'}
       </p>
       <div className="flashcard">
         {q.prompt && <div className="big-ko">{q.prompt}</div>}

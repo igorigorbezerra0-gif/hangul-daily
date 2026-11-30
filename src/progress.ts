@@ -302,6 +302,7 @@ export function stepLabel(s: Step): { title: string; sub: string } {
 // ---------- Questions for checks ----------
 export type QType = 'recog' | 'listen' | 'prod' | 'cloze'
 export interface Question {
+  typed?: boolean // answer by typing in Korean instead of choosing
   note: Note
   type: QType
   prompt: string
@@ -343,7 +344,8 @@ export function makeQuestions(items: Note[], pool: Note[], max = 20): Question[]
       return { note: n, type: 'cloze', prompt: n.ko, play: n.ex?.ko, options: shuffle([n.rom!, ...(n.opts ?? [])]), answer: n.rom! }
     }
     if (n.kind === 'reading') {
-      return { note: n, type: 'recog', prompt: n.ko, play: n.ko, options: shuffle([n.rom!, ...distract((x) => x.rom ?? '', n.rom!)]), answer: n.rom! }
+      // not "pick the spelling" (all options look alike): understand WHY it sounds that way
+      return { note: n, type: 'recog', prompt: `${n.ko} → ${n.rom}`, play: n.ko, options: shuffle([n.info!, ...distract((x) => x.info ?? '', n.info!)]), answer: n.info! }
     }
     let t = types[i % types.length]
     const cloze = clozeOf(n)

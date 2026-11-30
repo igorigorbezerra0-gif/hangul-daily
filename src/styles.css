@@ -266,3 +266,7 @@ a.tab { text-decoration: none; }
 .todo.done .todo-box { background: var(--ok); border-color: var(--ok); color: #fff; }
 .todo.done .todo-text { color: var(--muted); text-decoration: line-through; }
 .todo-text { flex: 1; }
+.typed { width: 100%; max-width: 440px; display: flex; flex-direction: column; gap: 0.5rem; align-items: stretch; }
+.typed .ko-input { max-width: none; }
+.nb-mark { margin: 0.3rem 0; }
+.btn.danger { background: var(--bad); border-color: var(--bad); color: #fff; }

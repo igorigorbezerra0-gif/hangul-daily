@@ -69,7 +69,7 @@ for (const g of gr.lessons) {
 const rd = read('reading.json')
 for (const t of rd.texts) for (const [ko] of t.lines) { addWhole(ko); add(ko) }
 const pl = read('placement.json')
-for (const sec of pl.sections) for (const it of sec.items) { if (sec.id === 'listening') addWhole(it.q); if (it.text) addWhole(it.text); if (sec.id === 'hangul' || sec.id === 'vocab') addWhole(it.q) }
+for (const sec of pl.sections) for (const it of sec.items) { if (sec.id === 'listening') addWhole(it.q); if (it.text) addWhole(it.text); if (sec.id === 'hangul' || sec.id === 'vocab') addWhole(it.q); if (it.audio) addWhole(it.audio) }
 const out = { all: [...texts].filter(Boolean), multiVoice: [...pairTexts] }
 fs.writeFileSync(C('texts.json'), JSON.stringify(out, null, 1))
 console.log(`syllables: ${bank.length}, texts: ${out.all.length}, multi-voice: ${out.multiVoice.length}`)

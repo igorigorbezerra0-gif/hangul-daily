@@ -72,6 +72,7 @@ export function App() {
   else if (seg0 === 'check') page = <Check mode={seg1 as 'pre' | 'unit' | 'level'} target={seg2} go={go} />
   else if (seg0 === 'next') page = <Next />
   else if (seg0 === 'grammar') page = <Grammar id={seg1} go={go} />
+  else if (seg0 === 'hangul' && seg1) page = <HangulLesson go={go} anchor={seg1} />
   else if (seg0 === 'write') page = seg1 ? <Notebook unitId={seg1} go={go} /> : <NotebookList go={go} />
   else if (seg0 === 'read') page = seg1 ? <Reader id={seg1} go={go} /> : <ReaderList go={go} />
   else switch (route) {

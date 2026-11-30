@@ -4,7 +4,15 @@ import { db, getSettings, today, type Card, type Note } from '../db'
 import { grade, type Grade } from '../srs'
 import { speak } from '../audio'
 import { GrammarChips, PlayBtn } from '../components/Ko'
+import { KoreanInput } from '../components/KoreanInput'
 import { UNIT_BY_ID, cardsOfUnit, makeQuestions, notesOf, type Question } from '../progress'
+
+/** Which sections of the Hangul lesson explain each Hangul unit. */
+const HANGUL_READ: Record<string, [string, string][]> = {
+  h1: [['a1', 'How a block is built'], ['a2', 'Basic consonants'], ['a4', 'Basic vowels']],
+  h2: [['a3', 'Plain / aspirated / tense'], ['a5', 'Y-vowels'], ['a6', 'ㅐ and ㅔ'], ['a7', 'Compound vowels']],
+  h3: [['a9', 'Final consonants'], ['a10', 'Sound-change rules']],
+}
 
 export function NoteFace({ note, revealed = true }: { note: Note; revealed?: boolean }) {
   return (
@@ -65,7 +73,9 @@ export function Learn({ unitId, go }: { unitId: string; go: (r: string) => void 
     const pool = await notesOf(UNIT_BY_ID.get(unitId) ? [unitId] : [])
     const notes = items.map((x) => x.note)
     // two questions per word: meaning, then production (letters: sound + listening)
-    const mix = shuffle([...makeQuestions(notes, pool, 99), ...makeQuestions(notes, pool, 99)])
+    // round 2: production questions are typed (real writing in Korean, not just choosing)
+    const round2 = makeQuestions(notes, pool, 99).map((q) => (q.type === 'prod' ? { ...q, typed: true } : q))
+    const mix = shuffle([...makeQuestions(notes, pool, 99), ...round2])
     setQs(mix)
     setQi(0)
     setPhase('quiz')
@@ -114,7 +124,7 @@ export function Learn({ unitId, go }: { unitId: string; go: (r: string) => void 
       if (phase === 'intro' && (e.key === ' ' || e.key === 'Enter')) {
         e.preventDefault()
         nextIntro()
-      } else if (phase === 'quiz' && q) {
+      } else if (phase === 'quiz' && q && (e.target as HTMLElement).tagName !== 'INPUT') {
         const n = Number(e.key)
         if (n >= 1 && n <= q.options.length) choose(q.options[n - 1])
         if (e.key === 'r' && q.play) speak(q.play)
@@ -169,6 +179,16 @@ export function Learn({ unitId, go }: { unitId: string; go: (r: string) => void 
       <div className="progress">
         <div className="progress-bar" style={{ width: `${phase === 'intro' ? ((i + 1) / items.length) * 50 : 50 + (qi / Math.max(1, qs.length)) * 50}%` }} />
       </div>
+      {phase === 'intro' && i === 0 && !revealed && HANGUL_READ[unitId] && (
+        <div className="banner">
+          📖 First, read the explanation for these {unitId === 'h3' ? 'rules' : 'letters'} (2–3 min):{' '}
+          {HANGUL_READ[unitId].map(([id, label]) => (
+            <a key={id} className="chip" href={`#/hangul/${id}`}>
+              {label}
+            </a>
+          ))}
+        </div>
+      )}
       {phase === 'intro' && cur && (
         <>
           <div className="flashcard">
@@ -185,6 +205,37 @@ export function Learn({ unitId, go }: { unitId: string; go: (r: string) => void 
   )
 }
 
+/** Same answer when spacing / punctuation differ; any variant of "아빠 / 아버지" counts. */
+export function sameKorean(typed: string, answer: string) {
+  const norm = (x: string) => x.replace(/[^가-힣a-zA-Z0-9]/g, '')
+  const t = norm(typed)
+  return !!t && [answer, ...answer.split(' / ')].some((v) => norm(v) === t)
+}
+
+function TypedAnswer({ q, chosen, onChoose }: { q: Question; chosen: string | null; onChoose: (o: string) => void }) {
+  const [val, setVal] = useState('')
+  const submit = () => {
+    if (chosen) return
+    onChoose(sameKorean(val, q.answer) ? q.answer : val.trim() || '—')
+  }
+  return (
+    <div className="typed">
+      <KoreanInput value={val} onChange={setVal} onEnter={submit} placeholder="Type in Korean" showKeyboard={false} autoFocus />
+      {!chosen ? (
+        <button className="btn primary" onClick={submit}>
+          Check <span className="kbd">Enter</span>
+        </button>
+      ) : chosen === q.answer ? (
+        <p className="ok">Correct! {q.answer}</p>
+      ) : (
+        <p className="bad">
+          Answer: <span lang="ko">{q.answer}</span>
+        </p>
+      )}
+    </div>
+  )
+}
+
 export function QuestionView({ q, chosen, onChoose, feedback, idk }: { q: Question; chosen: string | null; onChoose: (o: string) => void; feedback?: boolean; idk?: string }) {
   const label =
     q.note.kind === 'letter'
@@ -192,8 +243,12 @@ export function QuestionView({ q, chosen, onChoose, feedback, idk }: { q: Questi
         ? 'Which letter makes this sound?'
         : 'What sound does it make?'
       : q.note.kind === 'reading'
-        ? 'How is it pronounced?'
-        : { recog: 'What does it mean?', listen: 'Listen. What does it mean?', prod: 'How do you say it in Korean?', cloze: 'Which word completes the sentence?' }[q.type]
+        ? 'Why does it sound like this? (listen first)'
+        : q.typed
+          ? q.note.kind === 'grammar'
+            ? 'Type the missing part in Korean'
+            : 'Type it in Korean'
+          : { recog: 'What does it mean?', listen: 'Listen. What does it mean?', prod: 'How do you say it in Korean?', cloze: 'Which word completes the sentence?' }[q.type]
   const opts = idk ? [...q.options, idk] : q.options
   return (
     <div className="flashcard">
@@ -216,6 +271,9 @@ export function QuestionView({ q, chosen, onChoose, feedback, idk }: { q: Questi
       ) : (
         <div className="big-ko">{q.prompt}</div>
       )}
+      {q.typed ? (
+        <TypedAnswer q={q} chosen={chosen} onChoose={onChoose} />
+      ) : (
       <div className={`options ${opts.some((o) => o.length > 22) ? 'one-col' : ''}`}>
         {opts.map((o, k) => (
           <button
@@ -228,6 +286,7 @@ export function QuestionView({ q, chosen, onChoose, feedback, idk }: { q: Questi
           </button>
         ))}
       </div>
+      )}
       {chosen && feedback && chosen !== q.answer && (
         <p className="muted">
           <span lang="ko">{q.note.ko}</span> = {q.note.en}

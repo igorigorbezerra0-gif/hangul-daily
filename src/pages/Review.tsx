@@ -4,6 +4,7 @@ import { buildSession, grade, markCompleted, previewIntervals, revive, type Grad
 import { speak } from '../audio'
 import { GrammarChips, PlayBtn } from '../components/Ko'
 import { KoreanInput } from '../components/KoreanInput'
+import { sameKorean } from './Learn'
 
 const GRADES: { g: Grade; label: string; cls: string }[] = [
   { g: 1, label: 'Again', cls: 'again' },
@@ -180,8 +181,8 @@ export function Review({ go }: { go: (r: string) => void }) {
           <>
             <div className="big-en">{note.en}</div>
             {note.ex && <div className="sentence-en">“{note.ex.en}”</div>}
-            <p className="muted">Say the Korean word (and the sentence) out loud. Typing is optional.</p>
-            {!shown && <KoreanInput value={typed} onChange={setTyped} onEnter={reveal} placeholder="type in Korean (optional)" showKeyboard={false} />}
+            <p className="muted">Type the Korean word (or say it out loud), then check.</p>
+            {!shown && <KoreanInput value={typed} onChange={setTyped} onEnter={reveal} placeholder="type it in Korean, then Enter" showKeyboard={false} />}
           </>
         )}
 
@@ -229,7 +230,7 @@ export function Review({ go }: { go: (r: string) => void }) {
                 <div className="big-ko">
                   {note.ko} <PlayBtn text={note.ko} />
                 </div>
-                {typed && <p className={typed.trim() === note.ko ? 'ok' : 'bad'}>You typed: {typed} {typed.trim() === note.ko ? '✓' : '✗'}</p>}
+                {typed && <p className={sameKorean(typed, note.ko) ? 'ok' : 'bad'}>You typed: {typed} {sameKorean(typed, note.ko) ? '✓ correct' : '✗ compare with the answer'}</p>}
                 {note.ex && (
                   <div className="sentence-ko" lang="ko">
                     {highlight(note.ex.ko, note.ko)} <PlayBtn text={note.ex.ko} />

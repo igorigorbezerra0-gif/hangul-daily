@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { db, today, type Note } from '../db'
+import { grade } from '../srs'
 import { GRAMMAR_BY_ID, UNITS, type Unit } from '../content'
 import { PlayBtn } from '../components/Ko'
 import { notesOf, pathOverview, UNIT_BY_ID, isLearned, type LevelInfo } from '../progress'
@@ -8,6 +9,7 @@ interface Item {
   prompt: string
   play?: string
   answer?: string
+  noteId?: string // missed items go back into review
 }
 interface Task {
   title: string
@@ -32,7 +34,10 @@ function previousVocab(unit: Unit) {
  * Notebook tasks you can check yourself (no AI needed), built from what the unit taught:
  * copying aloud, dictation, writing full sentences with an answer key, and building your own sentence with a model to compare.
  */
-export async function makeTasks(unit: Unit, notes: Note[]): Promise<Task[]> {
+export async function makeTasks(unit: Unit, allNotes: Note[], round = 0): Promise<Task[]> {
+  // each extra round rotates the notes, so "More writing" gives different sentences
+  const k = allNotes.length ? (round * 5) % allNotes.length : 0
+  const notes = [...allNotes.slice(k), ...allNotes.slice(0, k)]
   const letters = notes.filter((n) => n.kind === 'letter')
   const readings = notes.filter((n) => n.kind === 'reading')
   const words = notes.filter((n) => n.kind === 'word' && n.ex?.ko)
@@ -40,12 +45,12 @@ export async function makeTasks(unit: Unit, notes: Note[]): Promise<Task[]> {
   if (letters.length)
     return [
       { title: 'Write each letter 5 times', how: 'Say its sound out loud every time. Stroke order: top to bottom, left to right.', items: letters.map((n) => ({ prompt: n.ko, play: n.ex?.ko })) },
-      { title: 'Syllable dictation', how: 'Play, write the syllable you hear, then check.', items: letters.filter((_, i) => i % 2 === 0).slice(0, 8).map((n, i) => ({ prompt: `#${i + 1}`, play: n.ex?.ko, answer: n.ex?.ko })) },
+      { title: 'Syllable dictation', how: 'Play, write the syllable you hear, then check.', items: letters.filter((_, i) => i % 2 === 0).slice(0, 8).map((n, i) => ({ prompt: `#${i + 1}`, play: n.ex?.ko, answer: n.ex?.ko, noteId: n.id })) },
     ]
   if (readings.length)
     return [
-      { title: 'Word dictation', how: 'Play, write the word as it is SPELLED, then check.', items: readings.slice(0, 8).map((n, i) => ({ prompt: `#${i + 1}`, play: n.ko, answer: n.ko })) },
-      { title: 'Write the real pronunciation', how: 'Next to each word, write how it sounds in Hangul brackets, like 입니다 → [임니다]. Then check.', items: readings.slice(0, 8).map((n) => ({ prompt: n.ko, play: n.ko, answer: `${n.rom} · ${n.info}` })) },
+      { title: 'Word dictation', how: 'Play, write the word as it is SPELLED, then check.', items: readings.slice(0, 8).map((n, i) => ({ prompt: `#${i + 1}`, play: n.ko, answer: n.ko, noteId: n.id })) },
+      { title: 'Write the real pronunciation', how: 'Next to each word, write how it sounds in Hangul brackets, like 입니다 → [임니다]. Then check.', items: readings.slice(0, 8).map((n) => ({ prompt: n.ko, play: n.ko, answer: `${n.rom} · ${n.info}`, noteId: n.id })) },
     ]
   if (grammar.length) {
     const g = GRAMMAR_BY_ID.get(unit.id)
@@ -53,7 +58,7 @@ export async function makeTasks(unit: Unit, notes: Note[]): Promise<Task[]> {
     const vocab = pv ? ((await notesOf([pv.id])) as Note[]).filter((n) => n.kind === 'word') : []
     return [
       { title: 'Copy 3 times, out loud', how: 'Write each sentence 3 times while saying it. Underline the grammar part.', items: (g?.ex ?? []).slice(0, 2).map(([ko, en]) => ({ prompt: `${ko}  (${en})`, play: ko })) },
-      { title: 'Write the full sentence', how: 'Write the WHOLE sentence with the right form, then check. Correct mistakes in another color.', items: grammar.slice(0, 5).map((n) => ({ prompt: `${n.ko}  (${n.en})`, play: n.ex!.ko, answer: n.ex!.ko })) },
+      { title: 'Write the full sentence', how: 'Write the WHOLE sentence with the right form, then check. Correct mistakes in another color.', items: grammar.slice(0, 5).map((n) => ({ prompt: `${n.ko}  (${n.en})`, play: n.ex!.ko, answer: n.ex!.ko, noteId: n.id })) },
       {
         title: 'Build your own sentence',
         how: `For each word, write one sentence using ${g?.pattern ?? 'this pattern'}. Then compare with the model: did you use the word, the pattern, and the right particles?`,
@@ -64,11 +69,11 @@ export async function makeTasks(unit: Unit, notes: Note[]): Promise<Task[]> {
   const g = recentGrammar(unit)
   return [
     { title: 'Copy 3 times, out loud', how: 'Write each sentence 3 times while saying it. Underline the new word.', items: words.slice(0, 3).map((n) => ({ prompt: `${n.ex!.ko}  (${n.ex!.en})`, play: n.ex!.ko })) },
-    { title: 'Dictation', how: 'Play each sentence (🐢 if needed), write it, then check and correct in another color.', items: words.slice(3, 7).map((n, i) => ({ prompt: `#${i + 1}`, play: n.ex!.ko, answer: n.ex!.ko })) },
+    { title: 'Dictation', how: 'Play each sentence (🐢 if needed), write it, then check and correct in another color.', items: words.slice(3, 7).map((n, i) => ({ prompt: `#${i + 1}`, play: n.ex!.ko, answer: n.ex!.ko, noteId: n.id })) },
     {
       title: 'Build your own sentence',
       how: g ? `Write one sentence with each word, using ${g.pattern} (your latest grammar). Then compare with the model sentence.` : 'Write one sentence with each word. Then compare with the model sentence.',
-      items: words.slice(7, 11).map((n) => ({ prompt: `${n.ko.split(' / ')[0]} (${n.en})`, answer: `Model: ${n.ex!.ko} (${n.ex!.en})` })),
+      items: words.slice(7, 11).map((n) => ({ prompt: `${n.ko.split(' / ')[0]} (${n.en})`, answer: `Model: ${n.ex!.ko} (${n.ex!.en})`, noteId: n.id })),
     },
   ]
 }
@@ -118,15 +123,29 @@ export function Notebook({ unitId, go }: { unitId: string; go: (r: string) => vo
   const unit = UNIT_BY_ID.get(unitId)
   const [tasks, setTasks] = useState<Task[] | null>(null)
   const [shown, setShown] = useState<Set<string>>(new Set())
+  const [marks, setMarks] = useState<Record<string, boolean>>({})
+  const [round, setRound] = useState(0)
 
   useEffect(() => {
-    if (unit) notesOf([unitId]).then((n) => makeTasks(unit, n)).then(setTasks)
-  }, [unitId]) // eslint-disable-line react-hooks/exhaustive-deps
+    if (unit) notesOf([unitId]).then((n) => makeTasks(unit, n, round)).then(setTasks)
+    setShown(new Set())
+    setMarks({})
+  }, [unitId, round]) // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!unit) return <div className="page">Unit not found.</div>
   if (!tasks) return <div className="page">Loading…</div>
 
+  const all = tasks.flatMap((t, ti) => t.items.map((it, k) => ({ it, key: `${ti}-${k}` }))).filter((x) => x.it.answer)
+  const missed = all.filter((x) => marks[x.key] === false)
+  const marked = all.filter((x) => x.key in marks).length
+
   const done = async () => {
+    // what you got wrong comes back in your reviews soon
+    const ids = [...new Set(missed.map((x) => x.it.noteId).filter(Boolean))] as string[]
+    for (const id of ids) {
+      const c = await db.cards.get(`${id}:recog`)
+      if (c?.srs) await grade(c, 1, 0)
+    }
     const w = await getWrites()
     w[unitId] = Date.now()
     await db.kv.put({ key: 'writes', value: w })
@@ -156,11 +175,21 @@ export function Notebook({ unitId, go }: { unitId: string; go: (r: string) => vo
                     </span>
                     {it.play && <PlayBtn text={it.play} slow />}
                     {it.answer && !shown.has(key) && (
-                      <button className="btn small ghost" onClick={() => setShown(new Set([...shown, key]))}>
+                      <button className="btn small ghost" onClick={() => setShown((sh) => new Set([...sh, key]))}>
                         Check
                       </button>
                     )}
                   </div>
+                  {it.answer && shown.has(key) && (
+                    <div className="row gap nb-mark">
+                      <button className={`btn small ${marks[key] === true ? 'primary' : ''}`} onClick={() => setMarks((m) => ({ ...m, [key]: true }))}>
+                        ✓ I got it
+                      </button>
+                      <button className={`btn small ${marks[key] === false ? 'danger' : ''}`} onClick={() => setMarks((m) => ({ ...m, [key]: false }))}>
+                        ✗ I missed it
+                      </button>
+                    </div>
+                  )}
                   {it.answer && shown.has(key) && (
                     <div className="nb-answer" lang="ko">
                       {it.answer}
@@ -172,6 +201,28 @@ export function Notebook({ unitId, go }: { unitId: string; go: (r: string) => vo
           </div>
         </section>
       ))}
+      {marked > 0 && (
+        <section className="card">
+          <h3>
+            Result: {marked - missed.length}/{marked} right
+          </h3>
+          {missed.length > 0 ? (
+            <>
+              <p className="small">Write each of these 3 more times, saying it out loud. They'll also come back in your reviews.</p>
+              {missed.map((x) => (
+                <div key={x.key} className="nb-answer" lang="ko">
+                  {x.it.answer}
+                </div>
+              ))}
+            </>
+          ) : (
+            <p className="ok small">Everything right. 👏</p>
+          )}
+        </section>
+      )}
+      <button className="btn block" onClick={() => (setRound(round + 1), window.scrollTo(0, 0))}>
+        ✍️ More writing (new sentences)
+      </button>
       <button className="btn primary big block" onClick={done}>
         I wrote it ✓
       </button>

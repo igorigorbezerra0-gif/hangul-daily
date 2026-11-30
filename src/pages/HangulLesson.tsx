@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import lesson from '../../content/hangul.json'
 import { Ko, KoText, PlayBtn } from '../components/Ko'
 import { HangulTabs } from '../components/HangulTabs'
@@ -12,8 +13,11 @@ interface Section {
   rules?: { name: string; how: string; why: string; examples: { ko: string; pron: string; en: string }[] }[]
 }
 
-export function HangulLesson({ go }: { go: (r: string) => void }) {
+export function HangulLesson({ go, anchor }: { go: (r: string) => void; anchor?: string }) {
   const sections = lesson.sections as Section[]
+  useEffect(() => {
+    if (anchor) setTimeout(() => document.getElementById(anchor)?.scrollIntoView({ behavior: 'smooth' }), 100)
+  }, [anchor])
   return (
     <div className="page lesson">
       <HangulTabs on="lesson" />

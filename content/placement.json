@@ -50,52 +50,57 @@
      "lv": 1
     },
     {
-     "q": "읽어요 is pronounced…",
-     "a": "[일거요]",
+     "audio": "읽어요",
+     "q": "읽어요 → [일거요]: which rule makes it sound like this?",
+     "a": "Linking",
      "d": [
-      "[익어요]",
-      "[이거요]",
-      "[잉거요]"
+      "Nasalization",
+      "Aspiration with ㅎ",
+      "ㄹ rule"
      ],
      "lv": 2
     },
     {
-     "q": "입니다 is pronounced…",
-     "a": "[임니다]",
+     "audio": "입니다",
+     "q": "입니다 → [임니다]: which rule makes it sound like this?",
+     "a": "Nasalization",
      "d": [
-      "[입니다]",
-      "[인니다]",
-      "[이니다]"
+      "Tensing",
+      "ㄹ rule",
+      "Linking"
      ],
      "lv": 2
     },
     {
-     "q": "같이 is pronounced…",
-     "a": "[가치]",
+     "audio": "같이",
+     "q": "같이 → [가치]: which rule makes it sound like this?",
+     "a": "Palatalization",
      "d": [
-      "[가티]",
-      "[가디]",
-      "[갇이]"
+      "Nasalization",
+      "Linking",
+      "Aspiration with ㅎ"
      ],
      "lv": 2
     },
     {
-     "q": "좋아요 is pronounced…",
-     "a": "[조아요]",
+     "audio": "좋아요",
+     "q": "좋아요 → [조아요]: which rule makes it sound like this?",
+     "a": "Weak ㅎ",
      "d": [
-      "[조하요]",
-      "[조타요]",
-      "[족아요]"
+      "Tensing",
+      "ㄹ rule",
+      "Palatalization"
      ],
      "lv": 2
     },
     {
-     "q": "신라 is pronounced…",
-     "a": "[실라]",
+     "audio": "신라",
+     "q": "신라 → [실라]: which rule makes it sound like this?",
+     "a": "ㄹ rule",
      "d": [
-      "[신나]",
-      "[신라]",
-      "[시나]"
+      "Linking",
+      "Palatalization",
+      "Weak ㅎ"
      ],
      "lv": 3
     }
