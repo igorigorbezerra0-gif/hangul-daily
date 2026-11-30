@@ -1,0 +1,7 @@
+node_modules
+dist
+.venv
+data/*.json
+.claude/settings.local.json
+CLAUDE.md
+content/texts.json

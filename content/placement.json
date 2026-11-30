@@ -1,0 +1,104 @@
+{
+  "version": 1,
+  "note": "Answer, don't guess. 'I don't know' gives the test better information than a lucky guess. A section stops early after 3 misses in a row.",
+  "sections": [
+    {
+      "id": "hangul",
+      "title": "Hangul reading",
+      "desc": "How is it pronounced?",
+      "items": [
+        { "q": "바다", "a": "ba-da", "d": ["pa-ta", "ba-ta", "ma-da"], "lv": 1 },
+        { "q": "거울", "a": "geo-ul", "d": ["go-ul", "geo-ol", "gu-eul"], "lv": 1 },
+        { "q": "꽃", "a": "kkot", "d": ["kot", "got", "kkoch"], "lv": 1 },
+        { "q": "읽어요", "a": "il-geo-yo", "d": ["ik-eo-yo", "il-eo-yo", "ing-eo-yo"], "lv": 2 },
+        { "q": "입니다", "a": "[임니다]", "d": ["[입니다]", "[인니다]", "[이니다]"], "lv": 2 },
+        { "q": "같이", "a": "[가치]", "d": ["[가티]", "[가디]", "[갇이]"], "lv": 2 },
+        { "q": "좋아요", "a": "[조아요]", "d": ["[조하요]", "[조타요]", "[족아요]"], "lv": 2 },
+        { "q": "신라", "a": "[실라]", "d": ["[신나]", "[신라]", "[시나]"], "lv": 3 }
+      ]
+    },
+    {
+      "id": "vocab",
+      "title": "Vocabulary",
+      "desc": "What does it mean?",
+      "bands": [500, 500, 1000, 1000],
+      "items": [
+        { "q": "사람", "a": "person", "d": ["house", "water", "time"], "lv": 1 },
+        { "q": "먹다", "a": "to eat", "d": ["to sleep", "to go", "to buy"], "lv": 1 },
+        { "q": "오늘", "a": "today", "d": ["tomorrow", "yesterday", "always"], "lv": 1 },
+        { "q": "크다", "a": "to be big", "d": ["to be small", "to be many", "to be good"], "lv": 1 },
+        { "q": "친구", "a": "friend", "d": ["teacher", "family", "child"], "lv": 1 },
+        { "q": "시간", "a": "time / hour", "d": ["money", "place", "weather"], "lv": 1 },
+        { "q": "날씨", "a": "weather", "d": ["season", "sky", "air"], "lv": 2 },
+        { "q": "가끔", "a": "sometimes", "d": ["always", "never", "often"], "lv": 2 },
+        { "q": "빌리다", "a": "to borrow", "d": ["to return", "to sell", "to send"], "lv": 2 },
+        { "q": "아프다", "a": "to be sick / to hurt", "d": ["to be tired", "to be busy", "to be hungry"], "lv": 2 },
+        { "q": "준비", "a": "preparation", "d": ["practice", "plan", "promise"], "lv": 2 },
+        { "q": "조용하다", "a": "to be quiet", "d": ["to be clean", "to be comfortable", "to be convenient"], "lv": 2 },
+        { "q": "경험", "a": "experience", "d": ["opinion", "effort", "result"], "lv": 3 },
+        { "q": "줄이다", "a": "to reduce", "d": ["to increase", "to repeat", "to change"], "lv": 3 },
+        { "q": "실수", "a": "mistake", "d": ["success", "habit", "accident"], "lv": 3 },
+        { "q": "익숙하다", "a": "to be used to / familiar", "d": ["to be strange", "to be difficult", "to be simple"], "lv": 3 },
+        { "q": "제출하다", "a": "to submit", "d": ["to apply", "to explain", "to cancel"], "lv": 3 },
+        { "q": "환경", "a": "environment", "d": ["economy", "culture", "society"], "lv": 3 },
+        { "q": "꾸준히", "a": "steadily / consistently", "d": ["suddenly", "barely", "secretly"], "lv": 4 },
+        { "q": "갈등", "a": "conflict", "d": ["agreement", "influence", "tradition"], "lv": 4 },
+        { "q": "극복하다", "a": "to overcome", "d": ["to avoid", "to accept", "to imitate"], "lv": 4 },
+        { "q": "의존하다", "a": "to depend on", "d": ["to ignore", "to resist", "to supply"], "lv": 4 },
+        { "q": "뚜렷하다", "a": "to be distinct / clear", "d": ["to be vague", "to be rare", "to be shallow"], "lv": 4 },
+        { "q": "부담", "a": "burden", "d": ["benefit", "reward", "interest"], "lv": 4 }
+      ]
+    },
+    {
+      "id": "listening",
+      "title": "Listening",
+      "desc": "Listen (as many times as you want). What was said?",
+      "items": [
+        { "q": "감사합니다", "a": "Thank you.", "d": ["I'm sorry.", "Hello.", "Goodbye."], "lv": 1 },
+        { "q": "물 좀 주세요.", "a": "Water, please.", "d": ["Give me rice, please.", "Where is the water?", "I don't want water."], "lv": 1 },
+        { "q": "지금 몇 시예요?", "a": "What time is it now?", "d": ["Where are you now?", "How old are you?", "How much is it?"], "lv": 1 },
+        { "q": "화장실이 어디예요?", "a": "Where is the bathroom?", "d": ["Is the bathroom clean?", "Where is the kitchen?", "When does it open?"], "lv": 1 },
+        { "q": "주말에 뭐 했어요?", "a": "What did you do on the weekend?", "d": ["What will you do on the weekend?", "Where did you go yesterday?", "Are you busy this weekend?"], "lv": 2 },
+        { "q": "내일 같이 영화 볼래요?", "a": "Do you want to watch a movie together tomorrow?", "d": ["Did you watch a movie together yesterday?", "Which movie did you like?", "I watched the movie alone."], "lv": 2 },
+        { "q": "길이 막혀서 조금 늦을 것 같아요.", "a": "The traffic is bad, so I think I'll be a little late.", "d": ["I left early, so I'll arrive soon.", "I got lost, so I went home.", "The road is closed, so the meeting is cancelled."], "lv": 3 },
+        { "q": "시간 있으면 저 좀 도와줄 수 있어요?", "a": "If you have time, could you help me?", "d": ["I don't have time to help you.", "Thank you for helping me yesterday.", "Can I help you with something?"], "lv": 3 }
+      ]
+    },
+    {
+      "id": "grammar",
+      "title": "Grammar",
+      "desc": "Choose what fits the blank.",
+      "items": [
+        { "q": "저___ 학생이에요.", "a": "는", "d": ["를", "에", "도록"], "lv": 1, "point": "Topic particle 은/는" },
+        { "q": "커피___ 마셔요.", "a": "를", "d": ["이", "에", "는데"], "lv": 1, "point": "Object particle 을/를" },
+        { "q": "학교___ 가요.", "a": "에", "d": ["에서", "한테", "이"], "lv": 1, "point": "Destination 에" },
+        { "q": "도서관___ 공부해요.", "a": "에서", "d": ["에", "를", "가"], "lv": 1, "point": "Place of action 에서" },
+        { "q": "어제 영화를 ___.", "a": "봤어요", "d": ["봐요", "볼 거예요", "보세요"], "lv": 1, "point": "Past tense -았/었어요" },
+        { "q": "내일 친구를 ___.", "a": "만날 거예요", "d": ["만났어요", "만나고", "만나서"], "lv": 1, "point": "Future -(으)ㄹ 거예요" },
+        { "q": "한국어를 잘하___ 싶어요.", "a": "고", "d": ["게", "지", "면"], "lv": 1, "point": "Want to -고 싶다" },
+        { "q": "그 사람은 지금 자___ 있어요.", "a": "고", "d": ["어", "게", "지"], "lv": 2, "point": "Progressive -고 있다" },
+        { "q": "돈이 없___ 아무것도 못 샀어요.", "a": "어서", "d": ["지만", "으면", "으려고"], "lv": 2, "point": "Reason -아/어서" },
+        { "q": "비가 ___ 우산을 가져가세요.", "a": "오니까", "d": ["와서", "오지만", "오면서"], "lv": 2, "point": "Reason with commands -(으)니까" },
+        { "q": "주말에 시간이 있___ 같이 영화 볼까요?", "a": "으면", "d": ["어서", "지만", "고"], "lv": 2, "point": "Condition -(으)면" },
+        { "q": "숙제를 다 ___ 후에 게임을 해요.", "a": "한", "d": ["할", "하는", "하던"], "lv": 2, "point": "After -(으)ㄴ 후에" },
+        { "q": "한국에 가 ___ 적이 있어요?", "a": "본", "d": ["볼", "보는", "봐"], "lv": 2, "point": "Experience -아/어 본 적이 있다" },
+        { "q": "하늘을 보니까 비가 올 ___ 같아요.", "a": "것", "d": ["수", "줄", "때"], "lv": 2, "point": "Guess -(으)ㄹ 것 같다" },
+        { "q": "이 문을 열___ 돼요?", "a": "어도", "d": ["어서", "려고", "고"], "lv": 3, "point": "Permission -아/어도 되다" },
+        { "q": "열심히 공부했___ 시험에 떨어졌어요.", "a": "는데도", "d": ["으니까", "어서", "으면"], "lv": 3, "point": "Despite -는데도" },
+        { "q": "친구가 그 영화가 재미있___ 했어요.", "a": "다고", "d": ["냐고", "자고", "라고"], "lv": 3, "point": "Indirect speech -다고 하다" },
+        { "q": "문을 열자___ 고양이가 뛰어 나갔어요.", "a": "마자", "d": ["면서", "도록", "니까"], "lv": 3, "point": "As soon as -자마자" }
+      ]
+    },
+    {
+      "id": "reading",
+      "title": "Reading",
+      "desc": "Read and answer.",
+      "items": [
+        { "text": "저는 매일 아침 7시에 일어나요. 그리고 커피를 마셔요.", "q": "What does the person do after waking up?", "a": "Drinks coffee", "d": ["Eats breakfast", "Goes to work", "Exercises"], "lv": 1 },
+        { "text": "오늘은 비가 와서 집에 있었어요. 집에서 드라마를 세 편 봤어요.", "q": "Why did the person stay home?", "a": "Because it rained", "d": ["Because they were sick", "Because a friend visited", "Because they had work"], "lv": 2 },
+        { "text": "민수 씨는 한국어를 2년 동안 배웠지만 아직 말하기가 어렵다고 해요. 그래서 요즘 한국 친구와 매주 대화 연습을 해요.", "q": "What is Minsu doing these days?", "a": "Practicing conversation with a Korean friend every week", "d": ["Taking a writing class every day", "Teaching Korean to a friend", "He stopped studying because it was hard"], "lv": 3 },
+        { "text": "회사 근처로 이사한 후에 출퇴근 시간이 한 시간에서 십 분으로 줄었다. 덕분에 아침에 운동할 여유가 생겼다.", "q": "What changed after the move?", "a": "The commute got much shorter, so there is time to exercise", "d": ["The commute got longer, so they stopped exercising", "They changed companies", "They now exercise at night instead"], "lv": 4 }
+      ]
+    }
+  ]
+}

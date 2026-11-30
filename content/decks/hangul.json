@@ -1,0 +1,27 @@
+{
+  "deck": "hangul",
+  "title": "Hangul: letters and sound rules",
+  "letters": [
+    ["ㄱ", "g / k", "가"], ["ㄴ", "n", "나"], ["ㄷ", "d / t", "다"], ["ㄹ", "r / l", "라"], ["ㅁ", "m", "마"],
+    ["ㅂ", "b / p", "바"], ["ㅅ", "s (sh before ㅣ)", "사"], ["ㅇ", "silent / ng", "아"], ["ㅈ", "j", "자"],
+    ["ㅊ", "ch (aspirated)", "차"], ["ㅋ", "k (aspirated)", "카"], ["ㅌ", "t (aspirated)", "타"], ["ㅍ", "p (aspirated)", "파"],
+    ["ㅎ", "h", "하"], ["ㄲ", "kk (tense)", "까"], ["ㄸ", "tt (tense)", "따"], ["ㅃ", "pp (tense)", "빠"],
+    ["ㅆ", "ss (tense)", "싸"], ["ㅉ", "jj (tense)", "짜"],
+    ["ㅏ", "a", "아"], ["ㅓ", "eo (open, unrounded)", "어"], ["ㅗ", "o (rounded)", "오"], ["ㅜ", "u", "우"],
+    ["ㅡ", "eu (lips stretched)", "으"], ["ㅣ", "i", "이"], ["ㅑ", "ya", "야"], ["ㅕ", "yeo", "여"], ["ㅛ", "yo", "요"],
+    ["ㅠ", "yu", "유"], ["ㅐ", "ae (≈ e)", "애"], ["ㅔ", "e", "에"], ["ㅒ", "yae", "얘"], ["ㅖ", "ye", "예"],
+    ["ㅘ", "wa", "와"], ["ㅙ", "we", "왜"], ["ㅚ", "we (oe)", "외"], ["ㅝ", "wo", "워"], ["ㅞ", "we", "웨"],
+    ["ㅟ", "wi", "위"], ["ㅢ", "ui", "의"]
+  ],
+  "readings": [
+    ["음악", "[으막]", "music", "Linking"], ["한국어", "[한구거]", "Korean language", "Linking"],
+    ["입니다", "[임니다]", "is (formal)", "Nasalization"], ["한국말", "[한궁말]", "Korean speech", "Nasalization"],
+    ["감사합니다", "[감사함니다]", "thank you", "Nasalization"], ["학교", "[학꾜]", "school", "Tensing"],
+    ["식당", "[식땅]", "restaurant", "Tensing"], ["좋다", "[조타]", "to be good", "Aspiration"],
+    ["축하해요", "[추카해요]", "congratulations", "Aspiration"], ["좋아요", "[조아요]", "it's good", "Weak ㅎ"],
+    ["괜찮아요", "[괜차나요]", "it's okay", "Weak ㅎ"], ["같이", "[가치]", "together", "Palatalization"],
+    ["설날", "[설랄]", "Lunar New Year", "ㄹ rule"], ["맛있어요", "[마시써요]", "it's delicious", "Linking"],
+    ["꽃", "[꼳]", "flower", "Final t"], ["부엌", "[부억]", "kitchen", "Final k"], ["앞", "[압]", "front", "Final p"],
+    ["의사", "[의사]", "doctor", "ㅢ at start"], ["회의", "[회이]", "meeting", "ㅢ in middle"]
+  ]
+}

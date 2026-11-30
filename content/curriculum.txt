@@ -1,0 +1,867 @@
+# Curriculum source. Format:
+#   "# L | title"            → level
+#   "## id | title"          → unit (≈15 items, studied in order, each ends with a check)
+#   "@core a b"              → items a..b-1 from content/decks/core.json
+#   "ko|en|sentence|translation|note|emoji"
+# Words come from the user's Anki deck (corrected), plus a few essentials.
+
+# 1 | Basic 1 · TOPIK 1 foundations
+## b01 | Survival words 1
+@core 0 25
+## b02 | Survival words 2
+@core 25 50
+## b03 | Everyday verbs 1
+듣다|to hear / to listen|음악을 들어요.|I listen to music.|Irregular ㄷ→ㄹ: 들어요.|🎧
+자다|to sleep|저는 11시에 자요.|I sleep at 11.||😴
+일어나다|to get up / to wake up|아침 7시에 일어나요.|I get up at 7 in the morning.||⏰
+주다|to give|친구에게 선물을 줘요.|I give my friend a present.|To elders: 드리다.|🎁
+받다|to receive|생일 선물을 받았어요.|I received a birthday present.||📦
+사다|to buy|시장에서 과일을 사요.|I buy fruit at the market.||🛒
+만들다|to make|엄마가 김밥을 만들어요.|Mom makes gimbap.||
+생각하다|to think|그 문제를 생각해요.|I think about that problem.||🤔
+살다|to live|저는 상파울루에 살아요.|I live in São Paulo.||🏠
+입다|to wear (clothes)|오늘은 청바지를 입어요.|Today I'm wearing jeans.|Only clothes. Hats/glasses: 쓰다. Shoes: 신다.|👕
+앉다|to sit|여기 앉으세요.|Please sit here.||🪑
+걷다|to walk|공원에서 걸어요.|I walk in the park.|Irregular ㄷ→ㄹ: 걸어요.|🚶
+쓰다|to write / to use / to wear (hat, glasses)|이름을 여기에 써요.|I write my name here.|Also "to be bitter". Polite: 써요.|✍️
+시작하다|to start|수업이 9시에 시작해요.|Class starts at 9.||
+끝나다|to end|영화가 끝났어요.|The movie ended.||🏁
+## b04 | Everyday verbs 2
+뛰다|to run / to jump|아이들이 운동장에서 뛰어요.|The kids run on the field.||🏃
+울다|to cry|아기가 울어요.|The baby is crying.||😢
+웃다|to laugh / to smile|친구가 크게 웃어요.|My friend laughs loudly.||😄
+필요하다|to need|저는 시간이 필요해요.|I need time.|The thing needed takes 이/가: 시간이 필요해요.|
+기억하다|to remember|그 이름을 기억해요?|Do you remember that name?||
+도착하다|to arrive|버스가 곧 도착해요.|The bus arrives soon.||
+맡다|to smell / to be in charge of|꽃 냄새를 맡아요.|I smell the flowers.|냄새를 맡다 = to smell something.|👃
+눕다|to lie down|침대에 누워요.|I lie down on the bed.|Irregular ㅂ: 누워요.|🛌
+달리다|to run|매일 아침 달려요.|I run every morning.||
+팔다|to sell|이 가게는 빵을 팔아요.|This store sells bread.||
+찾다|to look for / to find|열쇠를 찾고 있어요.|I'm looking for my keys.||🔍
+돕다|to help|친구를 도와요.|I help my friend.|Irregular ㅂ: 도와요.|🤝
+대답하다|to answer|질문에 대답해요.|I answer the question.||
+싫어하다|to dislike|저는 비를 싫어해요.|I don't like rain.||👎
+출발하다|to depart|기차가 10시에 출발해요.|The train departs at 10.||
+## b05 | Everyday verbs 3
+씻다|to wash|손을 씻어요.|I wash my hands.||🧼
+닦다|to wipe / to brush|창문을 닦아요.|I wipe the window.|이를 닦다 = to brush your teeth.|
+벗다|to take off (clothes, shoes)|집에서 신발을 벗어요.|I take off my shoes at home.||
+부르다|to call / to sing|친구 이름을 불러요.|I call my friend's name.|노래를 부르다 = to sing. Polite: 불러요.|
+열다|to open|문을 열어요.|I open the door.||🚪
+닫다|to close|창문을 닫아요.|I close the window.||
+쉬다|to rest|주말에 집에서 쉬어요.|I rest at home on the weekend.||
+운전하다|to drive|아빠가 운전해요.|Dad drives.||🚗
+출근하다|to go to work|8시에 출근해요.|I go to work at 8.||
+퇴근하다|to leave work|6시에 퇴근해요.|I leave work at 6.||
+요리하다|to cook|저녁에 요리해요.|I cook in the evening.||🍳
+춤추다|to dance|파티에서 춤춰요.|I dance at the party.||💃
+노래하다|to sing|가수가 노래해요.|The singer sings.||🎤
+연습하다|to practice|매일 발음을 연습해요.|I practice pronunciation every day.||
+가르치다|to teach|선생님이 한국어를 가르쳐요.|The teacher teaches Korean.||
+## b06 | Everyday verbs 4
+꿈꾸다|to dream|어젯밤에 이상한 꿈을 꿨어요.|I had a strange dream last night.|꿈을 꾸다 = to have a dream.|💭
+깨다|to wake up / to break|새벽에 잠이 깼어요.|I woke up at dawn.|Also 컵을 깨다 = to break a cup.|
+빌려주다|to lend|친구에게 책을 빌려줘요.|I lend my friend a book.||
+빌리다|to borrow|도서관에서 책을 빌려요.|I borrow books from the library.||📚
+보내다|to send|엄마에게 문자를 보내요.|I send Mom a text.||📨
+약속하다|to promise|내일 오기로 약속했어요.|I promised to come tomorrow.||🤞
+거짓말하다|to lie|거짓말하지 마세요.|Don't lie.||🤥
+사과하다|to apologize|늦어서 사과했어요.|I apologized for being late.|사과 alone = apple or apology.|🙇
+소개하다|to introduce|친구를 소개할게요.|Let me introduce my friend.||
+만지다|to touch|그림을 만지지 마세요.|Don't touch the painting.||✋
+결혼하다|to marry|언니가 내년에 결혼해요.|My older sister gets married next year.|N와/과 결혼하다 = to marry N.|💍
+축하하다|to congratulate|생일 축하해요!|Happy birthday!||🎉
+걱정하다|to worry|걱정하지 마세요.|Don't worry.||😟
+준비하다|to prepare|여행을 준비해요.|I'm preparing for the trip.||
+이야기하다|to talk / to chat|친구와 이야기해요.|I talk with my friend.||💬
+## b07 | Everyday verbs 5
+죽다|to die|그 영화에서 주인공이 죽어요.|The main character dies in that movie.|For elders: 돌아가시다.|
+고백하다|to confess (love)|드디어 고백했어요.|I finally confessed.|Very common in K-dramas.|💌
+싸우다|to fight / to argue|동생과 자주 싸워요.|I often fight with my younger sibling.||
+날다|to fly|새가 하늘을 날아요.|A bird flies in the sky.||🕊️
+기다|to crawl|아기가 기어요.|The baby crawls.||
+구르다|to roll|공이 굴러가요.|The ball rolls away.||
+밀다|to push|문을 미세요.|Push the door.||
+당기다|to pull|문을 당기세요.|Pull the door.||
+들어가다|to go in|방에 들어가요.|I go into the room.|들어오다 = to come in (toward the speaker).|
+나가다|to go out|밖에 나가요.|I go outside.|나오다 = to come out (toward the speaker).|🚪
+태어나다|to be born|저는 2000년에 태어났어요.|I was born in 2000.||👶
+누르다|to press|버튼을 누르세요.|Press the button.|Polite: 눌러요.|🔘
+타다|to ride / to get on|버스를 타요.|I take the bus.|Object takes 을/를: 버스를 타다. Also "to burn".|🚌
+내리다|to get off / to come down|여기서 내려요.|I get off here.|비가 내리다 = rain falls.|
+갈아타다|to transfer (vehicles)|다음 역에서 갈아타요.|I transfer at the next station.||🔄
+## b08 | Question words & connectors
+누가|who (as subject)|누가 왔어요?|Who came?|누구 + 가 = 누가.|
+어떻게|how|어떻게 가요?|How do you get there?||
+어느|which|어느 나라 사람이에요?|Which country are you from?|Always before a noun.|
+얼마나|how much / how long|얼마나 걸려요?|How long does it take?||
+얼마|how much (price)|이거 얼마예요?|How much is this?||💰
+어디서|where (at / from)|어디서 일해요?|Where do you work?|Short for 어디에서.|
+그리고|and (then)|밥을 먹어요. 그리고 커피를 마셔요.|I eat. And then I drink coffee.|Links sentences, not nouns.|
+하지만|but|비싸요. 하지만 좋아요.|It's expensive. But it's good.||
+그래서|so / therefore|피곤해요. 그래서 일찍 자요.|I'm tired. So I go to bed early.||
+그러면|then / in that case|비가 와요? 그러면 집에 있어요.|Is it raining? Then let's stay home.||
+아니면|or (between sentences)|커피 마실래요? 아니면 차 마실래요?|Want coffee? Or tea?||
+이나|or (between nouns)|커피나 차 주세요.|Coffee or tea, please.|나 after a vowel, 이나 after a consonant: 물이나.|
+때문에|because of|비 때문에 늦었어요.|I was late because of the rain.||
+그래도|still / even so|힘들어요. 그래도 계속해요.|It's hard. Still, I keep going.||
+그런데|but / by the way|그런데 이름이 뭐예요?|By the way, what's your name?|Spoken: 근데.|
+만약|if (supposing)|만약 비가 오면 안 가요.|If it rains, I won't go.|Used with -(으)면.|
+## b09 | Pronouns & people
+나|I (casual)|나는 학생이야.|I'm a student. (casual)|With elders/strangers use 저.|
+우리|we / our|우리 집에 와요.|Come to our house.|Koreans say 우리 엄마 ("our mom") for "my mom".|
+저희|we (humble)|저희 회사는 서울에 있어요.|Our company is in Seoul.|Humble 우리. Never includes the listener.|
+너|you (casual)|너 어디 가?|Where are you going? (casual)|Only close friends or younger people.|
+너희|you all (casual)|너희 내일 와?|Are you guys coming tomorrow?||
+그|he / that|그 사람은 의사예요.|That person is a doctor.|In speech say 그 사람 or the name, not 그 alone.|
+그녀|she|그녀는 가수예요.|She is a singer.|Mostly written. In speech use the name.|
+그들|they|그들은 친구예요.|They are friends.|Mostly written.|
+얘|this person (near me)|얘는 제 동생이에요.|This is my younger sibling.|이 아이 → 얘. Casual.|
+쟤|that person (over there)|쟤 누구야?|Who's that over there?|저 아이 → 쟤.|
+걔|that person (not here)|걔 어제 왔어?|Did he/she come yesterday?|그 아이 → 걔.|
+아저씨|middle-aged man / sir|아저씨, 이거 얼마예요?|Sir, how much is this?||👨
+아주머니|middle-aged woman / ma'am|아주머니가 친절해요.|The lady is kind.|아줌마 is casual and can sound rude.|👩
+어르신|elderly person (respectful)|어르신, 여기 앉으세요.|Please sit here, sir.||👴
+아기|baby|아기가 자요.|The baby is sleeping.||👶
+## b10 | Family
+아빠 / 아버지 / 아버님|dad / father / father (honorific)|우리 아버지는 회사원이에요.|My father is an office worker.|아빠 = affectionate; 아버지 = respectful; 아버님 = very formal or someone else's father.|👨
+엄마 / 어머니 / 어머님|mom / mother / mother (honorific)|어머니가 요리를 잘하세요.|My mother cooks well.|Same levels as 아빠 / 아버지 / 아버님.|👩
+할아버지|grandfather|할아버지가 시골에 사세요.|My grandfather lives in the countryside.|Very formal: 할아버님.|👴
+할머니|grandmother|할머니가 김치를 만드세요.|Grandma makes kimchi.|Very formal: 할머님.|👵
+아들 / 아드님|son / son (honorific)|아들이 둘 있어요.|I have two sons.|아드님 = someone else's son. (Not 아들님.)|👦
+딸 / 따님|daughter / daughter (honorific)|딸이 대학생이에요.|My daughter is a college student.|따님 = someone else's daughter.|👧
+형 / 형님|older brother (said by a man)|형은 군대에 있어요.|My older brother is in the military.|Women say 오빠.|
+누나 / 누님|older sister (said by a man)|누나가 결혼했어요.|My older sister got married.|Women say 언니.|
+남편|husband|남편은 요리사예요.|My husband is a chef.||
+아내|wife|아내가 출장 갔어요.|My wife went on a business trip.||
+삼촌|uncle (father's brother)|삼촌이 미국에 살아요.|My uncle lives in the US.||
+이모|aunt (mother's sister)|이모가 놀러 왔어요.|My aunt came to visit.|Also used warmly for a restaurant lady: 이모, 여기요!|
+사촌|cousin|사촌하고 같이 놀았어요.|I played with my cousin.||
+조카|nephew / niece|조카가 귀여워요.|My nephew is cute.||
+쌍둥이|twins|그 형제는 쌍둥이예요.|Those brothers are twins.||👯
+## b11 | Honorific verbs & words
+먹다 / 드시다|to eat / to eat (honorific)|할머니, 진지 드세요.|Grandma, please eat.|잡수시다 is even more honorific.|🍚
+자다 / 주무시다|to sleep / to sleep (honorific)|안녕히 주무세요.|Good night. (to elders)||
+있다 / 계시다|to be (somewhere) / (honorific)|사장님 지금 계세요?|Is the boss in now?|For "to have", honorific is 있으시다.|
+주다 / 드리다|to give / to give (to elders)|부모님께 선물을 드려요.|I give my parents a present.||
+말하다 / 말씀하다|to speak / to speak (honorific)|선생님이 말씀하셨어요.|The teacher said so.||
+묻다 / 여쭈다|to ask / to ask (humbly, to elders)|선생님께 여쭤볼게요.|I'll ask the teacher.||
+보다 / 뵙다|to see / to see (humbly)|처음 뵙겠습니다.|Nice to meet you. (formal)||
+아프다 / 편찮으시다|to be sick / (honorific, for elders)|할아버지가 편찮으세요.|Grandpa is unwell.||
+죽다 / 돌아가시다|to die / to pass away (respectful)|할머니가 작년에 돌아가셨어요.|My grandmother passed away last year.||
+말 / 말씀|words / words (honorific)|좋은 말씀 감사합니다.|Thank you for your kind words.||
+생일 / 생신|birthday / birthday (honorific)|아버지 생신이 언제예요?|When is your father's birthday?||🎂
+밥 / 진지|meal / meal (honorific)|진지 잡수셨어요?|Have you eaten? (to an elder)||
+집 / 댁|house / house (honorific)|선생님 댁이 어디세요?|Where do you live, teacher?||
+이름 / 성함|name / name (honorific)|성함이 어떻게 되세요?|May I have your name?|The polite way to ask a name.|
+나이 / 연세|age / age (honorific)|할머니 연세가 어떻게 되세요?|How old is your grandmother?|연세 only for elders.|
+높임말 / 반말|polite speech / casual speech|처음 만난 사람에게는 높임말을 써요.|Use polite speech with people you just met.||
+## b12 | Food & drinks 1
+국|soup|아침에 미역국을 먹어요.|I have seaweed soup in the morning.||🍲
+국수|noodles|점심에 국수를 먹었어요.|I had noodles for lunch.||🍜
+고기|meat|고기를 구워요.|I grill meat.||🥩
+스테이크|steak|스테이크를 주문했어요.|I ordered a steak.||🥩
+치즈|cheese|빵에 치즈를 넣어요.|I put cheese on the bread.||🧀
+과일|fruit|매일 과일을 먹어요.|I eat fruit every day.||🍎
+야채|vegetables|야채를 많이 드세요.|Eat lots of vegetables.|채소 is the more standard word.|🥦
+샐러드|salad|샐러드 하나 주세요.|One salad, please.||🥗
+콜라|cola|콜라 두 병 주세요.|Two bottles of cola, please.||🥤
+술|alcohol|저는 술을 안 마셔요.|I don't drink alcohol.||🍶
+맥주|beer|시원한 맥주 마시고 싶어요.|I want a cold beer.||🍺
+소금|salt|소금 좀 주세요.|Pass me the salt, please.||🧂
+설탕|sugar|커피에 설탕을 넣어요?|Do you put sugar in your coffee?||
+계란|egg|계란 프라이를 만들어요.|I make a fried egg.|Also 달걀.|🥚
+빵|bread|아침에 빵을 먹어요.|I eat bread in the morning.||🍞
+우유|milk|우유 한 잔 마셔요.|I drink a glass of milk.||🥛
+## b13 | Food & drinks 2
+커피|coffee|커피 한 잔 주세요.|One coffee, please.||☕
+케이크|cake|생일 케이크를 샀어요.|I bought a birthday cake.||🍰
+생선|fish (as food)|저녁에 생선을 구웠어요.|I grilled fish for dinner.|Live fish = 물고기.|🐟
+식사|meal|식사하셨어요?|Have you eaten? (polite)|A polite greeting.|🍽️
+음식|food|한국 음식을 좋아해요.|I like Korean food.||
+맵다|to be spicy|이 김치는 너무 매워요.|This kimchi is too spicy.|Irregular ㅂ: 매워요. Before a noun: 매운 음식.|🌶️
+짜다|to be salty|국이 좀 짜요.|The soup is a bit salty.||
+달다|to be sweet|이 케이크는 너무 달아요.|This cake is too sweet.||🍬
+쓰다|to be bitter|약이 써요.|The medicine is bitter.|Same spelling as 쓰다 "to write".|
+시다|to be sour|레몬이 셔요.|The lemon is sour.||🍋
+식당|restaurant / cafeteria|학교 식당에서 점심을 먹어요.|I eat lunch at the school cafeteria.||🍴
+배고프다|to be hungry|배고파요. 밥 먹어요.|I'm hungry. Let's eat.||
+배부르다|to be full|너무 배불러요.|I'm so full.|Polite: 배불러요.|
+맛없다|to taste bad|이 음식은 맛없어요.|This food doesn't taste good.|Pronounced [마덥따].|
+## b14 | Colors
+빨간색|red|빨간색 사과가 맛있어요.|Red apples are tasty.|빨갛다 = to be red; before a noun: 빨간.|🔴
+주황색|orange (color)|주황색 옷을 입었어요.|I wore orange clothes.||🟠
+노란색|yellow|노란색 우산을 샀어요.|I bought a yellow umbrella.||🟡
+초록색|green|초록색을 좋아해요.|I like green.||🟢
+파란색|blue|하늘이 파란색이에요.|The sky is blue.|Also 파랑.|🔵
+보라색|purple|보라색 꽃이 예뻐요.|The purple flower is pretty.||🟣
+갈색|brown|갈색 가방이 있어요.|I have a brown bag.||🟤
+분홍색|pink|분홍색 셔츠를 입어요.|I wear a pink shirt.||🩷
+하늘색|sky blue|하늘색 바지가 예뻐요.|The sky-blue pants are pretty.||
+하얀색|white|하얀색 신발을 샀어요.|I bought white shoes.|Also 흰색.|⚪
+회색|gray|회색 고양이가 귀여워요.|The gray cat is cute.||🩶
+검은색|black|검은색 코트를 입어요.|I wear a black coat.|Also 검정색.|⚫
+밝다|to be bright|방이 밝아요.|The room is bright.|Pronounced [박따]. Before a noun: 밝은.|☀️
+어둡다|to be dark|밖이 어두워요.|It's dark outside.|Irregular ㅂ. Before a noun: 어두운.|🌑
+색|color|무슨 색을 좋아해요?|What color do you like?||🎨
+## b15 | Home
+방|room|제 방은 작아요.|My room is small.||
+거실|living room|가족이 거실에 있어요.|The family is in the living room.||🛋️
+부엌|kitchen|엄마가 부엌에서 요리해요.|Mom cooks in the kitchen.|Pronounced [부억].|
+화장실|bathroom / toilet|화장실이 어디예요?|Where is the bathroom?||🚻
+침실|bedroom|침실이 두 개 있어요.|There are two bedrooms.||🛏️
+현관|entrance (of a home)|현관에서 신발을 벗어요.|Take off your shoes at the entrance.||
+복도|hallway|복도에서 뛰지 마세요.|Don't run in the hallway.||
+서재|study (room)|아빠는 서재에서 책을 읽어요.|Dad reads in the study.||📖
+베란다|balcony|베란다에 꽃이 있어요.|There are flowers on the balcony.||
+지하실|basement|지하실은 어두워요.|The basement is dark.||
+천장|ceiling|천장이 높아요.|The ceiling is high.||
+바닥|floor|바닥에 앉아요.|I sit on the floor.||
+지붕|roof|지붕이 빨간색이에요.|The roof is red.||🏠
+창문|window|창문을 열어 주세요.|Please open the window.||🪟
+계단|stairs|계단으로 올라가요.|I go up the stairs.||
+마당|yard|마당에서 개가 놀아요.|The dog plays in the yard.||
+## b16 | Furniture & appliances
+가구|furniture|새 가구를 샀어요.|I bought new furniture.||
+침대|bed|침대가 편해요.|The bed is comfortable.||🛏️
+의자|chair|의자에 앉으세요.|Please sit on the chair.||🪑
+책상|desk|책상 위에 책이 있어요.|There's a book on the desk.||
+소파|sofa|소파에서 텔레비전을 봐요.|I watch TV on the sofa.||🛋️
+텔레비전|television|텔레비전을 켜요.|I turn on the TV.|Short: 티비.|📺
+냉장고|refrigerator|우유가 냉장고에 있어요.|The milk is in the fridge.||🧊
+선반|shelf|선반에 책을 놓아요.|I put books on the shelf.||
+식탁|dining table|식탁에서 밥을 먹어요.|We eat at the dining table.||
+에어컨|air conditioner|더워요. 에어컨 켜 주세요.|It's hot. Please turn on the AC.||❄️
+선풍기|electric fan|선풍기가 시원해요.|The fan is nice and cool.||
+히터|heater|겨울에는 히터를 켜요.|In winter I turn on the heater.||
+가스레인지|gas stove|가스레인지를 꺼요.|I turn off the gas stove.||
+전자레인지|microwave|전자레인지에 데워요.|I heat it in the microwave.||
+거울|mirror|거울을 봐요.|I look in the mirror.||🪞
+## b17 | Body 1
+몸|body|몸이 안 좋아요.|I don't feel well.|Literally "my body is not good".|
+머리|head / hair|머리가 아파요.|I have a headache.|Also hair: 머리를 감다 = to wash your hair.|
+얼굴|face|얼굴이 빨개요.|Your face is red.||🙂
+눈|eye|눈이 예뻐요.|You have pretty eyes.|Same word as snow ❄️.|👁️
+눈썹|eyebrow|눈썹이 진해요.|My eyebrows are thick.||
+코|nose|코가 높아요.|He has a high nose.||👃
+입|mouth|입을 벌리세요.|Open your mouth.||👄
+입술|lips|입술이 건조해요.|My lips are dry.||
+이|tooth|이가 아파요.|My tooth hurts.|Formal: 치아.|🦷
+귀|ear|귀가 커요.|He has big ears.||👂
+볼|cheek|아기 볼이 귀여워요.|The baby's cheeks are cute.||
+머리카락|hair (strands)|머리카락이 길어요.|My hair is long.||
+목|neck / throat|목이 아파요.|My throat hurts.||
+어깨|shoulder|어깨가 넓어요.|He has broad shoulders.||
+팔|arm|팔이 아파요.|My arm hurts.||💪
+손|hand|손을 씻으세요.|Wash your hands.||✋
+## b18 | Body 2
+손가락|finger|손가락이 길어요.|My fingers are long.||
+손톱|fingernail|손톱을 깎아요.|I cut my nails.||💅
+가슴|chest|가슴이 아파요.|My chest hurts.|Also emotional: 가슴이 뛰어요 (my heart races).|
+배|stomach / belly|배가 아파요.|My stomach hurts.|Also pear 🍐 and boat 🚢.|
+등|back|등이 가려워요.|My back is itchy.||
+엉덩이|butt / hips|엉덩이가 아파요.|My butt hurts.||
+다리|leg / bridge|다리가 길어요.|She has long legs.|Also bridge 🌉.|🦵
+무릎|knee|무릎이 아파요.|My knee hurts.||
+발|foot|발이 차가워요.|My feet are cold.||🦶
+발가락|toe|발가락을 다쳤어요.|I hurt my toe.||
+발톱|toenail|발톱을 깎아요.|I cut my toenails.||
+근육|muscle|운동해서 근육이 생겼어요.|I got muscles from working out.||💪
+심장|heart (organ)|심장이 빨리 뛰어요.|My heart is beating fast.|Emotional heart: 마음.|❤️
+피|blood|손에서 피가 나요.|My hand is bleeding.||🩸
+턱|chin / jaw|턱이 아파요.|My jaw hurts.||
+뼈|bone|다리 뼈가 부러졌어요.|I broke my leg bone.||🦴
+피부|skin|피부가 좋아요.|You have nice skin.||
+허리|waist / lower back|허리가 아파요.|My lower back hurts.||
+## b19 | Health
+건강|health|건강이 제일 중요해요.|Health is the most important thing.|건강하다 = to be healthy.|
+병원|hospital|병원에 가야 해요.|I have to go to the hospital.||🏥
+약국|pharmacy|약국에서 약을 사요.|I buy medicine at the pharmacy.||💊
+약|medicine|약을 먹었어요.|I took medicine.|Koreans "eat" medicine: 약을 먹다.|💊
+의사|doctor|의사 선생님을 만났어요.|I saw the doctor.|Also means "intention" (different hanja).|🩺
+간호사|nurse|간호사가 친절해요.|The nurse is kind.||
+환자|patient|환자가 많아요.|There are many patients.||
+감기|cold (illness)|감기에 걸렸어요.|I caught a cold.|감기에 걸리다 = to catch a cold.|🤧
+기침|cough|기침을 해요.|I'm coughing.||
+열|fever|열이 나요.|I have a fever.|Also the number ten.|🤒
+두통|headache|두통이 심해요.|My headache is bad.|Everyday speech: 머리가 아파요.|
+아프다|to be sick / to hurt|어디가 아파요?|Where does it hurt?|Polite: 아파요.|
+주사|injection|주사를 맞았어요.|I got a shot.|주사를 맞다 = to get a shot.|💉
+구급차|ambulance|구급차를 불러 주세요!|Call an ambulance!||🚑
+알레르기|allergy|저는 땅콩 알레르기가 있어요.|I'm allergic to peanuts.||
+## b20 | Weather
+날씨|weather|오늘 날씨가 어때요?|How's the weather today?||🌤️
+하늘|sky|하늘이 맑아요.|The sky is clear.||
+해|sun|해가 떴어요.|The sun has risen.|Also "year".|☀️
+달|moon|달이 밝아요.|The moon is bright.|Also "month".|🌙
+구름|cloud|구름이 많아요.|It's very cloudy.||☁️
+비|rain|비가 와요.|It's raining.|비가 오다 = to rain.|🌧️
+눈|snow|눈이 와요.|It's snowing.|Same word as eye.|❄️
+바람|wind / wish|바람이 불어요.|The wind is blowing.|Also "hope / wish".|💨
+안개|fog|안개가 꼈어요.|It's foggy.||🌫️
+기온|temperature (air)|기온이 낮아요.|The temperature is low.||🌡️
+맑다|to be clear (sky)|오늘은 맑아요.|It's clear today.|Forecasts write 맑음.|
+춥다|to be cold (weather)|겨울은 추워요.|Winter is cold.|Irregular ㅂ: 추워요. Objects: 차갑다.|🥶
+덥다|to be hot (weather)|여름은 더워요.|Summer is hot.|Irregular ㅂ: 더워요. Objects: 뜨겁다.|🥵
+천둥|thunder|천둥 소리가 무서워요.|The sound of thunder is scary.||
+번개|lightning|번개가 쳐요.|Lightning strikes.||⚡
+## b21 | Seasons & time of day
+계절|season|어느 계절을 좋아해요?|Which season do you like?||
+사계절|four seasons|한국은 사계절이 있어요.|Korea has four seasons.||
+봄|spring|봄에 꽃이 펴요.|Flowers bloom in spring.||🌸
+여름|summer|여름에 바다에 가요.|I go to the beach in summer.||🏖️
+가을|autumn|가을 하늘이 높아요.|The autumn sky is high.||🍂
+겨울|winter|겨울에 스키를 타요.|I ski in winter.||⛄
+장마|rainy season|7월은 장마예요.|July is the rainy season.||☔
+아침|morning / breakfast|아침을 먹었어요?|Did you have breakfast?|아침 = morning AND breakfast.|🌅
+오전|a.m. / morning|오전 10시에 만나요.|Let's meet at 10 a.m.||
+오후|afternoon / p.m.|오후 3시에 수업이 있어요.|I have class at 3 p.m.||
+저녁|evening / dinner|저녁에 뭐 먹을까요?|What shall we have for dinner?|저녁 = evening AND dinner.|🌇
+밤|night|밤에 잠이 안 와요.|I can't sleep at night.|Also chestnut 🌰.|🌃
+분|minute|10분만 기다려 주세요.|Please wait just 10 minutes.||
+초|second|30초 남았어요.|30 seconds left.||⏱️
+반|half|지금 3시 반이에요.|It's 3:30 now.|Also "class": 반 친구 = classmate.|
+## b22 | School 1
+초등학교|elementary school|동생은 초등학교에 다녀요.|My sibling goes to elementary school.||🏫
+중학교|middle school|중학교 때 친구예요.|He's my friend from middle school.||
+고등학교|high school|고등학교를 졸업했어요.|I graduated from high school.||
+대학교|university|대학교에서 경영을 공부해요.|I study business at university.||🎓
+대학원|graduate school|대학원에 가고 싶어요.|I want to go to grad school.||
+유치원|kindergarten|아이가 유치원에 가요.|The child goes to kindergarten.||
+교실|classroom|교실에 학생이 많아요.|There are many students in the classroom.||
+운동장|sports field (school)|운동장에서 축구를 해요.|We play soccer on the field.||
+체육관|gymnasium|체육관에서 농구를 해요.|We play basketball in the gym.||
+교수|professor|교수님께 이메일을 보냈어요.|I sent the professor an email.|Address as 교수님.|
+배우다|to learn|한국어를 배워요.|I'm learning Korean.||
+읽다|to read|책을 읽어요.|I read a book.|Pronounced [익따]; 읽어요 = [일거요].|📖
+말하다|to speak / to say|천천히 말해 주세요.|Please speak slowly.||🗣️
+체육|P.E. (class)|체육 시간이 제일 좋아요.|P.E. is my favorite class.||
+매점|school snack shop|매점에서 빵을 샀어요.|I bought bread at the school store.|매장 = store / sales floor.|
+## b23 | School 2
+연필|pencil|연필 있어요?|Do you have a pencil?||✏️
+펜|pen|펜 좀 빌려주세요.|Can I borrow a pen?||🖊️
+지우개|eraser|지우개로 지워요.|I erase it with an eraser.||
+책|book|이 책 재미있어요.|This book is interesting.||📕
+교과서|textbook|교과서를 펴세요.|Open your textbooks.||
+공책|notebook|공책에 써요.|I write in my notebook.||📓
+종이|paper|종이 한 장 주세요.|One sheet of paper, please.||📄
+칠판|blackboard|칠판을 보세요.|Look at the board.||
+분필|chalk|분필이 없어요.|There's no chalk.||
+가방|bag|가방이 무거워요.|My bag is heavy.||🎒
+가위|scissors|가위로 종이를 잘라요.|I cut paper with scissors.||✂️
+자음|consonant|한글에는 자음이 19개 있어요.|Hangul has 19 consonants.|14 basic + 5 double.|
+모음|vowel|한글에는 모음이 21개 있어요.|Hangul has 21 vowels.||
+## b24 | Places 1
+영화관|movie theater|영화관에서 영화를 봐요.|I watch a movie at the theater.|Also 극장.|🎬
+극장|theater|극장에서 연극을 봤어요.|I saw a play at the theater.||🎭
+편의점|convenience store|편의점에서 물을 사요.|I buy water at the convenience store.||🏪
+도서관|library|도서관에서 공부해요.|I study at the library.||📚
+서점|bookstore|서점에서 책을 샀어요.|I bought a book at the bookstore.||
+은행|bank|은행에 가야 해요.|I have to go to the bank.||🏦
+헬스장|gym|퇴근 후에 헬스장에 가요.|I go to the gym after work.||🏋️
+미용실|hair salon|미용실에서 머리를 잘랐어요.|I got a haircut at the salon.||💇
+노래방|karaoke room|친구들과 노래방에 가요.|I go to karaoke with friends.||🎤
+수영장|swimming pool|수영장이 깨끗해요.|The pool is clean.||🏊
+공원|park|공원에서 산책해요.|I take a walk in the park.||🌳
+놀이터|playground|아이들이 놀이터에서 놀아요.|Kids play at the playground.||
+놀이공원|amusement park|주말에 놀이공원에 갔어요.|I went to an amusement park on the weekend.||🎢
+동물원|zoo|동물원에 판다가 있어요.|There's a panda at the zoo.||🦁
+카페|café|카페에서 친구를 만나요.|I meet my friend at a café.||☕
+## b25 | Places 2
+시장|market|시장에 사람이 많아요.|There are many people at the market.||
+시청|city hall|시청 앞에서 만나요.|Let's meet in front of city hall.||
+경찰서|police station|경찰서에 신고했어요.|I reported it to the police.||👮
+소방서|fire station|소방서가 가까워요.|The fire station is close.||🚒
+대사관|embassy|대사관에서 비자를 받았어요.|I got a visa at the embassy.||
+목욕탕|public bath|할아버지와 목욕탕에 갔어요.|I went to the public bath with Grandpa.||♨️
+PC방|PC café|친구들이 PC방에서 게임해요.|My friends play games at the PC café.||🖥️
+볼링장|bowling alley|볼링장에 가 봤어요?|Have you been to a bowling alley?||🎳
+도심|downtown|도심은 차가 많아요.|Downtown has a lot of cars.||🏙️
+시설|facilities|이 건물은 시설이 좋아요.|This building has good facilities.||
+장소|place|약속 장소가 어디예요?|Where's the meeting place?||📍
+위치|location|가게 위치를 알려 주세요.|Please tell me where the store is.||
+역|station|역 앞에서 기다릴게요.|I'll wait in front of the station.||🚉
+가게|store / shop|가게 문을 열었어요.|The shop opened.||🏬
+백화점|department store|백화점에서 옷을 샀어요.|I bought clothes at the department store.||
+## b26 | Transport
+자동차|car|새 자동차를 샀어요.|I bought a new car.|Usually just 차.|🚗
+버스|bus|버스가 안 와요.|The bus isn't coming.||🚌
+택시|taxi|택시를 타요.|I take a taxi.||🚕
+자전거|bicycle|자전거를 타요.|I ride a bike.||🚲
+오토바이|motorcycle|오토바이가 빨라요.|Motorcycles are fast.||🏍️
+지하철|subway|지하철로 출근해요.|I commute by subway.||🚇
+기차|train|기차로 부산에 가요.|I go to Busan by train.||🚆
+비행기|airplane|비행기를 타고 한국에 가요.|I'm flying to Korea.||✈️
+배|boat / ship|배를 타고 섬에 가요.|I go to the island by boat.|Also stomach and pear.|🚢
+헬리콥터|helicopter|헬리콥터 소리가 시끄러워요.|The helicopter is loud.||🚁
+도로|road|도로가 막혀요.|The road is jammed.||🛣️
+횡단보도|crosswalk|횡단보도를 건너요.|I cross at the crosswalk.||🚸
+버스 정류장|bus stop|버스 정류장에서 기다려요.|I wait at the bus stop.||🚏
+지하철역|subway station|지하철역이 어디예요?|Where is the subway station?||
+기차역|train station|기차역에서 만나요.|Let's meet at the train station.||
+## b27 | Getting around
+공항|airport|공항까지 얼마나 걸려요?|How long does it take to the airport?||🛫
+항구|port|항구에 배가 많아요.|There are many ships in the port.||⚓
+엘리베이터|elevator|엘리베이터를 타세요.|Take the elevator.||🛗
+에스컬레이터|escalator|에스컬레이터 옆에 있어요.|It's next to the escalator.||
+티켓|ticket|티켓을 예매했어요.|I booked a ticket.|Also 표.|🎫
+교통카드|transit card|교통카드를 충전해요.|I top up my transit card.||💳
+빠르다|to be fast|지하철이 빨라요.|The subway is fast.|Polite: 빨라요 (르-irregular).|
+느리다|to be slow|버스가 느려요.|The bus is slow.||🐢
+가깝다|to be close|집이 회사에서 가까워요.|My home is close to work.|Irregular ㅂ: 가까워요.|
+멀다|to be far|학교가 멀어요.|School is far.||
+방향|direction|이 방향이 맞아요?|Is this the right direction?||🧭
+직진하다|to go straight|100미터 직진하세요.|Go straight for 100 meters.||⬆️
+돌다|to turn|오른쪽으로 도세요.|Turn right.|Polite: 돌아요; request: 도세요.|
+돌아가다|to go back|집으로 돌아가요.|I go back home.||
+왼쪽|left|왼쪽으로 가세요.|Go left.||⬅️
+오른쪽|right|화장실은 오른쪽에 있어요.|The bathroom is on the right.||➡️
+## b28 | Position words
+앞|front|집 앞에 공원이 있어요.|There's a park in front of my house.|N 앞에 = in front of N.|
+뒤|back / behind|학교 뒤에 산이 있어요.|There's a mountain behind the school.||
+옆|side / next to|제 옆에 앉으세요.|Sit next to me.||
+위|top / above / on|책상 위에 컵이 있어요.|There's a cup on the desk.||⬆️
+아래|below / under|의자 아래에 고양이가 있어요.|There's a cat under the chair.|Also 밑.|⬇️
+안|inside|가방 안에 지갑이 있어요.|My wallet is in my bag.||
+밖|outside|밖에 비가 와요.|It's raining outside.|Pronounced [박].|
+동쪽|east|해는 동쪽에서 떠요.|The sun rises in the east.||
+서쪽|west|해는 서쪽으로 져요.|The sun sets in the west.||
+남쪽|south|부산은 남쪽에 있어요.|Busan is in the south.||
+북쪽|north|북쪽은 추워요.|The north is cold.||
+## b29 | Shopping 1
+쇼핑|shopping|주말에 쇼핑했어요.|I went shopping on the weekend.||🛍️
+점원|store clerk|점원이 친절해요.|The clerk is kind.||
+손님|customer / guest|손님, 뭐 찾으세요?|What are you looking for? (to a customer)|고객 = customer (formal, business).|
+현금|cash|현금으로 계산할게요.|I'll pay in cash.||💵
+신용카드|credit card|신용카드 돼요?|Do you take credit cards?||💳
+할인|discount|지금 30% 할인해요.|It's 30% off now.||🏷️
+영수증|receipt|영수증 주세요.|Receipt, please.||🧾
+세금|tax|세금이 포함됐어요?|Is tax included?||
+무료|free (of charge)|배송은 무료예요.|Shipping is free.||🆓
+비싸다|to be expensive|이 가방은 너무 비싸요.|This bag is too expensive.||
+싸다|to be cheap / to pack|시장은 과일이 싸요.|Fruit is cheap at the market.|Also "to pack / wrap": 짐을 싸다.|
+가격|price|가격이 얼마예요?|What's the price?|비용 = cost / expense.|
+계산대|checkout counter|계산대는 저쪽이에요.|The checkout is over there.||
+장바구니|shopping basket / cart|장바구니에 넣었어요.|I put it in the cart.|Also the online cart.|🧺
+주차장|parking lot|주차장이 어디예요?|Where is the parking lot?||🅿️
+## b30 | Shopping 2
+탈의실|fitting room|탈의실에서 입어 봐도 돼요?|Can I try it on in the fitting room?||
+주문|order|주문하시겠어요?|Are you ready to order?|주문하다 = to order.|
+결제|payment|결제는 카드로 할게요.|I'll pay by card.||
+쿠폰|coupon|쿠폰 있어요?|Do you have a coupon?||🎟️
+배송|shipping / delivery|배송은 3일 걸려요.|Delivery takes 3 days.||🚚
+택배|parcel delivery|택배가 왔어요.|A package arrived.|The courier service and the package itself.|📦
+반품|return (of goods)|이거 반품하고 싶어요.|I'd like to return this.||
+환불|refund|환불 받을 수 있어요?|Can I get a refund?||
+교환|exchange|사이즈 교환 돼요?|Can I exchange the size?||🔁
+행사|event / sale event|이번 주에 행사가 있어요.|There's a sale event this week.|이벤트 is also used.|
+후기|review (of a product)|후기를 보고 샀어요.|I bought it after reading reviews.||⭐
+서비스 센터|service center|휴대폰을 서비스 센터에 맡겼어요.|I left my phone at the service center.||
+비용|cost / expense|여행 비용이 많이 들어요.|The trip costs a lot.||
+고객|customer (formal)|고객 센터에 전화했어요.|I called customer service.||
+
+# 2 | Basic 2 · towards TOPIK 2
+## c01 | Clothes 1
+옷|clothes|옷을 사러 가요.|I'm going to buy clothes.||👚
+셔츠|shirt|흰 셔츠를 입었어요.|I wore a white shirt.||👔
+티셔츠|T-shirt|티셔츠가 편해요.|T-shirts are comfortable.||👕
+바지|pants|바지가 길어요.|The pants are long.||👖
+청바지|jeans|청바지를 자주 입어요.|I often wear jeans.||👖
+재킷|jacket|재킷을 입으세요.|Put on a jacket.||🧥
+원피스|dress (one-piece)|원피스가 잘 어울려요.|The dress suits you.||👗
+치마|skirt|치마가 짧아요.|The skirt is short.||
+패딩|padded jacket (puffer)|겨울에는 패딩을 입어요.|In winter I wear a puffer jacket.||🧥
+코트|coat|코트가 따뜻해요.|The coat is warm.|Same word as a sports court.|🧥
+외투|overcoat / outerwear|외투를 벗으세요.|Take off your coat.||
+조끼|vest|조끼를 입었어요.|I wore a vest.||🦺
+속옷|underwear|속옷을 샀어요.|I bought underwear.||
+## c02 | Clothes 2 & accessories
+모자|hat|모자를 써요.|I put on a hat.|Hats use 쓰다, not 입다.|🧢
+안경|glasses|안경을 써요.|I wear glasses.|Also 쓰다.|👓
+선글라스|sunglasses|선글라스를 썼어요.|I wore sunglasses.||🕶️
+장갑|gloves|장갑을 껴요.|I put on gloves.|Gloves and rings use 끼다.|🧤
+반지|ring|반지를 꼈어요.|I'm wearing a ring.||💍
+목걸이|necklace|목걸이를 했어요.|I'm wearing a necklace.|Accessories often use 하다.|📿
+귀걸이|earrings|귀걸이가 예뻐요.|The earrings are pretty.||
+목도리|scarf|목도리를 했어요.|I'm wearing a scarf.||🧣
+벨트|belt|벨트를 했어요.|I'm wearing a belt.||
+신발|shoes|신발을 신어요.|I put on shoes.|Shoes and socks use 신다.|👟
+운동화|sneakers|운동화가 편해요.|Sneakers are comfortable.||👟
+구두|dress shoes|구두를 신고 출근해요.|I go to work in dress shoes.||👞
+슬리퍼|slippers|집에서 슬리퍼를 신어요.|I wear slippers at home.||🩴
+양말|socks|양말을 신어요.|I put on socks.||🧦
+화장|makeup|화장을 해요.|I put on makeup.|화장품 = cosmetics.|💄
+화장품|cosmetics|한국 화장품이 유명해요.|Korean cosmetics are famous.||
+## c03 | Work 1
+직업|job / occupation|직업이 뭐예요?|What's your job?||
+직장|workplace|직장이 집에서 멀어요.|My workplace is far from home.||
+동료|coworker|동료와 점심을 먹어요.|I have lunch with coworkers.||
+사장|company president / boss|사장님이 오셨어요.|The boss arrived.|Address as 사장님.|
+상사|superior (at work)|상사가 무서워요.|My boss is scary.||
+사무실|office|사무실에 있어요.|I'm in the office.||🏢
+회사원|office worker|저는 회사원이에요.|I'm an office worker.||💼
+직장인|working person|직장인은 바빠요.|Working people are busy.||
+회식|company dinner|오늘 회식이 있어요.|We have a company dinner today.||🍻
+월급|monthly salary|월급을 받았어요.|I got my salary.||💰
+비서|secretary|비서가 전화를 받았어요.|The secretary answered the phone.||
+요리사|chef / cook|요리사가 되고 싶어요.|I want to become a chef.||👨‍🍳
+제빵사|baker|제빵사가 빵을 구워요.|The baker bakes bread.||🥐
+바리스타|barista|바리스타가 커피를 만들어요.|The barista makes coffee.||
+## c04 | Work 2
+미용사|hairdresser|미용사가 머리를 잘라요.|The hairdresser cuts hair.||
+은행원|bank clerk|은행원이 친절했어요.|The bank clerk was kind.||
+작가|writer|그 작가의 책을 좋아해요.|I like that writer's books.||✍️
+상담사|counselor|상담사와 이야기했어요.|I talked with a counselor.||
+경찰관|police officer|경찰관에게 길을 물었어요.|I asked a police officer for directions.||👮
+소방관|firefighter|소방관이 불을 껐어요.|The firefighter put out the fire.||🧑‍🚒
+군인|soldier|형은 군인이에요.|My brother is a soldier.||🪖
+군대|military|한국 남자는 군대에 가요.|Korean men go to the military.||
+농부|farmer|농부가 쌀을 키워요.|The farmer grows rice.||🧑‍🌾
+어부|fisherman|어부가 물고기를 잡아요.|The fisherman catches fish.||🎣
+디자이너|designer|디자이너가 옷을 만들어요.|The designer makes clothes.||
+기자|reporter / journalist|기자가 인터뷰를 해요.|The reporter does an interview.||📰
+선수|athlete / player|축구 선수가 되고 싶었어요.|I wanted to become a soccer player.||
+배우|actor|그 배우를 좋아해요.|I like that actor.||🎬
+가수|singer|가수가 노래를 잘해요.|The singer sings well.||🎤
+## c05 | Feelings
+감정|emotion|감정을 표현해요.|I express my emotions.||
+기분|mood / feeling|오늘 기분이 좋아요.|I'm in a good mood today.||
+기쁘다|to be glad|만나서 기뻐요.|I'm glad to meet you.|Polite: 기뻐요.|😊
+슬프다|to be sad|이 영화는 슬퍼요.|This movie is sad.|Polite: 슬퍼요.|😢
+행복하다|to be happy|지금 정말 행복해요.|I'm really happy now.||😁
+우울하다|to be depressed / gloomy|비가 오면 우울해요.|I feel down when it rains.||
+지루하다|to be boring / bored|수업이 지루해요.|The class is boring.||🥱
+피곤하다|to be tired|오늘 너무 피곤해요.|I'm so tired today.||😩
+무섭다|to be scary / scared|공포 영화가 무서워요.|Horror movies are scary.|Irregular ㅂ: 무서워요.|😱
+신나다|to be excited|여행 가서 신나요!|I'm excited to travel!||🤩
+긴장하다|to be nervous|면접 때문에 긴장돼요.|I'm nervous about the interview.|Often 긴장되다.|😬
+창피하다|to be embarrassed|넘어져서 창피했어요.|I fell and was embarrassed.||😳
+화나다|to be angry|엄마가 화났어요.|Mom is angry.||😠
+놀라다|to be surprised|깜짝 놀랐어요!|I was so surprised!||😮
+만족하다|to be satisfied|결과에 만족해요.|I'm satisfied with the result.||
+실망하다|to be disappointed|정말 실망했어요.|I was really disappointed.||😞
+심심하다|to be bored (nothing to do)|주말에 심심해요.|I'm bored on weekends.|지루하다 = something is boring; 심심하다 = I have nothing to do.|
+## c06 | Personality
+성격|personality|성격이 좋아요.|He has a good personality.||
+착하다|to be kind / good-hearted|제 친구는 착해요.|My friend is kind.|About character, not one kind action.|😇
+친근하다|to be friendly|그 선생님은 친근해요.|That teacher is friendly.||
+예의 바르다|to be polite|학생들이 예의 발라요.|The students are polite.|Polite form: 예의 발라요.|
+용감하다|to be brave|소방관은 용감해요.|Firefighters are brave.||🦁
+느긋하다|to be easygoing|그는 성격이 느긋해요.|He's easygoing.||
+성급하다|to be hasty|너무 성급하게 결정하지 마세요.|Don't decide too hastily.||
+수줍다|to be shy|아이가 수줍어해요.|The child is shy.|Usually 수줍어하다.|
+겁이 많다|to be timid|저는 겁이 많아요.|I get scared easily.|겁 = fear.|
+짓궂다|to be mischievous|동생이 짓궂어요.|My younger sibling is mischievous.|Standard word for "naughty" (개구지다 is colloquial).|😜
+다혈질이다|to be hot-tempered|아빠는 다혈질이에요.|Dad is hot-tempered.||
+강하다|to be strong|그는 마음이 강해요.|He is mentally strong.||
+약하다|to be weak|저는 술에 약해요.|I can't hold my alcohol.|술에 약하다 = low alcohol tolerance.|
+## c07 | Describing 1 (opposites)
+가능하다|to be possible|오늘 가능해요?|Is today possible?||
+불가능하다|to be impossible|그건 불가능해요.|That's impossible.||
+뚱뚱하다|to be fat|고양이가 뚱뚱해요.|The cat is fat.|Can sound rude about people.|
+날씬하다|to be slim|모델은 날씬해요.|Models are slim.||
+마르다|to be skinny / to dry|너무 말랐어요.|You're too skinny.|Also 빨래가 말랐어요 (the laundry dried).|
+길다|to be long|머리가 길어요.|My hair is long.||
+짧다|to be short (length)|바지가 짧아요.|The pants are short.|Pronounced [짤따]. Short height: 키가 작다.|
+높다|to be high|산이 높아요.|The mountain is high.||⛰️
+낮다|to be low|의자가 낮아요.|The chair is low.||
+넓다|to be wide / spacious|방이 넓어요.|The room is spacious.|Pronounced [널따].|
+좁다|to be narrow / cramped|길이 좁아요.|The road is narrow.||
+차갑다|to be cold (to the touch)|물이 차가워요.|The water is cold.|Weather: 춥다.|🧊
+뜨겁다|to be hot (to the touch)|커피가 뜨거워요.|The coffee is hot.|Weather: 덥다.|🔥
+## c08 | Describing 2
+이르다|to be early|아직 일러요.|It's still early.|Polite: 일러요 (르-irregular).|
+늦다|to be late|늦어서 미안해요.|Sorry I'm late.||⏰
+최고|the best|이 식당이 최고예요!|This restaurant is the best!||👍
+최악|the worst|오늘은 최악이에요.|Today is the worst.||
+진짜|real / really|진짜 맛있어요.|It's really tasty.|Casual; 정말 is a bit more neutral.|
+가짜|fake|이 가방은 가짜예요.|This bag is fake.||
+같다|to be the same|우리는 나이가 같아요.|We're the same age.|Pronounced [갇따].|
+다르다|to be different|생각이 달라요.|Our opinions are different.|Polite: 달라요.|
+충분하다|to be enough|시간이 충분해요.|There's enough time.||
+부족하다|to be lacking|잠이 부족해요.|I'm not getting enough sleep.||
+편하다|to be comfortable|이 신발은 편해요.|These shoes are comfortable.||
+불편하다|to be uncomfortable|의자가 불편해요.|The chair is uncomfortable.||
+시끄럽다|to be noisy|밖이 시끄러워요.|It's noisy outside.|Irregular ㅂ.|📢
+조용하다|to be quiet|도서관은 조용해요.|The library is quiet.||🤫
+헤어지다|to break up / to part|여자 친구와 헤어졌어요.|I broke up with my girlfriend.|Also "to say goodbye".|💔
+어리다|to be young|동생은 아직 어려요.|My sibling is still young.||
+늙다|to grow old|할아버지가 많이 늙으셨어요.|Grandpa has aged a lot.|Polite for people: 나이가 많다.|
+나쁘다|to be bad|날씨가 나빠요.|The weather is bad.|Polite: 나빠요.|
+## c09 | Adverbs: frequency & degree
+항상|always|저는 항상 아침을 먹어요.|I always eat breakfast.||
+보통|usually|보통 7시에 일어나요.|I usually get up at 7.||
+자주|often|이 카페에 자주 와요.|I often come to this café.|종종 = from time to time.|
+가끔|sometimes|가끔 영화를 봐요.|I sometimes watch movies.||
+드물게|rarely|그는 드물게 화를 내요.|He rarely gets angry.||
+절대|never / absolutely|절대 포기하지 마세요.|Never give up.|With a negative: 절대 안 해요.|
+계속|continuously|계속 비가 와요.|It keeps raining.||
+아주|very|아주 좋아요.|Very good.|매우 = formal; 너무 = too / very (casual).|
+꽤|quite|꽤 어려워요.|It's quite difficult.|상당히 is more formal.|
+엄청|extremely|엄청 추워요.|It's extremely cold.|Casual.|
+조금|a little|조금 피곤해요.|I'm a little tired.|약간 = slightly. Spoken: 좀.|
+완전히|completely|완전히 잊어버렸어요.|I completely forgot.|Slang 완전 = totally.|
+가장|most|가장 좋아하는 음식이 뭐예요?|What's your favorite food?|Same as 제일.|
+덜|less|덜 매운 걸로 주세요.|Give me a less spicy one.||
+그냥|just|그냥 집에 있었어요.|I just stayed home.||
+## c10 | Adverbs: time & manner
+곧|soon|곧 도착해요.|I'll arrive soon.||
+방금|just now|방금 일어났어요.|I just woke up.||
+이제|now (from now on)|이제 가야 해요.|I have to go now.|지금 = right now.|
+바로|right away|바로 갈게요.|I'll go right away.||
+아직|still / not yet|아직 안 먹었어요.|I haven't eaten yet.||
+언젠가|someday|언젠가 한국에 갈 거예요.|Someday I'll go to Korea.||
+가볍게|lightly|가볍게 운동해요.|I exercise lightly.||
+자연스럽게|naturally|자연스럽게 말해요.|Speak naturally.||
+어렵게|with difficulty|어렵게 시험에 합격했어요.|I barely passed the exam.||
+아름답게|beautifully|꽃이 아름답게 피었어요.|The flowers bloomed beautifully.||
+재미있게|in a fun way|재미있게 놀았어요.|I had fun.||
+조용히|quietly|조용히 해 주세요.|Please be quiet.||🤫
+조심히|carefully / safely|조심히 가세요.|Get home safely.||
+갑자기|suddenly|갑자기 비가 왔어요.|Suddenly it rained.||
+천천히|slowly|천천히 말해 주세요.|Please speak slowly.||🐢
+## c11 | Animals 1
+동물|animal|어떤 동물을 좋아해요?|What animal do you like?||
+개|dog|개를 키워요.|I have a dog.||🐕
+강아지|puppy|강아지가 귀여워요.|The puppy is cute.||🐶
+고양이|cat|고양이가 자요.|The cat is sleeping.||🐈
+새|bird|새가 노래해요.|The bird sings.|Also "new": 새 차 = new car.|🐦
+닭|chicken|닭이 울어요.|The rooster crows.|Fried chicken = 치킨.|🐔
+오리|duck|오리가 물에 있어요.|The duck is in the water.||🦆
+돼지|pig|돼지가 귀여워요.|Pigs are cute.|Pork = 돼지고기.|🐖
+소|cow|소가 풀을 먹어요.|The cow eats grass.|Beef = 소고기.|🐄
+말|horse|말을 타 봤어요.|I've ridden a horse.|Also "words / speech".|🐎
+토끼|rabbit|토끼가 빨라요.|Rabbits are fast.||🐇
+곰|bear|곰이 커요.|Bears are big.||🐻
+양|sheep|양이 하얘요.|Sheep are white.||🐑
+쥐|mouse / rat|부엌에 쥐가 있어요!|There's a mouse in the kitchen!||🐭
+사자|lion|사자가 무서워요.|Lions are scary.||🦁
+## c12 | Animals 2
+호랑이|tiger|호랑이는 한국의 상징이에요.|The tiger is a symbol of Korea.||🐅
+코끼리|elephant|코끼리 코가 길어요.|An elephant's trunk is long.||🐘
+뱀|snake|뱀이 무서워요.|I'm scared of snakes.||🐍
+원숭이|monkey|원숭이가 바나나를 먹어요.|The monkey eats a banana.||🐒
+모기|mosquito|모기에 물렸어요.|I got bitten by a mosquito.||🦟
+파리|fly|파리가 많아요.|There are lots of flies.|Also Paris.|🪰
+개미|ant|개미가 일해요.|Ants work.||🐜
+벌|bee / punishment|벌에 쏘였어요.|I got stung by a bee.|Also "punishment".|🐝
+## c13 | Fruit
+사과|apple / apology|사과가 빨개요.|The apple is red.|Also "apology" (사과하다).|🍎
+배|pear|배가 달아요.|The pear is sweet.|Also stomach and boat.|🍐
+딸기|strawberry|딸기를 좋아해요.|I like strawberries.||🍓
+복숭아|peach|복숭아가 맛있어요.|Peaches are tasty.||🍑
+귤|tangerine|겨울에 귤을 먹어요.|I eat tangerines in winter.||🍊
+오렌지|orange|오렌지 주스 주세요.|Orange juice, please.||🍊
+레몬|lemon|레몬은 셔요.|Lemons are sour.||🍋
+수박|watermelon|여름에는 수박이 최고예요.|Watermelon is the best in summer.||🍉
+멜론|melon|멜론이 비싸요.|Melons are expensive.||🍈
+참외|Korean melon|참외는 노란색이에요.|Korean melons are yellow.||
+포도|grape|포도가 달아요.|The grapes are sweet.||🍇
+망고|mango|망고 주스를 마셔요.|I drink mango juice.||🥭
+파인애플|pineapple|파인애플을 잘라요.|I cut a pineapple.||🍍
+바나나|banana|바나나 하나 주세요.|One banana, please.||🍌
+무화과|fig|무화과를 처음 먹어 봤어요.|I tried a fig for the first time.||
+## c14 | Vegetables
+감자|potato|감자를 삶아요.|I boil potatoes.||🥔
+고구마|sweet potato|군고구마가 맛있어요.|Roasted sweet potatoes are tasty.||🍠
+토마토|tomato|토마토는 과일이에요?|Is a tomato a fruit?||🍅
+당근|carrot|당근을 썰어요.|I slice carrots.||🥕
+양파|onion|양파 때문에 눈물이 나요.|The onion makes me cry.||🧅
+마늘|garlic|한국 음식에는 마늘이 많아요.|Korean food has a lot of garlic.||🧄
+파|green onion|라면에 파를 넣어요.|I put green onion in ramen.||
+생강|ginger|생강차를 마셔요.|I drink ginger tea.||🫚
+양배추|cabbage|양배추 샐러드를 만들어요.|I make cabbage salad.||🥬
+상추|lettuce|고기를 상추에 싸 먹어요.|I wrap meat in lettuce.||🥬
+무|radish|무로 김치를 만들어요.|I make kimchi with radish.||
+고추|chili pepper|이 고추는 매워요.|This chili is spicy.||🌶️
+후추|black pepper|후추를 조금 뿌려요.|I sprinkle a little pepper.||
+피망|bell pepper|피망을 볶아요.|I stir-fry bell peppers.||🫑
+버섯|mushroom|버섯을 좋아해요.|I like mushrooms.||🍄
+옥수수|corn|옥수수를 구워요.|I grill corn.||🌽
+## c15 | Nuts & beans
+콩|bean|콩은 건강에 좋아요.|Beans are good for your health.||🫘
+땅콩|peanut|땅콩 버터를 좋아해요.|I like peanut butter.||🥜
+호두|walnut|호두는 뇌에 좋아요.|Walnuts are good for the brain.||
+밤|chestnut|겨울에 군밤을 먹어요.|I eat roasted chestnuts in winter.|Also "night".|🌰
+아몬드|almond|아몬드를 간식으로 먹어요.|I eat almonds as a snack.||
+도토리|acorn|다람쥐가 도토리를 먹어요.|The squirrel eats acorns.||🌰
+인삼|ginseng|한국 인삼이 유명해요.|Korean ginseng is famous.||
+채소|vegetables|채소를 많이 드세요.|Eat lots of vegetables.|Same as 야채.|🥬
+## c16 | Sports 1
+축구|soccer|주말에 축구를 해요.|I play soccer on weekends.||⚽
+농구|basketball|농구를 좋아해요.|I like basketball.||🏀
+배구|volleyball|배구는 브라질이 잘해요.|Brazil is good at volleyball.||🏐
+야구|baseball|한국에서는 야구가 인기 있어요.|Baseball is popular in Korea.||⚾
+골프|golf|아빠가 골프를 쳐요.|Dad plays golf.|Hitting sports use 치다.|⛳
+볼링|bowling|볼링 치러 갈까요?|Shall we go bowling?||🎳
+미식축구|American football|미식축구는 규칙이 어려워요.|American football rules are hard.||🏈
+탁구|table tennis|탁구를 쳐요.|I play table tennis.||🏓
+테니스|tennis|테니스를 배우고 싶어요.|I want to learn tennis.||🎾
+배드민턴|badminton|공원에서 배드민턴을 쳐요.|I play badminton in the park.||🏸
+수영|swimming|수영을 잘해요?|Are you good at swimming?|수영하다 = to swim.|🏊
+조깅|jogging|아침에 조깅해요.|I jog in the morning.||
+러닝|running|러닝을 시작했어요.|I started running.|Konglish from "running". 러닝머신 = treadmill.|🏃
+스케이트|skating|스케이트를 타요.|I go skating.||⛸️
+복싱|boxing|복싱을 배워요.|I'm learning boxing.||🥊
+스키|skiing|스키를 타러 가요.|I'm going skiing.||⛷️
+## c17 | Sports 2
+운동|exercise|매일 운동해요.|I exercise every day.|운동하다 = to work out.|🏋️
+공|ball|공을 던져요.|I throw the ball.||⚽
+라켓|racket|라켓을 샀어요.|I bought a racket.||
+경기장|stadium|경기장에 사람이 많아요.|The stadium is crowded.||🏟️
+코트|court (sports)|테니스 코트를 예약했어요.|I booked a tennis court.|Same word as "coat".|
+패스|pass|패스해 주세요!|Pass it to me!||
+슛|shot (shoot)|슛! 골인!|Shoot! Goal!||
+이기다|to win|우리 팀이 이겼어요.|Our team won.||🏆
+지다|to lose|어제 경기에서 졌어요.|We lost yesterday's game.||
+비기다|to tie|1 대 1로 비겼어요.|We tied 1 to 1.||
+## c18 | Body actions 1
+끄덕이다|to nod|고개를 끄덕였어요.|I nodded.||
+고개를 젓다|to shake one's head|그는 고개를 저었어요.|He shook his head.||
+눈을 감다|to close one's eyes|눈을 감으세요.|Close your eyes.||
+눈을 뜨다|to open one's eyes|눈을 떴어요.|I opened my eyes.||
+깜빡이다|to blink|눈을 깜빡여요.|I blink.||
+숨을 쉬다|to breathe|깊게 숨을 쉬세요.|Breathe deeply.||
+숨을 참다|to hold one's breath|숨을 참으세요.|Hold your breath.||
+물다|to bite|개가 물었어요.|The dog bit me.||
+차다|to kick|공을 찼어요.|I kicked the ball.|Also related to cold: 차가운.|
+잡다|to catch / to hold|손을 잡아요.|We hold hands.||🤝
+쥐다|to grip / to clench|주먹을 쥐어요.|I clench my fist.||✊
+들다|to lift / to hold|가방을 들어요.|I carry the bag in my hand.||
+치다|to hit|공을 쳐요.|I hit the ball.||
+떨다|to shiver / to tremble|추워서 떨어요.|I'm shivering from the cold.||
+기대다|to lean|벽에 기대요.|I lean on the wall.||
+## c19 | Body actions 2
+키스하다|to kiss|드라마에서 키스해요.|They kiss in the drama.|뽀뽀하다 = a peck (cute, with kids or couples).|💋
+악수하다|to shake hands|처음 만나서 악수했어요.|We shook hands when we first met.||🤝
+박수치다|to clap|사람들이 박수쳤어요.|People clapped.||👏
+어깨를 으쓱하다|to shrug|그는 어깨를 으쓱했어요.|He shrugged.||🤷
+무릎을 꿇다|to kneel|무릎을 꿇었어요.|I knelt down.||
+간지럽히다|to tickle|동생을 간지럽혔어요.|I tickled my sibling.||
+업다|to carry on one's back|엄마가 아기를 업었어요.|Mom carried the baby on her back.||
+메다|to carry on the shoulder|가방을 메요.|I carry a bag on my shoulder.||🎒
+트림하다|to burp|밥 먹고 트림했어요.|I burped after eating.||
+코를 골다|to snore|아빠가 코를 골아요.|Dad snores.||😴
+머리를 감다|to wash one's hair|아침에 머리를 감아요.|I wash my hair in the morning.||
+머리를 빗다|to comb one's hair|머리를 빗어요.|I comb my hair.||
+세수하다|to wash one's face|일어나서 세수해요.|I wash my face after getting up.||
+양치하다|to brush one's teeth|자기 전에 양치해요.|I brush my teeth before bed.||🪥
+삐다|to sprain|발목을 삐었어요.|I sprained my ankle.||
+## c20 | Casual phrases
+할 수 있어!|You can do it!|시험 잘 봐. 할 수 있어!|Good luck on the test. You can do it!|Casual. Polite: 할 수 있어요!|💪
+포기하지 마|Don't give up|힘들어도 포기하지 마.|Even if it's hard, don't give up.|Polite: 포기하지 마세요.|
+너 자신을 믿어|Believe in yourself|걱정 마. 너 자신을 믿어.|Don't worry. Believe in yourself.||
+일단 해 봐!|Just give it a try!|어렵지 않아. 일단 해 봐!|It's not hard. Just try it!||
+힘내|Cheer up / Hang in there|힘내! 잘될 거야.|Hang in there! It'll be fine.|Polite: 힘내세요.|
+짜증 나|It's annoying / I'm annoyed|진짜 짜증 나.|This is so annoying.||😤
+기분 좋아|I feel good|오늘 기분 좋아!|I feel good today!||
+행복해|I'm happy|너랑 있으면 행복해.|I'm happy when I'm with you.||
+뭐야?|What? / What is it?|이게 뭐야?|What is this?||
+그만해|Stop it|장난 그만해!|Stop messing around!||✋
+피곤해|I'm tired|오늘 너무 피곤해.|I'm so tired today.||
+조용히 해|Be quiet|조용히 해. 아기 자.|Be quiet. The baby is sleeping.||🤫
+상관하지 마|Stay out of it / None of your business|내 일에 상관하지 마.|Stay out of my business.|Rude. Use with care.|
+심심해|I'm bored|집에만 있어서 심심해.|I'm bored staying home.||
+슬퍼|I'm sad|나 너무 슬퍼.|I'm so sad.||
+배고파|I'm hungry|엄마, 배고파!|Mom, I'm hungry!||
+그럴 수도 있지|That can happen|실수했어? 그럴 수도 있지.|You made a mistake? That happens.||
+
+# 3 | Pre-intermediate · TOPIK 2 topics
+## d01 | Household items
+가정용품|household goods|마트에서 가정용품을 샀어요.|I bought household goods at the mart.||
+프라이팬|frying pan|프라이팬에 계란을 부쳐요.|I fry an egg in the pan.||🍳
+냄비|pot|냄비에 물을 끓여요.|I boil water in a pot.||🍲
+칼|knife|칼이 날카로워요.|The knife is sharp.||🔪
+포크|fork|포크로 먹어요.|I eat with a fork.||🍴
+숟가락|spoon|숟가락으로 국을 먹어요.|I eat soup with a spoon.||🥄
+젓가락|chopsticks|젓가락질을 잘해요.|I'm good with chopsticks.||🥢
+집게|tongs|집게로 고기를 뒤집어요.|I flip the meat with tongs.||
+국자|ladle|국자로 국을 떠요.|I scoop soup with a ladle.||
+비누|soap|비누로 손을 씻어요.|I wash my hands with soap.||🧼
+수건|towel|수건 좀 주세요.|Can I have a towel?||
+휴지|tissue / toilet paper|휴지가 없어요.|There's no toilet paper.||🧻
+휴지통|trash can|휴지통에 버리세요.|Throw it in the trash can.||🗑️
+욕조|bathtub|욕조에 물을 받아요.|I fill the bathtub.||🛁
+변기|toilet (bowl)|변기가 막혔어요.|The toilet is clogged.||🚽
+## d02 | Cleaning & tools
+청소기|vacuum cleaner|청소기를 돌려요.|I run the vacuum.||
+빗자루|broom|빗자루로 쓸어요.|I sweep with a broom.||🧹
+쓰레받기|dustpan|쓰레받기 좀 갖다 주세요.|Bring me the dustpan, please.||
+걸레|rag / mop|걸레로 바닥을 닦아요.|I wipe the floor with a rag.||
+먼지떨이|feather duster|먼지떨이로 먼지를 털어요.|I dust with a duster.||
+면도기|razor|면도기로 면도해요.|I shave with a razor.||🪒
+드라이버|screwdriver|드라이버 있어요?|Do you have a screwdriver?|Also "driver" (golf).|🪛
+망치|hammer|망치로 못을 박아요.|I hammer a nail.||🔨
+펜치|pliers|펜치로 철사를 잘라요.|I cut the wire with pliers.||
+유리|glass (material)|유리가 깨졌어요.|The glass broke.||
+요리|cooking / dish|요리를 잘해요?|Are you good at cooking?|요리사 = the cook (person).|
+## d03 | Kitchen verbs
+뿌리다|to sprinkle / to spray|소금을 뿌려요.|I sprinkle salt.||🧂
+끓이다|to boil|라면을 끓여요.|I make (boil) ramen.||
+자르다|to cut|빵을 잘라요.|I cut the bread.|Polite: 잘라요.|
+썰다|to slice / to chop|양파를 썰어요.|I chop onions.||🔪
+튀기다|to deep-fry|닭을 튀겨요.|I fry chicken.||🍗
+굽다|to grill / to bake|고기를 구워요.|I grill meat.|Irregular ㅂ: 구워요.|
+섞다|to mix|재료를 섞어요.|I mix the ingredients.||
+재다|to measure|키를 재요.|I measure my height.||📏
+## d04 | Health 2
+재채기|sneeze|재채기가 나와요.|I keep sneezing.||🤧
+콧물|runny nose|콧물이 나요.|I have a runny nose.||
+설사|diarrhea|설사를 해요.|I have diarrhea.||
+치통|toothache|치통 때문에 치과에 갔어요.|I went to the dentist for a toothache.||
+인후통|sore throat|인후통이 심해요.|My sore throat is bad.|Everyday: 목이 아파요.|
+복통|stomachache|복통이 있어요.|I have a stomachache.|Everyday: 배가 아파요.|
+생리통|menstrual cramps|생리통이 심해요.|My period cramps are bad.||
+고혈압|high blood pressure|할아버지는 고혈압이 있어요.|Grandpa has high blood pressure.||
+저혈압|low blood pressure|저혈압 때문에 어지러워요.|I'm dizzy because of low blood pressure.||
+당뇨|diabetes|당뇨가 있어서 설탕을 안 먹어요.|I have diabetes, so I don't eat sugar.||
+소화불량|indigestion|소화불량 때문에 약을 먹었어요.|I took medicine for indigestion.||
+빈혈|anemia|빈혈이 있어요.|I have anemia.||
+깁스|cast (for a broken bone)|다리에 깁스를 했어요.|I have a cast on my leg.||
+성형수술|plastic surgery|성형수술을 했어요?|Did you get plastic surgery?||
+## d05 | Religion 1
+종교|religion|종교가 있어요?|Are you religious?||
+기독교|Christianity (Protestant)|그는 기독교 신자예요.|He's a Christian.||✝️
+천주교|Catholicism|우리 가족은 천주교예요.|My family is Catholic.||
+불교|Buddhism|한국에는 불교 신자가 많아요.|There are many Buddhists in Korea.||☸️
+이슬람교|Islam|이슬람교 신자는 돼지고기를 안 먹어요.|Muslims don't eat pork.||☪️
+힌두교|Hinduism|힌두교는 인도에서 시작됐어요.|Hinduism began in India.||🕉️
+무교|no religion|저는 무교예요.|I'm not religious.||
+무신론자|atheist|그는 무신론자예요.|He's an atheist.||
+신|god|신을 믿어요?|Do you believe in God?||
+하나님|God (Protestant)|하나님께 기도해요.|I pray to God.|하느님 = Catholic / general usage.|
+교회|church (Protestant)|일요일에 교회에 가요.|I go to church on Sunday.||⛪
+성당|Catholic church|성당에서 결혼했어요.|We got married in a Catholic church.||
+절|Buddhist temple|산에 절이 있어요.|There's a temple on the mountain.|사찰 is more formal.|🛕
+기도하다|to pray|매일 밤 기도해요.|I pray every night.||🙏
+## d06 | Religion 2
+예배|worship service|예배가 11시에 있어요.|The service is at 11.||
+미사|mass|성당에서 미사를 드려요.|We attend mass at the Catholic church.||
+목사|pastor|목사님이 설교해요.|The pastor preaches.||
+신부|priest / bride|신부님께 고해성사를 했어요.|I went to confession with the priest.|Also "bride" (different hanja).|
+스님|Buddhist monk|스님이 절에 사세요.|The monk lives in the temple.||
+헌금|offering (money)|교회에서 헌금을 해요.|I give an offering at church.||
+성경|Bible|성경을 읽어요.|I read the Bible.||📖
+예수|Jesus|예수님은 크리스마스에 태어났어요.|Jesus was born at Christmas.||
+천국|heaven|천국에 가고 싶어요.|I want to go to heaven.||
+지옥|hell|지옥 같은 하루였어요.|It was a hellish day.||🔥
+죄|sin / crime|죄를 지었어요.|I committed a sin.|죄를 짓다 = to commit a sin.|
+기적|miracle|기적이 일어났어요!|A miracle happened!||✨
+꾸란|Quran|꾸란은 이슬람교의 경전이에요.|The Quran is the scripture of Islam.||
+알라|Allah|무슬림은 알라를 믿어요.|Muslims believe in Allah.||
+이슬람 사원|mosque|이태원에 이슬람 사원이 있어요.|There's a mosque in Itaewon.||🕌
+## d07 | Words with two meanings
+굴|oyster / cave|굴을 먹어 봤어요?|Have you tried oysters?|Also "cave".|🦪
+기타|guitar / etc.|기타를 쳐요.|I play the guitar.|Also "others / etc." (기타 의견).|🎸
+풀|grass / glue|풀로 종이를 붙여요.|I stick paper with glue.|Also "grass". (풀다 = to untie / to solve.)|🌱
+맞다|to be correct / to be hit|네, 맞아요.|Yes, that's right.|Also 공에 맞았어요 (I got hit by a ball).|✅
+묻다|to ask / to bury|길을 물었어요.|I asked for directions.|Ask: 물어요 (irregular). Bury: 묻어요.|
+연기|smoke / acting|그 배우는 연기를 잘해요.|That actor acts well.|Also smoke: 연기가 나요.|🎭
+점|dot, mole / fortune-telling|점을 보러 갔어요.|I went to get my fortune told.|Also a dot or a mole.|
+걸다|to hang / to bet / to call|벽에 그림을 걸어요.|I hang a picture on the wall.|전화를 걸다 = to make a call.|
+빠지다|to fall out / to fall into|머리카락이 빠져요.|My hair is falling out.|사랑에 빠지다 = to fall in love.|
+자리|seat / spot|여기 자리 있어요?|Is this seat taken?||💺
+지방|fat / region outside Seoul|지방에서 왔어요.|I came from the provinces.|Also "fat": 지방이 많아요.|
+김|seaweed / steam|김밥에는 김이 있어요.|Gimbap has seaweed.|Also steam: 김이 나요.|
+평화|peace|세계 평화를 원해요.|I want world peace.||☮️
+소녀|girl|그 소녀는 열 살이에요.|That girl is ten.|소년 = boy.|👧

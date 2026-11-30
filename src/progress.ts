@@ -1,0 +1,306 @@
+import { shuffle } from './shuffle'
+import { db, getSettings, today, type Card, type Note } from './db'
+import { LEVELS, UNITS, UNIT_BY_ID, type Level, type Unit } from './content'
+import { buildSession, revive } from './srs'
+import { getPlacements } from './placement'
+import readingData from '../content/reading.json'
+
+/** Persistent study-path state. */
+export interface PathState {
+  units: Record<string, { passed?: number; pre?: boolean; read?: number; attempts?: number; best?: number; retryAt?: number }>
+  levels: Record<number, { passed?: number; attempts?: number; retryAt?: number }>
+  placementSkipped?: boolean
+  lastGrammarDay?: string
+}
+
+export const PASS = 0.8 // unit check & level exam
+export const TEST_OUT = 0.9 // pre-check: pass the whole unit without learning
+const CHECK_DELAY = 3 * 3600e3 // a unit check opens 3h after its last new word (tests memory, not short-term recall)
+
+export async function getPath(): Promise<PathState> {
+  const r = (await db.kv.get('path'))?.value as PathState | undefined
+  return { units: {}, levels: {}, ...(r ?? {}) }
+}
+export async function savePath(p: PathState) {
+  await db.kv.put({ key: 'path', value: p })
+}
+export async function skipPlacement() {
+  const p = await getPath()
+  p.placementSkipped = true
+  await savePath(p)
+}
+export async function updateUnit(id: string, patch: PathState['units'][string]) {
+  const p = await getPath()
+  p.units[id] = { ...p.units[id], ...patch }
+  await savePath(p)
+}
+export async function updateLevel(n: number, patch: PathState['levels'][number]) {
+  const p = await getPath()
+  p.levels[n] = { ...p.levels[n], ...patch }
+  await savePath(p)
+}
+
+export type UnitStatus = 'passed' | 'current' | 'locked'
+export interface UnitInfo {
+  unit: Unit
+  status: UnitStatus
+  total: number
+  introduced: number
+  lastIntro: number
+  pre: boolean
+  read: boolean
+  retryAt?: number
+}
+export interface LevelInfo {
+  level: Level
+  units: UnitInfo[]
+  allUnitsPassed: boolean
+  examPassed: boolean
+  locked: boolean
+  retryAt?: number
+}
+
+export async function pathOverview(): Promise<{ levels: LevelInfo[]; current?: UnitInfo; ahead?: UnitInfo; examDue?: LevelInfo; path: PathState }> {
+  const path = await getPath()
+  const cards = await db.cards.where('dir').equals('recog').toArray()
+  const byUnit = new Map<string, Card[]>()
+  for (const c of cards) (byUnit.get(c.deck) ?? byUnit.set(c.deck, []).get(c.deck)!).push(c)
+
+  let blocked = false // everything after the first unpassed unit / exam is locked
+  let current: UnitInfo | undefined
+  let ahead: UnitInfo | undefined // one unit you may start while the current unit's test isn't open yet
+  let examDue: LevelInfo | undefined
+  const levels: LevelInfo[] = []
+  for (const level of LEVELS) {
+    const levelLocked = blocked
+    const units: UnitInfo[] = level.units.map((unit) => {
+      const cs = byUnit.get(unit.id) ?? []
+      const st = path.units[unit.id] ?? {}
+      const introduced = cs.filter((c) => c.srs).length
+      const lastIntro = Math.max(0, ...cs.map((c) => c.introducedAt ?? 0))
+      let status: UnitStatus = 'locked'
+      const info: UnitInfo = { unit, status: 'locked' as UnitStatus, total: unit.noteIds.length, introduced, lastIntro, pre: !!st.pre, read: !!st.read, retryAt: st.retryAt }
+      if (st.passed) info.status = 'passed'
+      else if (!blocked) {
+        info.status = 'current'
+        current = info
+        blocked = true
+      } else if (current && !ahead && isLearned(current) && current.unit.level === unit.level) {
+        info.status = 'current'
+        ahead = info
+      }
+      return info
+    })
+    const allUnitsPassed = units.every((u) => u.status === 'passed')
+    const lv = path.levels[level.n] ?? {}
+    const examPassed = !!lv.passed
+    const info: LevelInfo = { level, units, allUnitsPassed, examPassed, locked: levelLocked, retryAt: lv.retryAt }
+    if (allUnitsPassed && !examPassed && !blocked) {
+      examDue = info
+      blocked = true
+    }
+    levels.push(info)
+  }
+  return { levels, current, ahead, examDue, path }
+}
+
+/** All items of the unit introduced (and the grammar lesson read). */
+export function isLearned(u: UnitInfo) {
+  return u.introduced >= u.total && (u.unit.kind !== 'grammar' || u.read)
+}
+
+export type Step =
+  | { kind: 'placement' }
+  | { kind: 'review'; count: number; returnMode: boolean }
+  | { kind: 'precheck'; unit: UnitInfo }
+  | { kind: 'learn'; unit: UnitInfo; count: number }
+  | { kind: 'grammar'; unit: UnitInfo }
+  | { kind: 'read'; textId: string; title: string }
+  | { kind: 'check'; unit: UnitInfo }
+  | { kind: 'wait'; unit?: UnitInfo; level?: LevelInfo; at: number; reason: string }
+  | { kind: 'exam'; level: LevelInfo }
+  | { kind: 'done'; unit?: UnitInfo; extraLeft: number }
+  | { kind: 'finished' }
+
+export function checkOpensAt(u: UnitInfo) {
+  const t = u.lastIntro + CHECK_DELAY
+  const d = new Date(u.lastIntro)
+  // a new calendar day also opens it
+  const midnight = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1).getTime()
+  return Math.max(u.retryAt ?? 0, Math.min(t, midnight))
+}
+
+/** The single "what should I do now?" decision. */
+export async function nextStep(opts: { extra?: boolean } = {}): Promise<Step> {
+  const [session, ov, settings, placements, todayLog, anyReview] = await Promise.all([
+    buildSession(),
+    pathOverview(),
+    getSettings(),
+    getPlacements(),
+    db.days.get(today()),
+    db.reviews.count(),
+  ])
+  if (!placements.length && !ov.path.placementSkipped && anyReview === 0) return { kind: 'placement' }
+  if (session.queue.length) return { kind: 'review', count: session.queue.length, returnMode: session.returnMode }
+  const now = Date.now()
+  if (ov.examDue) {
+    const at = ov.examDue.retryAt ?? 0
+    return at > now ? { kind: 'wait', level: ov.examDue, at, reason: 'Level exam retry' } : { kind: 'exam', level: ov.examDue }
+  }
+  const cur = ov.current
+  if (!cur) return { kind: 'finished' }
+
+  const learnStep = (u: UnitInfo): Step => {
+    const left = u.total - u.introduced
+    if (u.unit.kind === 'grammar' && !u.read) {
+      // one new grammar lesson per day keeps it digestible
+      if (ov.path.lastGrammarDay === today() && !opts.extra) return { kind: 'done', unit: u, extraLeft: 1 }
+      return { kind: 'grammar', unit: u }
+    }
+    if (u.introduced === 0 && !u.pre) return { kind: 'precheck', unit: u }
+    if (session.returnMode) return { kind: 'done', unit: u, extraLeft: left }
+    const budget = settings.newPerDay - (todayLog?.newCards ?? 0)
+    if (budget > 0 || opts.extra) return { kind: 'learn', unit: u, count: Math.min(5, left, opts.extra ? 5 : budget) }
+    return { kind: 'done', unit: u, extraLeft: left }
+  }
+
+  const core = (): Step => {
+    if (!isLearned(cur)) return learnStep(cur)
+    // current unit fully learned: its test first, if open
+    const at = checkOpensAt(cur)
+    if (at <= now) return { kind: 'check', unit: cur }
+    // test not open yet: you may work on ONE unit ahead
+    if (ov.ahead && !isLearned(ov.ahead)) return learnStep(ov.ahead)
+    return { kind: 'wait', unit: cur, at, reason: `Test of "${cur.unit.title}"` }
+  }
+  const s = core()
+  if (s.kind === 'done' || s.kind === 'wait') {
+    // nothing new to learn right now: read an unlocked text instead
+    const reads = await getReads()
+    const t = readingData.texts.find((x) => !reads[x.id] && isTextUnlocked(x.after, ov))
+    if (t) return { kind: 'read', textId: t.id, title: t.title }
+  }
+  return s
+}
+
+export async function getReads(): Promise<Record<string, { at: number; score: number }>> {
+  return ((await db.kv.get('reads'))?.value as Record<string, { at: number; score: number }>) ?? {}
+}
+export async function saveRead(id: string, score: number) {
+  const r = await getReads()
+  r[id] = { at: Date.now(), score }
+  await db.kv.put({ key: 'reads', value: r })
+}
+export function isTextUnlocked(afterUnit: string, ov: { levels: LevelInfo[] }) {
+  const u = ov.levels.flatMap((l) => l.units).find((x) => x.unit.id === afterUnit)
+  return !!u && (u.status === 'passed' || isLearned(u))
+}
+
+export function stepRoute(s: Step): string {
+  switch (s.kind) {
+    case 'placement': return '#/test'
+    case 'review': return '#/review'
+    case 'precheck': return `#/check/pre/${s.unit.unit.id}`
+    case 'learn': return `#/learn/${s.unit.unit.id}`
+    case 'grammar': return `#/grammar/${s.unit.unit.id}`
+    case 'read': return `#/read/${s.textId}`
+    case 'check': return `#/check/unit/${s.unit.unit.id}`
+    case 'exam': return `#/check/level/${s.level.level.n}`
+    default: return '#/'
+  }
+}
+
+export function stepLabel(s: Step): { title: string; sub: string } {
+  switch (s.kind) {
+    case 'placement': return { title: 'Take the placement test', sub: '~10 min · finds your level so you skip what you know' }
+    case 'review': return { title: `Review · ${s.count} cards`, sub: s.returnMode ? 'Welcome back! A light session, easiest first.' : 'Reviews first: they protect what you already learned.' }
+    case 'precheck': return { title: `Unit ${s.unit.unit.title}: quick check`, sub: 'Already know some of these? Words you get right are skipped. 2–3 min.' }
+    case 'learn': return { title: `Learn ${s.count} new · ${s.unit.unit.title}`, sub: `${s.unit.introduced}/${s.unit.total} learned in this unit` }
+    case 'grammar': return { title: `Grammar: ${s.unit.unit.title}`, sub: 'Short lesson + practice (~8 min). It prepares the sentences of the next unit.' }
+    case 'read': return { title: `Read: ${s.title}`, sub: 'A short text with only what you already know. Tap words, listen, answer 3 questions (~5 min).' }
+    case 'check': return { title: `Unit test · ${s.unit.unit.title}`, sub: `Pass with ${PASS * 100}% to unlock the next unit.` }
+    case 'exam': return { title: `Level exam · ${s.level.level.title}`, sub: `Pass with ${PASS * 100}% to unlock the next level.` }
+    case 'wait': {
+      const t = new Date(s.at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+      const d = new Date(s.at).toDateString() === new Date().toDateString() ? `at ${t}` : `tomorrow ${t}`
+      return { title: `${s.reason} opens ${d}`, sub: 'Waiting a few hours makes the test measure real memory. Meanwhile: drills or the Hangul lesson.' }
+    }
+    case 'done': return { title: "You're done for today ✓", sub: s.unit?.unit.kind === 'grammar' ? `Next grammar lesson tomorrow: ${s.unit.unit.title}. Good day? You can do it now.` : s.extraLeft ? `Good day? You can learn 5 more from ${s.unit?.unit.title}.` : 'Come back tomorrow.' }
+    case 'finished': return { title: 'Curriculum complete!', sub: 'New levels coming soon.' }
+  }
+}
+
+// ---------- Questions for checks ----------
+export type QType = 'recog' | 'listen' | 'prod' | 'cloze'
+export interface Question {
+  note: Note
+  type: QType
+  prompt: string
+  play?: string
+  options: string[]
+  answer: string
+}
+
+
+function stemOf(word: string) {
+  const w = word.split(' / ')[0].split(' ')[0]
+  return w.endsWith('다') && w.length > 1 ? w.slice(0, -1) : w
+}
+
+export function clozeOf(n: Note): string | null {
+  if (!n.ex || n.kind !== 'word') return null
+  const stem = stemOf(n.ko)
+  const key = stem.length > 1 ? stem.slice(0, stem.length - 1) : stem
+  const i = n.ex.ko.indexOf(key)
+  if (i < 0) return null
+  let end = i
+  while (end < n.ex.ko.length && /[가-힣]/.test(n.ex.ko[end])) end++
+  return n.ex.ko.slice(0, i) + '_____' + n.ex.ko.slice(end)
+}
+
+export function makeQuestions(items: Note[], pool: Note[], max = 20): Question[] {
+  const picked = shuffle(items).slice(0, max)
+  const types: QType[] = ['recog', 'listen', 'prod', 'cloze']
+  return picked.map((n, i) => {
+    const same = pool.filter((p) => p.id !== n.id && p.kind === n.kind)
+    const distract = (f: (x: Note) => string, ans: string) =>
+      shuffle([...new Set(same.map(f).filter((x) => x && x !== ans))]).slice(0, 3)
+    if (n.kind === 'letter') {
+      const t = i % 2 === 0 ? 'recog' : 'listen'
+      if (t === 'recog') return { note: n, type: t, prompt: n.ko, options: shuffle([n.en, ...distract((x) => x.en, n.en)]), answer: n.en }
+      return { note: n, type: t, prompt: '', play: n.ex?.ko, options: shuffle([n.ko, ...distract((x) => x.ko, n.ko)]), answer: n.ko }
+    }
+    if (n.kind === 'grammar') {
+      return { note: n, type: 'cloze', prompt: n.ko, play: n.ex?.ko, options: shuffle([n.rom!, ...(n.opts ?? [])]), answer: n.rom! }
+    }
+    if (n.kind === 'reading') {
+      return { note: n, type: 'recog', prompt: n.ko, play: n.ko, options: shuffle([n.rom!, ...distract((x) => x.rom ?? '', n.rom!)]), answer: n.rom! }
+    }
+    let t = types[i % types.length]
+    const cloze = clozeOf(n)
+    if (t === 'cloze' && !cloze) t = 'prod'
+    switch (t) {
+      case 'recog':
+        return { note: n, type: t, prompt: n.ko, options: shuffle([n.en, ...distract((x) => x.en, n.en)]), answer: n.en }
+      case 'listen':
+        return { note: n, type: t, prompt: '', play: n.ko, options: shuffle([n.en, ...distract((x) => x.en, n.en)]), answer: n.en }
+      case 'prod':
+        return { note: n, type: t, prompt: n.en, options: shuffle([n.ko, ...distract((x) => x.ko, n.ko)]), answer: n.ko }
+      default:
+        return { note: n, type: 'cloze', prompt: cloze!, play: n.ex!.ko, options: shuffle([n.ko, ...distract((x) => x.ko, n.ko)]), answer: n.ko }
+    }
+  })
+}
+
+export async function notesOf(unitIds: string[]) {
+  const ids = unitIds.flatMap((u) => UNIT_BY_ID.get(u)?.noteIds ?? [])
+  return (await db.notes.bulkGet(ids)).filter(Boolean) as Note[]
+}
+
+export async function cardsOfUnit(unitId: string) {
+  const cs = await db.cards.where('deck').equals(unitId).toArray()
+  cs.forEach((c) => (c.srs = revive(c.srs)))
+  return cs
+}
+
+export { UNITS, LEVELS, UNIT_BY_ID }

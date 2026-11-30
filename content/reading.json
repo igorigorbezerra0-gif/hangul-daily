@@ -1,0 +1,176 @@
+{
+  "note": "Graded texts. Each unlocks after its 'after' unit is learned and uses (almost) only vocabulary and grammar seen up to that point. Words outside the curriculum are glossed in 'gloss'. lines = [korean, english, speaker?]. q = [question, answer, distractors].",
+  "texts": [
+    {
+      "id": "r01", "after": "b02", "title": "Hello, I'm Minsu", "kind": "story",
+      "lines": [
+        ["안녕하세요. 저는 민수예요.", "Hello. I'm Minsu."],
+        ["저는 학생이에요.", "I'm a student."],
+        ["제 친구 이름은 지수예요.", "My friend's name is Jisu."],
+        ["지수는 선생님이에요.", "Jisu is a teacher."],
+        ["오늘 지수가 시간이 있어요.", "Today Jisu has time."],
+        ["같이 커피를 마셔요.", "We drink coffee together."],
+        ["커피가 정말 맛있어요!", "The coffee is really delicious!"]
+      ],
+      "gloss": { "안녕하세요": "hello", "민수예요": "is Minsu (name)", "지수예요": "is Jisu (name)", "마셔요": "drink (마시다)", "맛있어요": "is delicious (맛있다)" },
+      "q": [["What does Minsu do?", "He's a student", ["He's a teacher", "He's a doctor"]], ["Who is Jisu?", "Minsu's friend, a teacher", ["Minsu's sister", "A student"]], ["What do they do today?", "Drink coffee together", ["Study at school", "Watch a movie"]]]
+    },
+    {
+      "id": "r02", "after": "b04", "title": "My day", "kind": "story",
+      "lines": [
+        ["저는 7시에 일어나요.", "I get up at 7."],
+        ["커피를 마시고 8시에 회사에 가요.", "I drink coffee and go to the office at 8."],
+        ["회사에서 일해요.", "I work at the office."],
+        ["점심에 친구를 만나요.", "At lunch I meet a friend."],
+        ["같이 밥을 먹어요.", "We eat together."],
+        ["저녁에는 집에서 음악을 들어요.", "In the evening I listen to music at home."],
+        ["11시에 자요.", "I go to bed at 11."]
+      ],
+      "gloss": { "점심에": "at lunch (점심 = lunch)", "들어요": "listen (듣다, irregular)", "마시고": "drink and… (마시다 + 고)", "자요": "sleep (자다)" },
+      "q": [["What time does the person get up?", "At 7", ["At 8", "At 11"]], ["Where does the person work?", "At a company / office", ["At home", "At a school"]], ["What does the person do in the evening?", "Listens to music at home", ["Meets a friend", "Goes to work"]]]
+    },
+    {
+      "id": "r03", "after": "b06", "title": "A lazy Saturday", "kind": "story",
+      "lines": [
+        ["어제는 토요일이었어요.", "Yesterday was Saturday."],
+        ["저는 늦게 일어났어요.", "I got up late."],
+        ["오전에는 집에서 쉬었어요.", "In the morning I rested at home."],
+        ["오후에 친구가 전화했어요.", "In the afternoon a friend called."],
+        ["친구하고 영화관에서 영화를 봤어요.", "I watched a movie at the theater with my friend."],
+        ["영화가 정말 재미있었어요.", "The movie was really fun."],
+        ["하지만 숙제를 안 했어요.", "But I didn't do my homework."],
+        ["그래서 오늘 숙제를 해요.", "So today I'm doing my homework."]
+      ],
+      "gloss": { "토요일이었어요": "was Saturday (토요일 + past)", "늦게": "late", "전화했어요": "called (전화하다 = to phone)", "친구하고": "with a friend (하고 = with/and)", "재미있었어요": "was fun (재미있다 + past)", "숙제를": "homework (숙제)", "숙제": "homework" },
+      "q": [["How did the person wake up?", "Late", ["Very early", "With an alarm at 7"]], ["What happened in the afternoon?", "A friend called", ["They went to work", "They studied"]], ["What didn't they do?", "Their homework", ["Watch a movie", "Rest"]]]
+    },
+    {
+      "id": "r04", "after": "b09", "title": "At the café", "kind": "dialogue",
+      "lines": [
+        ["어서 오세요!", "Welcome!", "Clerk"],
+        ["아이스 아메리카노 한 잔 주세요.", "One iced americano, please.", "Minsu"],
+        ["네. 또 필요하세요?", "Sure. Do you need anything else?", "Clerk"],
+        ["케이크도 있어요?", "Do you have cake too?", "Minsu"],
+        ["네, 초콜릿 케이크가 있어요.", "Yes, we have chocolate cake.", "Clerk"],
+        ["그러면 그것도 주세요. 얼마예요?", "Then that too, please. How much is it?", "Minsu"],
+        ["만 이천 원이에요.", "It's 12,000 won.", "Clerk"],
+        ["여기 있어요. 감사합니다!", "Here you go. Thank you!", "Minsu"]
+      ],
+      "gloss": { "어서": "welcome (어서 오세요 = welcome)", "오세요": "come (honorific request)", "아이스": "iced", "아메리카노": "americano", "한": "one (before a counter)", "잔": "cup (counter)", "또": "also / more", "케이크도": "cake too (도 = also)", "초콜릿": "chocolate", "그것도": "that too", "만": "10,000", "이천": "2,000", "원이에요": "is … won", "여기": "here" },
+      "q": [["What does Minsu order to drink?", "An iced americano", ["A hot latte", "Green tea"]], ["What else does he order?", "Chocolate cake", ["Bread", "Nothing else"]], ["How much does he pay?", "12,000 won", ["2,000 won", "20,000 won"]]]
+    },
+    {
+      "id": "r05", "after": "b11", "title": "My family", "kind": "story",
+      "lines": [
+        ["우리 가족은 네 명이에요.", "There are four people in my family."],
+        ["아버지, 어머니, 누나, 그리고 저예요.", "My father, my mother, my older sister and me."],
+        ["아버지는 회사에 다니세요.", "My father works at a company."],
+        ["어머니는 요리를 정말 잘하세요.", "My mother is a really good cook."],
+        ["누나는 작년에 결혼했어요.", "My sister got married last year."],
+        ["누나 남편은 의사예요.", "My sister's husband is a doctor."],
+        ["할머니는 시골에 사세요.", "My grandmother lives in the countryside."],
+        ["주말에 할머니 댁에 가요.", "On weekends we go to Grandma's house."]
+      ],
+      "gloss": { "가족은": "family (가족)", "네": "four (before a counter)", "명이에요": "is … people (명 = counter for people)", "다니세요": "go to / work at (다니다, honorific)", "잘하세요": "is good at (잘하다, honorific)", "작년에": "last year", "시골에": "in the countryside (시골)", "사세요": "lives (살다, honorific)", "댁에": "to the house (honorific of 집)" },
+      "q": [["How many people are in the family?", "Four", ["Three", "Five"]], ["What does the sister's husband do?", "He's a doctor", ["He's a chef", "He's a teacher"]], ["Where does the grandmother live?", "In the countryside", ["In Seoul", "With the family"]]]
+    },
+    {
+      "id": "r06", "after": "b13", "title": "I love Korean food", "kind": "story",
+      "lines": [
+        ["저는 한국 음식을 정말 좋아해요.", "I really like Korean food."],
+        ["특히 김치찌개를 좋아해요.", "I especially like kimchi stew."],
+        ["김치찌개는 조금 맵지만 맛있어요.", "Kimchi stew is a little spicy, but delicious."],
+        ["어제 친구하고 한국 식당에 갔어요.", "Yesterday I went to a Korean restaurant with a friend."],
+        ["저는 비빔밥을 먹고 친구는 불고기를 먹었어요.", "I ate bibimbap and my friend ate bulgogi."],
+        ["반찬이 정말 많았어요.", "There were lots of side dishes."],
+        ["다음에는 떡볶이를 먹고 싶어요.", "Next time I want to eat tteokbokki."]
+      ],
+      "gloss": { "특히": "especially", "김치찌개를": "kimchi stew", "김치찌개는": "kimchi stew", "맵지만": "is spicy but (맵다 + 지만)", "비빔밥을": "bibimbap (mixed rice)", "불고기를": "bulgogi (marinated beef)", "반찬이": "side dishes (반찬)", "다음에는": "next time", "떡볶이를": "tteokbokki (spicy rice cakes)" },
+      "q": [["What is the writer's favorite dish?", "Kimchi stew", ["Bulgogi", "Tteokbokki"]], ["What did the friend eat?", "Bulgogi", ["Bibimbap", "Kimchi stew"]], ["What do they want to try next time?", "Tteokbokki", ["Kimchi stew", "Bread"]]]
+    },
+    {
+      "id": "r07", "after": "b16", "title": "My new room", "kind": "story",
+      "lines": [
+        ["저는 지난주에 이사했어요.", "I moved last week."],
+        ["새 방은 작지만 밝아요.", "The new room is small but bright."],
+        ["창문이 크고 침대가 편해요.", "The window is big and the bed is comfortable."],
+        ["하지만 책상이 없어요.", "But there's no desk."],
+        ["그래서 내일 가구를 사야 해요.", "So tomorrow I have to buy furniture."],
+        ["냉장고는 부엌에 있어요.", "The refrigerator is in the kitchen."],
+        ["거실에서 텔레비전을 볼 수 있어요.", "I can watch TV in the living room."]
+      ],
+      "gloss": { "지난주에": "last week", "이사했어요": "moved (이사하다 = to move house)", "새": "new", "작지만": "is small but", "크고": "is big and", "사야": "have to buy (사다 + 아야 하다)", "볼": "watch (보다)" },
+      "q": [["When did the writer move?", "Last week", ["Yesterday", "Last year"]], ["What is missing in the room?", "A desk", ["A bed", "A window"]], ["What must they do tomorrow?", "Buy furniture", ["Move again", "Clean the kitchen"]]]
+    },
+    {
+      "id": "r08", "after": "b19", "title": "At the doctor's", "kind": "dialogue",
+      "lines": [
+        ["어제부터 머리가 아프고 열이 났어요.", "Since yesterday I've had a headache and a fever.", "Minsu"],
+        ["그래서 오늘 아침에 병원에 갔어요.", "So this morning I went to the hospital.", "Minsu"],
+        ["어디가 아프세요?", "Where does it hurt?", "Doctor"],
+        ["머리가 아프고 기침도 해요.", "I have a headache and I'm coughing too.", "Minsu"],
+        ["감기예요. 약을 먹고 푹 쉬세요.", "It's a cold. Take medicine and rest well.", "Doctor"],
+        ["약국에서 약을 샀어요.", "I bought medicine at the pharmacy.", "Minsu"],
+        ["오늘은 회사에 못 가요. 집에서 쉴 거예요.", "I can't go to work today. I'll rest at home.", "Minsu"]
+      ],
+      "gloss": { "어제부터": "since yesterday (부터 = from)", "아프고": "hurts and", "났어요": "came out / had (열이 나다 = to have a fever)", "아프세요": "hurts (honorific question)", "기침도": "cough too", "푹": "deeply, well (rest)", "쉬세요": "please rest", "쉴": "rest (쉬다 → will)" },
+      "q": [["What are Minsu's symptoms?", "Headache, fever and cough", ["Stomachache", "A broken leg"]], ["What does the doctor say?", "It's a cold: take medicine and rest", ["Go to work", "He needs surgery"]], ["What will Minsu do today?", "Rest at home", ["Go to work", "Go to the gym"]]]
+    },
+    {
+      "id": "r09", "after": "b21", "title": "Four seasons", "kind": "story",
+      "lines": [
+        ["한국은 사계절이 있어요.", "Korea has four seasons."],
+        ["봄에는 꽃이 많이 피고 날씨가 따뜻해요.", "In spring many flowers bloom and the weather is warm."],
+        ["여름은 덥고 비가 많이 와요.", "Summer is hot and it rains a lot."],
+        ["7월은 장마예요.", "July is the rainy season."],
+        ["가을 하늘은 높고 맑아요. 저는 가을을 제일 좋아해요.", "The autumn sky is high and clear. I like autumn the most."],
+        ["겨울은 정말 추워요. 눈도 와요.", "Winter is really cold. It snows too."],
+        ["브라질은 겨울에도 별로 안 추워요.", "In Brazil it's not very cold, even in winter."]
+      ],
+      "gloss": { "꽃이": "flowers (꽃)", "피고": "bloom and (피다)", "따뜻해요": "is warm (따뜻하다)", "덥고": "is hot and", "높고": "is high and", "제일": "the most", "눈도": "snow too", "브라질은": "Brazil", "겨울에도": "even in winter", "별로": "not very (with a negative)" },
+      "q": [["Which month is the rainy season?", "July", ["April", "December"]], ["Which season does the writer like most?", "Autumn", ["Spring", "Summer"]], ["What is winter like in Korea?", "Very cold, with snow", ["Warm and rainy", "Not very cold"]]]
+    },
+    {
+      "id": "r10", "after": "b24", "title": "Saturday plans (text messages)", "kind": "dialogue",
+      "lines": [
+        ["민수 씨, 이번 토요일에 시간 있어요?", "Minsu, do you have time this Saturday?", "Jisu"],
+        ["네, 있어요. 왜요?", "Yes, I do. Why?", "Minsu"],
+        ["같이 놀이공원에 갈까요?", "Shall we go to an amusement park together?", "Jisu"],
+        ["좋아요! 그런데 비가 오면 어떻게 해요?", "Sounds good! But what if it rains?", "Minsu"],
+        ["비가 오면 영화관에 가요.", "If it rains, let's go to the movies.", "Jisu"],
+        ["좋아요. 몇 시에 만날까요?", "Great. What time shall we meet?", "Minsu"],
+        ["10시에 지하철역 앞에서 만나요.", "Let's meet at 10 in front of the subway station.", "Jisu"]
+      ],
+      "gloss": { "씨": "Mr./Ms. (polite, after a name)", "이번": "this (coming)", "토요일에": "on Saturday", "왜요": "why?", "어떻게": "how / what to do", "몇": "what (number)", "지하철역": "subway station" },
+      "q": [["What does Jisu suggest?", "Going to an amusement park", ["Going shopping", "Studying together"]], ["What's the plan if it rains?", "Go to the movies", ["Stay home", "Go anyway"]], ["Where and when will they meet?", "At 10, in front of the subway station", ["At 1, at the café", "At 10, at the park"]]]
+    },
+    {
+      "id": "r11", "after": "b27", "title": "My commute", "kind": "story",
+      "lines": [
+        ["저는 매일 지하철로 출근해요.", "I commute by subway every day."],
+        ["집에서 회사까지 40분 걸려요.", "It takes 40 minutes from home to work."],
+        ["버스도 있지만 지하철이 버스보다 빨라요.", "There's a bus too, but the subway is faster than the bus."],
+        ["아침에는 지하철에 사람이 정말 많아요.", "In the morning there are a lot of people on the subway."],
+        ["그래서 가끔 앉을 수 없어요.", "So sometimes I can't sit."],
+        ["회사 근처 역에서 내려서 5분 걸어요.", "I get off at the station near my office and walk 5 minutes."],
+        ["주말에는 자전거를 타요.", "On weekends I ride my bike."]
+      ],
+      "gloss": { "매일": "every day", "40분": "40 minutes (사십 분)", "걸려요": "takes (time) (걸리다)", "있지만": "there is, but", "근처": "near", "내려서": "get off and then (내리다 + 아서)", "걸어요": "walk (걷다, irregular)", "5분": "5 minutes (오 분)" },
+      "q": [["How does the writer get to work?", "By subway", ["By bus", "By bike"]], ["How long does it take?", "40 minutes", ["5 minutes", "An hour"]], ["Why not the bus?", "The subway is faster", ["The bus is expensive", "There's no bus"]]]
+    },
+    {
+      "id": "r12", "after": "b30", "title": "The winter coat", "kind": "story",
+      "lines": [
+        ["어제 백화점에 가서 쇼핑했어요.", "Yesterday I went to the department store and shopped."],
+        ["겨울 코트를 사고 싶었어요.", "I wanted to buy a winter coat."],
+        ["마음에 드는 코트가 있었지만 너무 비쌌어요.", "There was a coat I liked, but it was too expensive."],
+        ["그런데 점원이 30% 할인 쿠폰을 줬어요.", "But the clerk gave me a 30% discount coupon."],
+        ["그래서 그 코트를 샀어요!", "So I bought that coat!"],
+        ["카드로 결제하고 영수증을 받았어요.", "I paid by card and got a receipt."],
+        ["집에서 다시 입어 봤어요. 정말 따뜻해요.", "I tried it on again at home. It's really warm."]
+      ],
+      "gloss": { "가서": "went and (가다 + 아서)", "사고": "buy (사다 + 고 싶다)", "마음에": "to one's liking (마음에 들다 = to like)", "드는": "that I like (들다)", "비쌌어요": "was expensive", "30%": "30 percent (삼십 퍼센트)", "줬어요": "gave (주다)", "카드로": "by card", "입어": "try on (입다 + 아/어 보다)", "봤어요": "tried (보다)", "따뜻해요": "is warm" },
+      "q": [["What did the writer want to buy?", "A winter coat", ["Shoes", "A bag"]], ["What was the problem?", "It was too expensive", ["It was too small", "It was sold out"]], ["How did they solve it?", "The clerk gave a 30% coupon", ["They paid in cash", "They bought a cheaper coat"]]]
+    }
+  ]
+}

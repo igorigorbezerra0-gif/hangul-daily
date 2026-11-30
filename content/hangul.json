@@ -1,0 +1,292 @@
+{
+  "title": "Hangul: reading & pronunciation",
+  "note": "Romanizations are approximations. Always trust the audio over the letters. Click any Korean text to hear it.",
+  "sections": [
+    {
+      "id": "a1",
+      "title": "1. How a syllable block is built",
+      "text": [
+        "Every syllable is one square block: initial consonant + vowel (+ optional final consonant, called 받침 batchim).",
+        "Why blocks? King Sejong's design makes each block = one beat of speech. If you can split a block into its pieces, you can read anything, even words you don't know."
+      ],
+      "table": {
+        "head": ["Rule", "Examples"],
+        "rows": [
+          ["Vertical vowel (ㅏ ㅓ ㅣ ㅐ ㅔ…) goes to the RIGHT of the consonant", "가 너 리"],
+          ["Horizontal vowel (ㅗ ㅜ ㅡ) goes BELOW the consonant", "고 누 느"],
+          ["Compound vowels combine both", "과 뭐"],
+          ["Final consonant (batchim) goes at the very bottom", "간 문 곰"],
+          ["No initial consonant? Use silent ㅇ as a placeholder", "아 어 이"]
+        ]
+      },
+      "tips": ["Common mistake: reading the silent ㅇ as 'ng' at the start. ㅇ is only 'ng' at the bottom: 아 = a, but 강 = gang."]
+    },
+    {
+      "id": "a2",
+      "title": "2. Basic consonants",
+      "text": ["Korean consonants are softer than English ones at the start of a syllable. The shape of many letters shows the mouth/tongue position (ㄱ = tongue back, ㄴ = tongue touching behind the teeth, ㅁ = closed lips)."],
+      "table": {
+        "head": ["Letter", "Sound", "Example", "Notes"],
+        "rows": [
+          ["ㄱ", "g / k", "가", "Soft 'g' between vowels, closer to 'k' at the start and end"],
+          ["ㄴ", "n", "나", ""],
+          ["ㄷ", "d / t", "다", "Like ㄱ: softer between vowels"],
+          ["ㄹ", "r / l", "라", "Light tap 'r' between vowels (like the 'tt' in American 'butter'); 'l' as a final"],
+          ["ㅁ", "m", "마", ""],
+          ["ㅂ", "b / p", "바", ""],
+          ["ㅅ", "s", "사", "Becomes 'sh' before ㅣ and y-vowels: 시 = shi"],
+          ["ㅇ", "silent / ng", "아 강", "Silent at the start, 'ng' at the end"],
+          ["ㅈ", "j", "자", "Softer than English 'j'"],
+          ["ㅊ", "ch", "차", "Aspirated (puff of air)"],
+          ["ㅋ", "k", "카", "Aspirated"],
+          ["ㅌ", "t", "타", "Aspirated"],
+          ["ㅍ", "p", "파", "Aspirated"],
+          ["ㅎ", "h", "하", ""]
+        ]
+      }
+    },
+    {
+      "id": "a3",
+      "title": "3. The three-way system: plain / aspirated / tense",
+      "text": [
+        "This is THE key difference from English and Portuguese. Korean has three versions of the same sound, and they change the meaning of the word.",
+        "Plain (ㄱ ㄷ ㅂ ㅈ ㅅ): relaxed, a little air. Aspirated (ㅋ ㅌ ㅍ ㅊ): strong puff of air, like English 'k' in 'kite'. Tense (ㄲ ㄸ ㅃ ㅉ ㅆ): throat tight, NO air, sharp and hard, like the 'p' in 'spin' but stronger.",
+        "Hand test: put your hand in front of your mouth. Aspirated = you feel air. Tense = almost no air. Plain = a little air.",
+        "Tense sounds also make the following vowel a bit higher in pitch. Listen for that: it's often easier to hear than the consonant itself."
+      ],
+      "table": {
+        "head": ["Plain", "Aspirated", "Tense"],
+        "rows": [
+          ["ㄱ 가", "ㅋ 카", "ㄲ 까"],
+          ["ㄷ 다", "ㅌ 타", "ㄸ 따"],
+          ["ㅂ 바", "ㅍ 파", "ㅃ 빠"],
+          ["ㅈ 자", "ㅊ 차", "ㅉ 짜"],
+          ["ㅅ 사", "—", "ㅆ 싸"]
+        ]
+      },
+      "examples": [
+        { "ko": "달", "rom": "dal", "en": "moon" },
+        { "ko": "탈", "rom": "tal", "en": "mask" },
+        { "ko": "딸", "rom": "ttal", "en": "daughter" },
+        { "ko": "불", "rom": "bul", "en": "fire" },
+        { "ko": "풀", "rom": "pul", "en": "grass / glue" },
+        { "ko": "뿔", "rom": "ppul", "en": "horn" }
+      ],
+      "tips": ["Common mistake for Brazilians: pronouncing ㄲ ㄸ ㅃ as a normal Portuguese c/t/p. Portuguese stops are actually close to the Korean TENSE ones. So your natural 'p' sounds like ㅃ, not ㅂ. Use that!"]
+    },
+    {
+      "id": "a4",
+      "title": "4. Basic vowels",
+      "table": {
+        "head": ["Letter", "Sound", "Example", "Mouth"],
+        "rows": [
+          ["ㅏ", "a", "아", "Like 'a' in 'father'"],
+          ["ㅓ", "eo", "어", "Open mouth, jaw down, lips NOT rounded: between 'uh' in 'cup' and 'aw' in 'saw'"],
+          ["ㅗ", "o", "오", "Rounded lips, like 'o' in 'go' without the 'w' glide"],
+          ["ㅜ", "u", "우", "Rounded, pushed-out lips, like 'oo' in 'food'"],
+          ["ㅡ", "eu", "으", "Lips STRETCHED (like smiling), tongue back. An 'oo' without rounding"],
+          ["ㅣ", "i", "이", "Like 'ee' in 'see'"]
+        ]
+      },
+      "tips": ["ㅓ is the vowel learners fail the most. If 어 sounds like 오 when you say it, your lips are rounding. Keep them relaxed and drop your jaw."]
+    },
+    {
+      "id": "a5",
+      "title": "5. Y-vowels (add one stroke)",
+      "text": ["Adding a second short stroke adds a 'y' glide before the vowel. Simple and regular."],
+      "table": {
+        "head": ["Letter", "Sound", "Example"],
+        "rows": [
+          ["ㅑ", "ya", "야"],
+          ["ㅕ", "yeo", "여"],
+          ["ㅛ", "yo", "요"],
+          ["ㅠ", "yu", "유"]
+        ]
+      }
+    },
+    {
+      "id": "a6",
+      "title": "6. ㅐ and ㅔ (and ㅒ ㅖ)",
+      "text": ["In modern Seoul speech, ㅐ and ㅔ sound practically the same (like 'e' in 'bed'). Even Koreans confuse them in spelling. Don't waste energy hearing the difference; learn which one by spelling and context."],
+      "table": {
+        "head": ["Letter", "Romanization", "Example"],
+        "rows": [
+          ["ㅐ", "ae", "개 (dog)"],
+          ["ㅔ", "e", "게 (crab)"],
+          ["ㅒ", "yae", "얘 (this kid)"],
+          ["ㅖ", "ye", "예 (yes)"]
+        ]
+      }
+    },
+    {
+      "id": "a7",
+      "title": "7. Compound vowels",
+      "text": ["Read the first vowel as a quick glide (w) and blend it into the second one: ㅗ + ㅏ = 'o-a' fast = 'wa'."],
+      "table": {
+        "head": ["Letter", "Made of", "Sound", "Example"],
+        "rows": [
+          ["ㅘ", "ㅗ + ㅏ", "wa", "와"],
+          ["ㅙ", "ㅗ + ㅐ", "we", "왜 (why)"],
+          ["ㅚ", "ㅗ + ㅣ", "we (today)", "외"],
+          ["ㅝ", "ㅜ + ㅓ", "wo", "워"],
+          ["ㅞ", "ㅜ + ㅔ", "we", "웨"],
+          ["ㅟ", "ㅜ + ㅣ", "wi", "위"],
+          ["ㅢ", "ㅡ + ㅣ", "ui", "의"]
+        ]
+      },
+      "tips": [
+        "ㅙ ㅚ ㅞ all sound almost the same ('we'). Learn them by spelling.",
+        "ㅢ has 3 readings: 'ui' at the start of a word (의사 doctor), 'i' in the middle/end (회의 meeting → 회이), and 'e' when it is the possessive particle (나의 my → 나에)."
+      ],
+      "examples": [
+        { "ko": "의사", "rom": "ui-sa", "en": "doctor" },
+        { "ko": "회의", "rom": "hoe-i", "en": "meeting" },
+        { "ko": "나의", "rom": "na-e", "en": "my" }
+      ]
+    },
+    {
+      "id": "a8",
+      "title": "8. Pairs that confuse the most",
+      "table": {
+        "head": ["Pair", "Key difference", "Listen"],
+        "rows": [
+          ["ㅓ vs ㅗ", "ㅓ = open jaw, lips relaxed; ㅗ = rounded lips", "어 오"],
+          ["ㅜ vs ㅡ", "ㅜ = rounded lips; ㅡ = stretched lips", "우 으"],
+          ["ㅏ vs ㅓ", "ㅏ = 'a'; ㅓ = further back, more closed", "아 어"],
+          ["ㅕ vs ㅛ", "ㅕ = 'yeo' open; ㅛ = 'yo' rounded", "여 요"],
+          ["ㅐ vs ㅔ", "Same sound today, learn by spelling", "애 에"],
+          ["ㅈ / ㅊ / ㅉ", "plain / air puff / tense", "자 차 짜"]
+        ]
+      }
+    },
+    {
+      "id": "a9",
+      "title": "9. Final consonants (batchim): only 7 sounds",
+      "text": [
+        "At the end of a syllable the mouth closes and does NOT release the sound. That's why many letters collapse into just 7 final sounds.",
+        "Why it matters: you will see many spellings (ㅅ ㅆ ㅈ ㅊ ㅌ ㅎ) that all sound 't' at the end. The spelling only shows up again when a vowel follows (see rule 1 in the next section)."
+      ],
+      "table": {
+        "head": ["Final sound", "Letters", "Example"],
+        "rows": [
+          ["k", "ㄱ ㅋ ㄲ", "밖 (bak, outside)"],
+          ["n", "ㄴ", "산 (san, mountain)"],
+          ["t", "ㄷ ㅅ ㅆ ㅈ ㅊ ㅌ ㅎ", "꽃 (kkot, flower)"],
+          ["l", "ㄹ", "물 (mul, water)"],
+          ["m", "ㅁ", "밤 (bam, night)"],
+          ["p", "ㅂ ㅍ", "앞 (ap, front)"],
+          ["ng", "ㅇ", "강 (gang, river)"]
+        ]
+      },
+      "tips": ["Unreleased means: say 'k' in 'bak' but stop your tongue there. No little vowel after it. Brazilians tend to add an 'i' (baki). Avoid that!"]
+    },
+    {
+      "id": "a10",
+      "title": "10. Sound-change rules (what confuses reading the most)",
+      "text": ["Korean is written by meaning but spoken with these automatic changes. You don't need to memorize the names; learn to recognize the patterns by listening."],
+      "rules": [
+        {
+          "name": "Linking (연음)",
+          "how": "Final consonant + next syllable starting with ㅇ → the final consonant moves over.",
+          "why": "The ㅇ is an empty slot, so the consonant fills it.",
+          "examples": [
+            { "ko": "음악", "pron": "으막", "en": "music" },
+            { "ko": "한국어", "pron": "한구거", "en": "Korean language" },
+            { "ko": "옷이", "pron": "오시", "en": "clothes (subject)" }
+          ]
+        },
+        {
+          "name": "Nasalization (비음화)",
+          "how": "Final ㄱ/ㄷ/ㅂ before ㄴ/ㅁ becomes ㅇ/ㄴ/ㅁ.",
+          "why": "Your nose is already open for the n/m, so the previous sound becomes nasal too. Saying 'hap-ni-da' is physically harder.",
+          "examples": [
+            { "ko": "한국말", "pron": "한궁말", "en": "Korean speech" },
+            { "ko": "입니다", "pron": "임니다", "en": "is (formal)" },
+            { "ko": "감사합니다", "pron": "감사함니다", "en": "thank you" }
+          ]
+        },
+        {
+          "name": "Tensing (경음화)",
+          "how": "After a final k/t/p sound, a plain consonant becomes tense.",
+          "why": "The throat is already closed from the unreleased final, so the next sound comes out tight.",
+          "examples": [
+            { "ko": "학교", "pron": "학꾜", "en": "school" },
+            { "ko": "입다", "pron": "입따", "en": "to wear" },
+            { "ko": "식당", "pron": "식땅", "en": "restaurant" }
+          ]
+        },
+        {
+          "name": "Aspiration with ㅎ (격음화)",
+          "how": "ㅎ next to ㄱ/ㄷ/ㅈ/ㅂ → ㅋ/ㅌ/ㅊ/ㅍ.",
+          "why": "ㅎ is pure air; it merges with the plain consonant into the aspirated version.",
+          "examples": [
+            { "ko": "좋다", "pron": "조타", "en": "to be good" },
+            { "ko": "축하해요", "pron": "추카해요", "en": "congratulations" },
+            { "ko": "입학", "pron": "이팍", "en": "school admission" }
+          ]
+        },
+        {
+          "name": "Weak ㅎ (ㅎ 탈락)",
+          "how": "Final ㅎ before a vowel almost disappears.",
+          "why": "ㅎ between vowels is very weak in natural speech.",
+          "examples": [
+            { "ko": "좋아요", "pron": "조아요", "en": "it's good" },
+            { "ko": "괜찮아요", "pron": "괜차나요", "en": "it's okay" },
+            { "ko": "많이", "pron": "마니", "en": "a lot" }
+          ]
+        },
+        {
+          "name": "Palatalization (구개음화)",
+          "how": "Final ㄷ/ㅌ + 이 → 지/치.",
+          "why": "The tongue moves toward the ㅣ position and 'd/t' turns into 'j/ch'.",
+          "examples": [
+            { "ko": "같이", "pron": "가치", "en": "together" },
+            { "ko": "굳이", "pron": "구지", "en": "insistently" },
+            { "ko": "해돋이", "pron": "해도지", "en": "sunrise" }
+          ]
+        },
+        {
+          "name": "ㄹ rules (유음화)",
+          "how": "ㄹ as a final = 'l'; between vowels = tap 'r'. ㄴ next to ㄹ becomes ㄹ (ll).",
+          "why": "Easier to keep the tongue in the 'l' position.",
+          "examples": [
+            { "ko": "사람", "pron": "사람", "en": "person (r)" },
+            { "ko": "물", "pron": "물", "en": "water (l)" },
+            { "ko": "설날", "pron": "설랄", "en": "Lunar New Year" },
+            { "ko": "신라", "pron": "실라", "en": "Silla kingdom" }
+          ]
+        },
+        {
+          "name": "Voicing between vowels",
+          "how": "ㄱ ㄷ ㅂ ㅈ sound like g, d, b, j between vowels, and closer to k, t, p, ch at the start.",
+          "why": "Vocal cords keep vibrating between vowels.",
+          "examples": [
+            { "ko": "고기", "pron": "고기", "en": "meat (ko-gi)" },
+            { "ko": "바보", "pron": "바보", "en": "fool (pa-bo)" },
+            { "ko": "자주", "pron": "자주", "en": "often (cha-ju)" }
+          ]
+        }
+      ]
+    }
+  ],
+  "minimalPairs": [
+    { "items": [{ "ko": "달", "en": "moon" }, { "ko": "탈", "en": "mask" }, { "ko": "딸", "en": "daughter" }] },
+    { "items": [{ "ko": "불", "en": "fire" }, { "ko": "풀", "en": "grass" }, { "ko": "뿔", "en": "horn" }] },
+    { "items": [{ "ko": "자다", "en": "to sleep" }, { "ko": "차다", "en": "to kick" }, { "ko": "짜다", "en": "to be salty" }] },
+    { "items": [{ "ko": "개", "en": "dog" }, { "ko": "깨", "en": "sesame" }] },
+    { "items": [{ "ko": "사다", "en": "to buy" }, { "ko": "싸다", "en": "to be cheap" }] },
+    { "items": [{ "ko": "방", "en": "room" }, { "ko": "빵", "en": "bread" }] },
+    { "items": [{ "ko": "굴", "en": "oyster" }, { "ko": "꿀", "en": "honey" }] },
+    { "items": [{ "ko": "도", "en": "degree" }, { "ko": "토", "en": "Saturday (short)" }, { "ko": "또", "en": "again" }] },
+    { "items": [{ "ko": "어", "en": "eo" }, { "ko": "오", "en": "o" }] },
+    { "items": [{ "ko": "우", "en": "u" }, { "ko": "으", "en": "eu" }] },
+    { "items": [{ "ko": "거리", "en": "street" }, { "ko": "고리", "en": "ring" }] },
+    { "items": [{ "ko": "서리", "en": "frost" }, { "ko": "소리", "en": "sound" }] },
+    { "items": [{ "ko": "여기", "en": "here" }, { "ko": "요기", "en": "a snack" }] },
+    { "items": [{ "ko": "구", "en": "nine" }, { "ko": "그", "en": "that" }] },
+    { "items": [{ "ko": "발", "en": "foot" }, { "ko": "팔", "en": "arm" }, { "ko": "빨", "en": "suck (stem)" }] },
+    { "items": [{ "ko": "공", "en": "ball" }, { "ko": "콩", "en": "bean" }] },
+    { "items": [{ "ko": "살", "en": "flesh" }, { "ko": "쌀", "en": "rice (raw)" }] },
+    { "items": [{ "ko": "짐", "en": "luggage" }, { "ko": "침", "en": "saliva" }, { "ko": "찜", "en": "steamed dish" }] }
+  ]
+}
