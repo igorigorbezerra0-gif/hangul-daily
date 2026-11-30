@@ -70,6 +70,7 @@ export function Reader({ id, go }: { id: string; go: (r: string) => void }) {
   const [slow, setSlow] = useState(false)
   const audio = usePassageAudio()
   const playing = audio.line
+  const [playedPassage, setPlayedPassage] = useState(false)
   const [listenFirst, setListenFirst] = useState(false)
   const [answers, setAnswers] = useState<Record<number, string>>({})
   const [added, setAdded] = useState<Set<string>>(new Set())
@@ -106,7 +107,7 @@ export function Reader({ id, go }: { id: string; go: (r: string) => void }) {
     if (answers[i]) return
     const next = { ...answers, [i]: o }
     setAnswers(next)
-    if (Object.keys(next).length === t.q.length) await saveRead(t.id, t.q.filter(([, a], k) => next[k] === a).length)
+    if (Object.keys(next).length === t.q.length) await saveRead(t.id, t.q.filter(([, a], k) => next[k] === a).length, listenFirst ? (playedPassage ? 'listening' : null) : 'reading')
   }
 
   const addToReview = async (n: Note) => {
@@ -121,7 +122,10 @@ export function Reader({ id, go }: { id: string; go: (r: string) => void }) {
       <div className="muted small">{t.kind === 'dialogue' ? 'Dialogue' : 'Story'}</div>
       <h1>{t.title}</h1>
       <div className="row gap wrap reader-tools">
-        <button className="btn primary small" onClick={() => playing >= 0 ? audio.stop() : void audio.play(t.lines.map(l => l[0]), rate)}>
+        <button className="btn primary small" onClick={() => {
+          if (playing >= 0) audio.stop()
+          else { setPlayedPassage(true); void audio.play(t.lines.map(l => l[0]), rate) }
+        }}>
           {playing >= 0 ? 'Stop playback' : '▶ Play all'}
         </button>
         <button className={`btn small ${slow ? 'primary' : ''}`} onClick={() => setSlow(!slow)}>

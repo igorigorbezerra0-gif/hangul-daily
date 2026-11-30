@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import Hangul from 'hangul-js'
 import { db, today, type Note } from '../db'
+import { markPractice } from '../journey'
 import { useRecorder } from '../useRecorder'
 import { canRecognize } from '../recognition'
 import { speak, speakWait, stopSpeech } from '../audio'
@@ -183,7 +184,12 @@ function SpeakItem({ ko, en, hideKo, onDone }: { ko: string; en: string; hideKo?
         </div>
       )}
       {err && <p role="alert" className="bad small">{err}</p>}
-      <button className="btn primary block" disabled={busy} onClick={() => onDone(result?.score ?? null)}>
+      <button className="btn primary block" disabled={busy} onClick={async () => {
+        try {
+          if (r.clip || result?.said) await markPractice('speaking')
+          onDone(result?.score ?? null)
+        } catch { setErr('Could not save speaking practice. Tap Next to retry.') }
+      }}>
         Next →
       </button>
     </div>
@@ -238,7 +244,7 @@ export function Speak({ go }: { go: (r: string) => void }) {
     const words = vocab.slice(0, 60).map((n) => n.ko.split(' / ')[0]).join(', ')
     const p = `You are my Korean conversation partner. Start with one or two short sentences in polite Korean (-아요/어요). Adjust the difficulty to my replies, and ask me questions so I have to answer. Prefer these words that I know: ${words || 'basic everyday words'}. After each of my answers, if I made a mistake, give the corrected sentence in Korean and a one-line explanation in English, then continue the conversation. Start by greeting me and asking what I did today.`
     navigator.clipboard.writeText(p)
-    alert('Prompt copied. Open the Claude app, start voice mode (or paste it in a chat) and talk in Korean. It uses your Claude plan, no extra cost.')
+    alert('Prompt copied. Open the Claude app, start voice mode (or paste it in a chat) and talk in Korean. Pasting into another service uses its own plan and limits.')
   }
 
   if (mode === 'menu')

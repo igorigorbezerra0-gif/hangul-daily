@@ -4,6 +4,7 @@ import lesson from '../../content/hangul.json'
 import syllables from '../../content/syllables.json'
 import hangulDeck from '../../content/decks/hangul.json'
 import { speak } from '../audio'
+import { markPractice } from '../journey'
 import { HangulTabs } from '../components/HangulTabs'
 
 type Mode = 'see' | 'hear' | 'pairs' | 'rules'
@@ -68,6 +69,7 @@ export function Drills() {
   const [results, setResults] = useState<{ q: Q; ok: boolean }[]>([])
   const [retry, setRetry] = useState(false)
 
+  const [saveError, setSaveError] = useState(false)
   const q = queue[idx]
   const finished = idx >= queue.length
 
@@ -75,6 +77,7 @@ export function Drills() {
 
   const startRound = (m = mode, list?: Q[]) => {
     const qs = list ?? Array.from({ length: ROUND }, () => makeQ(m))
+    setSaveError(false)
     setQueue(qs)
     setIdx(0)
     setResults([])
@@ -87,7 +90,11 @@ export function Drills() {
     startRound(mode)
   }, [mode]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  const next = () => {
+  const next = async () => {
+    if (!retry && results.length === queue.length && (mode === 'hear' || mode === 'pairs')) {
+      try { await markPractice('listening'); setSaveError(false) }
+      catch { setSaveError(true) }
+    }
     setChosen(null)
     setIdx(idx + 1)
     play(queue[idx + 1])
@@ -123,6 +130,7 @@ export function Drills() {
       <div className="page">
         <HangulTabs on="drills" />
         <div className="card center">
+          {saveError && <p role="alert">This practice day could not be saved on this device.</p>}
           <div className="muted small">{retry ? 'Missed ones, round done' : `${TITLES[mode]} · round done`}</div>
           <div className="level">
             {right}/{results.length}

@@ -6,7 +6,12 @@ import { exportBackup } from '../backup'
 import { todayPlan, type PlanItem } from '../progress'
 import { nextStep, pathOverview, skipPlacement, stepLabel, stepRoute, updateUnit, type Step, type UnitInfo } from '../progress'
 
+import { SkillPanel } from '../components/SkillPanel'
+
 interface Stats {
+  cards: number
+  days: number
+  units: number
   words: number
   mastered: number
   letters: number
@@ -28,7 +33,7 @@ export function Dashboard({ go }: { go: (r: string) => void }) {
 
   useEffect(() => {
     ;(async () => {
-      const [s, cards, days, st, pl] = await Promise.all([buildSession(), db.cards.toArray(), db.days.toArray(), getSettings(), getPlacements()])
+      const [s, cards, days, st, pl, overview] = await Promise.all([buildSession(), db.cards.toArray(), db.days.toArray(), getSettings(), getPlacements(), pathOverview()])
       const lastTest = pl[pl.length - 1]
       const recog = cards.filter((c) => c.dir === 'recog')
       recog.forEach((c) => (c.srs = revive(c.srs)))
@@ -39,6 +44,9 @@ export function Dashboard({ go }: { go: (r: string) => void }) {
       const learning = wordCards.filter((c) => c.srs).length
       setStats({
         words: learning,
+        cards: recog.filter(c => c.srs).length,
+        days: days.filter(isStudied).length,
+        units: Object.values(overview.path.units).filter(u => u.passed).length,
         mastered: wordCards.filter((c) => c.srs && c.srs.stability >= 21).length,
         letters: letterCards.filter((c) => c.srs && c.srs.stability >= 4).length,
         lettersTotal: letterCards.length,
@@ -50,7 +58,7 @@ export function Dashboard({ go }: { go: (r: string) => void }) {
       setSettings(st)
       setLast(lastTest)
       setStep(await nextStep())
-      setUnit((await pathOverview()).current)
+      setUnit(overview.current)
       setPlan(await todayPlan())
       const lb = (await db.kv.get('lastBackup'))?.value as string | undefined
       const nRev = await db.reviews.count()
@@ -71,11 +79,11 @@ export function Dashboard({ go }: { go: (r: string) => void }) {
 
   return (
     <div className="page">
-      <section className="hero">
+      <section className="hero home-hero">
         <div>
           <h1>{now.getHours() < 12 ? '좋은 아침! Good morning' : '안녕하세요!'}</h1>
           <p className="muted">
-            Your trigger: study at {settings.reminderTime}. Even 10 minutes counts.
+            Study time · {settings.reminderTime}. A ten-minute session counts.
           </p>
         </div>
         {session.returnMode && (
@@ -144,6 +152,7 @@ export function Dashboard({ go }: { go: (r: string) => void }) {
             ))}
           </div>
         )}
+        <SkillPanel stats={stats} />
         <a className="card link" href="#/rules"><strong>My studied rules →</strong><span className="muted small">Find an explanation from a lesson you have studied.</span></a>
         <a className="card link" href="#/year"><strong>My Korean practice plan →</strong><span className="muted small">Practise daily situations and track your listening, reading, speaking and writing.</span></a>
         {unit && (
@@ -177,7 +186,7 @@ export function Dashboard({ go }: { go: (r: string) => void }) {
         <section className="card cta">
           <div>
             <strong>Back up your progress</strong>
-            <div className="muted small">Your progress lives only on this phone/PC. One tap saves a copy (send it to yourself on WhatsApp or Drive).</div>
+            <div className="muted small">Your progress lives only on this phone/PC. Export a backup to a private location.</div>
           </div>
           <button className="btn" onClick={() => exportBackup().then(() => setBackupDue(false))}>
             Back up now
