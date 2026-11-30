@@ -12,14 +12,20 @@ VOICES = [("sunhi", "ko-KR-SunHiNeural"), ("injoon", "ko-KR-InJoonNeural"), ("hy
 def h(text: str) -> str:
     return hashlib.sha1(text.encode("utf-8")).hexdigest()[:12]
 
+FORCE = "--force" in sys.argv  # regenerate everything (after changing voice settings)
+
+def spoken(text: str) -> str:
+    """A lone word gets a period, so the voice reads it with natural falling intonation."""
+    return text if text[-1] in ".?!" or len(text) > 8 else text + "."
+
 async def one(sem, text, vid, vname, rate):
     path = OUT / vid / f"{h(text)}.mp3"
-    if path.exists() and path.stat().st_size > 0:
+    if path.exists() and path.stat().st_size > 0 and not FORCE:
         return True
     async with sem:
         for attempt in range(3):
             try:
-                await edge_tts.Communicate(text, vname, rate=rate).save(str(path))
+                await edge_tts.Communicate(spoken(text), vname, rate=rate).save(str(path))
                 return True
             except Exception as e:  # network hiccup: retry
                 if attempt == 2:
@@ -36,7 +42,8 @@ async def main():
     jobs, files = [], {}
     for t in data["all"]:
         # isolated syllables/short words are read a bit slower so the sound is clear
-        rate = "-15%" if len(t) <= 2 else "-5%"
+        # natural speed: slowing the voice at generation makes it sound artificial (use 🐢 in the app instead)
+        rate = "-8%" if len(t) <= 2 else "+0%"
         vs = [0, 1, 2] if t in multi else [0]
         files[t] = {"h": h(t), "v": vs}
         for i in vs:

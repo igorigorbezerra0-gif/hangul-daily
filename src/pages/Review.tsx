@@ -38,6 +38,8 @@ export function Review({ go }: { go: (r: string) => void }) {
   const [typed, setTyped] = useState('')
   const [intervals, setIntervals] = useState<Record<Grade, string> | null>(null)
   const [done, setDone] = useState(0)
+  const repeated = useRef<Set<string>>(new Set())
+  const [missed, setMissed] = useState<string[]>([])
   const [busy, setBusy] = useState(false)
   const started = useRef(Date.now())
 
@@ -79,8 +81,14 @@ export function Review({ go }: { go: (r: string) => void }) {
       const updated = await grade(card, g, Date.now() - started.current)
       const rest = queue.slice(1)
       const srs = revive(updated.srs)!
-      // short-term learning: bring it back later in this session
-      if (srs.dueAt.getTime() - Date.now() < 20 * 60e3) rest.splice(Math.min(rest.length, 4), 0, updated)
+      // a miss comes back ONCE, at the end of the session (not over and over); after that it waits for tomorrow
+      if (g === 1) {
+        if (!repeated.current.has(card.id)) {
+          repeated.current.add(card.id)
+          rest.push(updated)
+        } else setMissed((m) => (m.includes(card.noteId) ? m : [...m, card.noteId]))
+      }
+      void srs
       setQueue(rest)
       setDone((d) => d + 1)
       if (rest.length === 0) await markCompleted()
@@ -114,6 +122,20 @@ export function Review({ go }: { go: (r: string) => void }) {
         <div className="done-big">🎉</div>
         <h2>{done > 0 ? 'Reviews done!' : 'No reviews due right now'}</h2>
         <p className="muted">{done > 0 ? `${done} reviews. Next: your unit.` : 'Next: your unit.'}</p>
+        {missed.length > 0 && (
+          <div className="card">
+            <p className="small">
+              Still tricky ({missed.length}): they'll come back tomorrow. Spacing works better than repeating them now.
+            </p>
+            <div className="chips">
+              {missed.map((id) => (
+                <span key={id} className="chip" lang="ko">
+                  {notes.get(id)?.ko}
+                </span>
+              ))}
+            </div>
+          </div>
+        )}
         <div className="row gap wrap center-x">
           <button className="btn primary big" onClick={() => go('#/next')} autoFocus>Continue →</button>
           <button className="btn ghost" onClick={() => go('#/')}>Dashboard</button>

@@ -56,6 +56,12 @@ export function App() {
       tid = window.setTimeout(() => setToast(''), 3500)
     }
     window.addEventListener('audio-missing', onMissing)
+    const onBlocked = () => {
+      setToast('Tap ▶ to play the audio (the browser blocked automatic sound).')
+      clearTimeout(tid)
+      tid = window.setTimeout(() => setToast(''), 3000)
+    }
+    window.addEventListener('audio-blocked', onBlocked)
     return () => window.removeEventListener('hashchange', on)
   }, [])
 

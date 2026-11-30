@@ -96,8 +96,12 @@ export async function buildSession(): Promise<Session> {
   const returnMode = gapDays >= 3 && (todayLog?.reviews ?? 0) === 0
 
   const all = (await db.cards.toArray()).filter((c) => !c.suspended)
+  // cards already reviewed twice today wait for tomorrow (no endless loops of the same miss)
+  const midnight = new Date(today() + 'T00:00:00').getTime()
+  const timesToday = new Map<string, number>()
+  for (const r of await db.reviews.where('at').aboveOrEqual(midnight).toArray()) timesToday.set(r.cardId, (timesToday.get(r.cardId) ?? 0) + 1)
   all.forEach((c) => (c.srs = revive(c.srs)))
-  const due = all.filter((c) => c.srs && c.srs.dueAt.getTime() <= now)
+  const due = all.filter((c) => c.srs && c.srs.dueAt.getTime() <= now && (timesToday.get(c.id) ?? 0) < 2)
   const dueTotal = due.length
 
   const reviewedToday = todayLog?.reviews ?? 0
