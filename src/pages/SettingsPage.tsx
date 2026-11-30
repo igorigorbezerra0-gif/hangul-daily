@@ -154,6 +154,13 @@ export function SettingsPage() {
           </label>
         </div>
       </section>
+      <section className="card">
+        <h3>Privacy and usage</h3>
+        <p>Lessons, skill goals and achievements run on this device. The app stores your progress in this browser and makes no AI requests for these features.</p>
+        <p>Practice recordings stay in memory until you leave the exercise. Downloading a take keeps an audio file. The optional live speech check may send your voice to your browser’s recognition provider.</p>
+        <p>Backups are readable files containing study history and any monthly notes you entered. Choose a private destination when you export. Copying a conversation prompt puts familiar words on your clipboard. Pasting it into a chat shares that text with the service you choose.</p>
+        <p>GitHub serves the public app and lesson audio and can log access, including your IP address. When a model clip is unavailable, playback uses your device’s speech engine.</p>
+      </section>
       {msg && <div className="toast">{msg}</div>}
     </div>
   )

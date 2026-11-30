@@ -242,9 +242,7 @@ export function Review({ go }: { go: (r: string) => void }) {
                 <div className="sentence-ko" lang="ko">
                   {note.ex.ko} <PlayBtn text={note.ex.ko} slow />
                 </div>
-                <a className="chip" href={`#/grammar/${note.deck}`}>
-                  📘 {note.info}
-                </a>
+                <GrammarChips lessonId={note.deck} text={note.info ?? 'Review this rule'} />
               </>
             )}
             {note.kind === 'word' && prod && (

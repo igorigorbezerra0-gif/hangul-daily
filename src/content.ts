@@ -5,7 +5,7 @@ import hangulDeck from '../content/decks/hangul.json'
 import curriculumSrc from '../content/curriculum.txt?raw'
 import grammarSrc from '../content/grammar.json'
 
-export const CONTENT_VERSION = 5
+export const CONTENT_VERSION = 6
 
 export interface Unit {
   id: string
@@ -17,7 +17,8 @@ export interface Unit {
 
 export interface GrammarLesson {
   id: string
-  before: string
+  before?: string
+  sources?: string[]
   title: string
   pattern: string
   why: string[]
@@ -50,6 +51,16 @@ function build(): { notes: Note[]; levels: Level[] } {
     notes.push({ ...n, deck: unit.id, order: order++ })
     unit.noteIds.push(n.id)
   }
+  const addGrammar = (level: Level, lesson: GrammarLesson) => {
+    const unit: Unit = { id: lesson.id, level: level.n, title: lesson.title, noteIds: [], kind: 'grammar' }
+    level.units.push(unit)
+    lesson.q.forEach(([question, answer, distractors, en], i) => {
+      add(unit, {
+        id: `gq:${lesson.id}:${i}`, kind: 'grammar', ko: question, en, rom: answer,
+        opts: distractors, info: lesson.pattern, ex: { ko: filledSentence(question, answer), en },
+      })
+    })
+  }
 
   // Level 0: Hangul
   const L = hangulDeck.letters
@@ -77,21 +88,22 @@ function build(): { notes: Note[]; levels: Level[] } {
     if (line.startsWith('## ')) {
       const [id, title] = line.slice(3).split('|').map((s) => s.trim())
       // grammar lessons that must come before this unit
-      for (const g of GRAMMAR.filter((x) => x.before === id)) {
-        const gu: Unit = { id: g.id, level: level!.n, title: g.title, noteIds: [], kind: 'grammar' }
-        level!.units.push(gu)
-        g.q.forEach(([q, a, d, en], i) =>
-          add(gu, { id: `gq:${g.id}:${i}`, kind: 'grammar', ko: q, en, rom: a, opts: d, info: g.pattern, ex: { ko: filledSentence(q, a), en } }),
-        )
-      }
+      for (const g of GRAMMAR.filter((x) => x.before === id)) addGrammar(level!, g)
       unit = { id, level: level!.n, title, noteIds: [], kind: 'vocab' }
       level!.units.push(unit)
     } else if (/^# \d/.test(line)) {
       const [n, title] = line.slice(2).split('|').map((s) => s.trim())
       level = { n: Number(n), title, units: [] }
       levels.push(level)
+      unit = null
     } else if (line.startsWith('#')) {
       continue
+    } else if (line.startsWith('@grammar ')) {
+      const id = line.slice('@grammar '.length).trim()
+      const lesson = GRAMMAR_BY_ID.get(id)
+      if (!level || !lesson) throw new Error(`Invalid curriculum grammar entry: ${line}`)
+      addGrammar(level, lesson)
+      unit = null
     } else if (line.startsWith('@core')) {
       const [, a, b] = line.split(/\s+/).map(Number)
       core.notes.slice(a, b).forEach(([ko, en, exKo, exEn, info]) =>
@@ -115,19 +127,21 @@ export const UNIT_BY_ID = new Map(UNITS.map((u) => [u.id, u]))
 
 /** Upserts bundled content into IndexedDB when the content version changes (progress is kept). */
 export async function seedContent() {
-  const v = await db.kv.get('contentVersion')
-  if (v?.value === CONTENT_VERSION && (await db.notes.count()) > 0) return
-  const notes = built.notes
-  await db.notes.bulkPut(notes)
-  await syncCards(notes)
-  // keep existing cards in sync with their unit and order
-  const byId = new Map(notes.map((n) => [n.id, n]))
-  const cards = await db.cards.toArray()
-  const fix: Card[] = []
-  for (const c of cards) {
-    const n = byId.get(c.noteId)
-    if (n && (c.deck !== n.deck || c.order !== n.order)) fix.push({ ...c, deck: n.deck, order: n.order })
-  }
-  if (fix.length) await db.cards.bulkPut(fix)
-  await db.kv.put({ key: 'contentVersion', value: CONTENT_VERSION })
+  await db.transaction('rw', db.kv, db.notes, db.cards, async () => {
+    const v = await db.kv.get('contentVersion')
+    if (v?.value === CONTENT_VERSION && (await db.notes.count()) > 0) return
+    const notes = built.notes
+    await db.notes.bulkPut(notes)
+    await syncCards(notes)
+    // keep existing cards in sync with their unit and order
+    const byId = new Map(notes.map((n) => [n.id, n]))
+    const cards = await db.cards.toArray()
+    const fix: Card[] = []
+    for (const c of cards) {
+      const n = byId.get(c.noteId)
+      if (n && (c.deck !== n.deck || c.order !== n.order)) fix.push({ ...c, deck: n.deck, order: n.order })
+    }
+    if (fix.length) await db.cards.bulkPut(fix)
+    await db.kv.put({ key: 'contentVersion', value: CONTENT_VERSION })
+  })
 }

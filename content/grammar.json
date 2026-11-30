@@ -1,5 +1,5 @@
 {
- "note": "Original explanations. Order synthesized from TOPIK 1 requirements and common curricula (Sejong, TTMIK, How to Study Korean), re-sequenced so each point appears right before the vocabulary unit whose sentences need it. q = [sentence with ___, answer, distractors, translation].",
+ "note": "Original explanations and practice. A lesson with before prepares a vocabulary unit. A standalone lesson appears at its @grammar entry in curriculum.txt. The sources on the intermediate lessons document the forms and usage behind the examples. q = [sentence with ___, answer, distractors, translation].",
  "lessons": [
   {
    "id": "g01",
@@ -5314,6 +5314,1088 @@
       "갈자"
      ],
      "Let's go together!"
+    ]
+   ]
+  },
+  {
+   "id": "i01",
+   "title": "Pass on what someone said",
+   "pattern": "-ㄴ/는다고 하다 · -다고 하다 · N(이)라고 하다",
+   "sources": [
+    "https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=86059",
+    "https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=86500"
+   ],
+   "why": [
+    "At a class reunion, Jisu says she studies at night. When you tell a friend later, you can keep Jisu as the source without repeating her exact words. The ending inside the report tells you what she said. The last verb tells you when she said it."
+   ],
+   "form": [
+    [
+     "Present action after a vowel or final ㄹ",
+     "가다 → 간다고 · 살다 → 산다고"
+    ],
+    [
+     "Present action after another consonant",
+     "읽다 → 읽는다고 · 먹다 → 먹는다고"
+    ],
+    [
+     "Present description",
+     "작다 → 작다고 · 바쁘다 → 바쁘다고"
+    ],
+    [
+     "Identity after a consonant or vowel",
+     "학생 → 학생이라고 · 의사 → 의사라고"
+    ],
+    [
+     "Already happened when they spoke",
+     "끝났어요 → 끝났다고 했어요"
+    ]
+   ],
+   "ex": [
+    [
+     "저는 학생이에요.",
+     "“I'm a student.” These are Jisu's own words."
+    ],
+    [
+     "지수 씨는 학생이라고 했어요.",
+     "Jisu said she was a student."
+    ],
+    [
+     "동생은 밤에 공부한다고 해요.",
+     "My younger sibling says they study at night."
+    ],
+    [
+     "직원은 회의가 벌써 끝났다고 했어요.",
+     "The employee said the meeting had already ended."
+    ]
+   ],
+   "no": [
+    "If the speaker asked the listener to act, first identify that as an instruction. 간다고 했어요 tells us someone said they were going."
+   ],
+   "err": [
+    "Keep the original time inside the report. 끝난다고 했어요 reports an ending that was still ahead or scheduled when the person spoke. 끝났다고 했어요 puts the end before that moment."
+   ],
+   "vs": [
+    "In 저는 학생이에요, 저 refers to the person speaking. When you report Jisu's words, naming her once makes it clear who the student is."
+   ],
+   "q": [
+    [
+     "지수 씨는 부산에 ___ 했어요. (report 살아요)",
+     "산다고",
+     [
+      "살았다고",
+      "살라고",
+      "살자고"
+     ],
+     "Jisu said she lives in Busan."
+    ],
+    [
+     "동생은 매일 아침 책을 ___ 해요. (report 읽어요)",
+     "읽는다고",
+     [
+      "읽었다고",
+      "읽으라고",
+      "읽자고"
+     ],
+     "My younger sibling says they read a book every morning."
+    ],
+    [
+     "친구는 요즘 일이 ___ 했어요. (report 바빠요)",
+     "바쁘다고",
+     [
+      "바빴다고",
+      "바쁜지",
+      "바쁘면"
+     ],
+     "My friend said work is busy these days."
+    ],
+    [
+     "민수 씨는 대학생___ 했어요. (report 대학생이에요)",
+     "이라고",
+     [
+      "이면",
+      "이냐고",
+      "인지"
+     ],
+     "Minsu said he is a university student."
+    ],
+    [
+     "직원은 주차가 무료___ 했어요. (report 무료예요)",
+     "라고",
+     [
+      "이라고",
+      "냐고",
+      "였다고"
+     ],
+     "The employee said parking is free."
+    ],
+    [
+     "직원은 기차가 이미 ___ 했어요. (report 떠났어요)",
+     "떠났다고",
+     [
+      "떠난다고",
+      "떠나라고",
+      "떠나자고"
+     ],
+     "The employee said the train had already left."
+    ]
+   ]
+  },
+  {
+   "id": "i02",
+   "title": "Relay an instruction or a shared suggestion",
+   "pattern": "V-(으)라고 하다 · V-지 말라고 하다 · V-자고 하다",
+   "sources": [
+    "https://krdict.korean.go.kr/eng/dicSearch/SearchView?ParaWordNo=86589&nation=eng",
+    "https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=86500",
+    "https://krdict.korean.go.kr/eng/dicSearch/SearchView?ParaWordNo=83885&nation=eng"
+   ],
+   "why": [
+    "At a station, a staff member tells you to wait. A friend suggests waiting together. Both people mention waiting, but only your friend is proposing a shared plan. The small ending before 했어요 tells the next listener who was supposed to act."
+   ],
+   "form": [
+    [
+     "Tell someone to act after a vowel or final ㄹ",
+     "기다리다 → 기다리라고 · 열다 → 열라고"
+    ],
+    [
+     "Tell someone to act after another consonant",
+     "읽다 → 읽으라고 · 앉다 → 앉으라고"
+    ],
+    [
+     "Tell someone to avoid an action",
+     "들어가지 마세요 → 들어가지 말라고"
+    ],
+    [
+     "Suggest doing it together",
+     "같이 기다리자 → 같이 기다리자고"
+    ],
+    [
+     "Suggest skipping something together",
+     "오늘은 가지 말자 → 오늘은 가지 말자고"
+    ]
+   ],
+   "ex": [
+    [
+     "여기 앉으세요.",
+     "“Please sit here.” A member of staff is speaking to you."
+    ],
+    [
+     "직원이 여기 앉으라고 했어요.",
+     "The staff member told me to sit here."
+    ],
+    [
+     "같이 가자!",
+     "“Let's go together!” Your friend includes you in the plan."
+    ],
+    [
+     "친구가 같이 가자고 했어요.",
+     "My friend suggested going together."
+    ],
+    [
+     "직원이 이 문을 열지 말라고 했어요.",
+     "The staff member told me to leave this door closed."
+    ]
+   ],
+   "no": [
+    "To report what a person normally does, use the statement form from the previous lesson. 여기 앉는다고 했어요 reports their seating habit."
+   ],
+   "err": [
+    "Look at who acts. 우리 같이 먹자 includes the speaker. 먼저 먹으세요 can tell just the listener to start eating."
+   ],
+   "vs": [
+    "친구가 먼저 가라고 했어요 means my friend told me to go ahead. 친구가 먼저 가자고 했어요 means my friend suggested that we go ahead together."
+   ],
+   "q": [
+    [
+     "안내원이 여기서 ___ 했어요. (기다리세요)",
+     "기다리라고",
+     [
+      "기다리자고",
+      "기다린다고",
+      "기다렸다고"
+     ],
+     "The guide told me to wait here."
+    ],
+    [
+     "친구가 역에서 같이 ___ 했어요. (만나자)",
+     "만나자고",
+     [
+      "만나라고",
+      "만난다고",
+      "만났다고"
+     ],
+     "My friend suggested meeting at the station."
+    ],
+    [
+     "선생님이 안내문을 먼저 ___ 하셨어요. (읽으세요)",
+     "읽으라고",
+     [
+      "읽자고",
+      "읽는다고",
+      "읽었다고"
+     ],
+     "The teacher told us to read the notice first."
+    ],
+    [
+     "직원이 사진을 찍지 ___ 했어요. (찍지 마세요)",
+     "말라고",
+     [
+      "말자고",
+      "않는다고",
+      "않았다고"
+     ],
+     "The staff member told us to refrain from taking photos."
+    ],
+    [
+     "동생이 창문을 ___ 했어요. (열어)",
+     "열라고",
+     [
+      "열자고",
+      "연다고",
+      "열었다고"
+     ],
+     "My younger sibling told me to open the window."
+    ],
+    [
+     "친구가 오늘은 밖에서 먹지 ___ 했어요. (먹지 말자)",
+     "말자고",
+     [
+      "말라고",
+      "않았다고",
+      "않는다고"
+     ],
+     "My friend suggested that we skip eating out today."
+    ]
+   ]
+  },
+  {
+   "id": "i03",
+   "title": "Ask what, where or whether",
+   "pattern": "V-는지 · A-(으)ㄴ지 · N인지",
+   "sources": [
+    "https://krdict.korean.go.kr/eng/dicSearch/SearchView?ParaWordNo=87430&nation=eng",
+    "https://krdict.korean.go.kr/eng/dicSearch/SearchView?ParaWordNo=87429",
+    "https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=89686"
+   ],
+   "why": [
+    "At a ticket window you may need a detail before you can decide. Keep a question word such as 어디 or 언제, attach -는지 to the action, then say what you want to do with that information. Without a question word, the missing information can be a yes or a no."
+   ],
+   "form": [
+    [
+     "Action now or on a timetable",
+     "오다 → 오는지 · 열다 → 여는지"
+    ],
+    [
+     "Description or identity",
+     "싸다 → 싼지 · 작다 → 작은지 · 학생 → 학생인지"
+    ],
+    [
+     "Existence or absence",
+     "있다 → 있는지 · 없다 → 없는지"
+    ],
+    [
+     "A past event",
+     "도착했어요 → 도착했는지"
+    ],
+    [
+     "Finish the thought",
+     "어디서 타는지 아세요? · 자리가 있는지 확인해요."
+    ]
+   ],
+   "ex": [
+    [
+     "버스가 어디서 출발하는지 아세요?",
+     "Do you know where the bus leaves from?"
+    ],
+    [
+     "저는 어느 쪽이 더 싼지 몰라요.",
+     "I don't know which option is cheaper."
+    ],
+    [
+     "빈자리가 있는지 확인해 볼게요.",
+     "I'll check whether there's a seat available."
+    ],
+    [
+     "직원에게 오늘이 휴일인지 물어봤어요.",
+     "I asked the staff member whether today was a holiday."
+    ]
+   ],
+   "no": [
+    "For a direct question at the counter, 빈자리가 있어요? is already complete. Use 있는지 when another verb follows, such as 확인하다, to check."
+   ],
+   "err": [
+    "Write 있는지 as one word here. To say how long it has been since something happened, use a space, as in 이사 온 지 한 달 됐어요 (I moved here a month ago)."
+   ],
+   "vs": [
+    "오늘이 휴일인지 몰라요 leaves the answer open. 오늘이 휴일이라고 해요 passes on an answer. 오늘이 휴일이냐고 물었어요 reports the actual question someone asked."
+   ],
+   "q": [
+    [
+     "이 버스가 어디로 ___ 아세요? (가다, embed the route question)",
+     "가는지",
+     [
+      "가라고",
+      "가자고",
+      "갔다고"
+     ],
+     "Do you know where this bus goes?"
+    ],
+    [
+     "어느 방이 더 ___ 확인해 볼게요. (넓다, compare their size)",
+     "넓은지",
+     [
+      "넓는지",
+      "넓어서",
+      "넓다고"
+     ],
+     "I'll check which room is bigger."
+    ],
+    [
+     "오늘이 휴일___ 아직 몰라요. (whether it is a holiday)",
+     "인지",
+     [
+      "이라서",
+      "이라고",
+      "이지만"
+     ],
+     "I still don't know whether today is a holiday."
+    ],
+    [
+     "표가 아직 ___ 확인해 주세요. (있다, ask about availability)",
+     "있는지",
+     [
+      "있은지",
+      "있으라고",
+      "있지만"
+     ],
+     "Please check whether tickets are still available."
+    ],
+    [
+     "택배가 어제 ___ 확인했어요. (도착하다, past event)",
+     "도착했는지",
+     [
+      "도착하는지",
+      "도착하라고",
+      "도착하자고"
+     ],
+     "I checked whether the package arrived yesterday."
+    ],
+    [
+     "창구가 몇 시에 문을 ___ 알아봐 주세요. (열다, ask about its usual hours)",
+     "여는지",
+     [
+      "열었는지",
+      "열라고",
+      "열자고"
+     ],
+     "Please find out what time the counter opens."
+    ]
+   ]
+  },
+  {
+   "id": "i04",
+   "title": "Weigh two sides of a choice",
+   "pattern": "V-는 반면에 · A-(으)ㄴ 반면에",
+   "sources": [
+    "https://krdict.korean.go.kr/eng/dicSearch/SearchView?ParaWordNo=72992&nation=eng",
+    "https://krdict.korean.go.kr/eng/dicSearch/SearchView?ParaWordNo=72999",
+    "https://krdict.korean.go.kr/eng/dicSearch/SearchView?ParaWordNo=72985&nation=eng"
+   ],
+   "why": [
+    "You are choosing between two apartments. One has low rent but a long commute. 반면에 lets you put the benefit and the drawback side by side. You can also compare two different places on the same point."
+   ],
+   "form": [
+    [
+     "An action or habit",
+     "일하다 → 일하는 반면에 · 살다 → 사는 반면에"
+    ],
+    [
+     "A description after a vowel or final ㄹ",
+     "싸다 → 싼 반면에 · 멀다 → 먼 반면에"
+    ],
+    [
+     "A description after another consonant",
+     "넓다 → 넓은 반면에"
+    ],
+    [
+     "With 있다 or 없다",
+     "맛있다 → 맛있는 반면에 · 없다 → 없는 반면에"
+    ]
+   ],
+   "ex": [
+    [
+     "이 방은 넓은 반면에 창문이 작아요.",
+     "This room is spacious, but its window is small."
+    ],
+    [
+     "동생은 집에서 일하는 반면에 저는 매일 회사에 가요.",
+     "My younger sibling works from home, whereas I go into the office every day."
+    ],
+    [
+     "이 동네는 조용한 반면에 밤에는 버스가 없어요.",
+     "This neighborhood is quiet. The drawback is that there are no buses at night."
+    ]
+   ],
+   "no": [
+    "For a reason and its result, choose a reason ending. Low rent that helps you save money gives two linked facts pointing in the same direction."
+   ],
+   "err": [
+    "Leave a space before 반면에. It needs a word that describes the first side of the comparison, as in 넓은 반면에."
+   ],
+   "vs": [
+    "넓지만 추워요 gives a quick “spacious but cold.” 넓은 반면에 난방비가 많이 들어요 weighs the space you gain against the heating bill."
+   ],
+   "q": [
+    [
+     "이 방은 ___ 반면에 창문이 하나뿐이에요. (넓다, describe it now)",
+     "넓은",
+     [
+      "넓는",
+      "넓어서",
+      "넓으면"
+     ],
+     "This room is spacious, but it has only one window."
+    ],
+    [
+     "동쪽 방은 햇빛이 잘 ___ 반면에 서쪽 방은 아침에 어두워요. (들다, habitual action)",
+     "드는",
+     [
+      "든다고",
+      "들면",
+      "들어서"
+     ],
+     "The east room gets plenty of sunlight, whereas the west room is dark in the morning."
+    ],
+    [
+     "새집은 역에서 ___ 반면에 월세가 싸요. (멀다, describe its location)",
+     "먼",
+     [
+      "멀다고",
+      "멀면",
+      "멀어서"
+     ],
+     "The new place is far from the station, but the rent is low."
+    ],
+    [
+     "이 식당은 음식이 ___ 반면에 자리가 적어요. (맛있다)",
+     "맛있는",
+     [
+      "맛있으면",
+      "맛있어서",
+      "맛있다고"
+     ],
+     "The food at this restaurant is good, but there are few seats."
+    ],
+    [
+     "언니는 아침에 ___ 반면에 저는 밤에 일해요. (일하다, usual schedule)",
+     "일하는",
+     [
+      "일했다고",
+      "일하면",
+      "일해서"
+     ],
+     "My older sister works in the morning, whereas I work at night."
+    ],
+    [
+     "버스는 요금이 싼 ___ 지하철보다 시간이 더 걸려요. (use the full comparison phrase with 에)",
+     "반면에",
+     [
+      "덕분에",
+      "탓에",
+      "경우에"
+     ],
+     "The bus fare is low, but the trip takes longer than the subway."
+    ]
+   ]
+  },
+  {
+   "id": "i05",
+   "title": "Tell someone what you noticed firsthand",
+   "pattern": "V/A-더라고요 · N(이)더라고요",
+   "sources": [
+    "https://krdict.korean.go.kr/eng/dicSearch/SearchView?ParaWordNo=82330&nation=eng"
+   ],
+   "why": [
+    "A colleague asks about a café you tried yesterday. With -더라고요, you take them back to something you discovered on that visit. English often expresses this with “I noticed…” or “It turned out…”."
+   ],
+   "form": [
+    [
+     "Action you observed",
+     "기다리다 → 기다리더라고요"
+    ],
+    [
+     "A quality you personally noticed",
+     "조용하다 → 조용하더라고요 · 작다 → 작더라고요"
+    ],
+    [
+     "Something you found out was already complete",
+     "끝나다 → 끝났더라고요"
+    ],
+    [
+     "What something turned out to be",
+     "무료 → 무료더라고요 · 휴일 → 휴일이더라고요"
+    ]
+   ],
+   "ex": [
+    [
+     "여기 사람이 많네요.",
+     "“It's crowded here!” You have just stepped inside."
+    ],
+    [
+     "어제 가 보니까 사람이 많더라고요.",
+     "When I went yesterday, I noticed it was crowded."
+    ],
+    [
+     "안내문을 읽어 보니까 입장은 무료더라고요.",
+     "When I read the notice, I found out admission was free."
+    ],
+    [
+     "도착해 보니 공연이 벌써 끝났더라고요.",
+     "When I got there, I found the performance had already ended."
+    ]
+   ],
+   "no": [
+    "If your only source is a friend's account, credit the friend with -다고 해요. Save -더라고요 for what you yourself found out."
+   ],
+   "err": [
+    "Use -더라고요 when an experience gave you the information. For a plain account of a deliberate action such as buying your ticket, 표를 샀어요 is the usual choice."
+   ],
+   "vs": [
+    "지금 보니 조용하네요 reacts to the quiet now. 어제 가 보니 조용하더라고요 shares the impression you took away yesterday."
+   ],
+   "q": [
+    [
+     "어제 카페에 가 보니 안이 조용___. (recall your own impression with 더라고요)",
+     "하더라고요",
+     [
+      "하다고 해요",
+      "하자고 해요",
+      "하면 돼요"
+     ],
+     "When I visited the café yesterday, I noticed it was quiet inside."
+    ],
+    [
+     "직접 신어 보니 신발이 좀 ___더라고요. (작다, describe the fit)",
+     "작",
+     [
+      "작아",
+      "작은",
+      "작는"
+     ],
+     "When I tried the shoes on, I found them a little small."
+    ],
+    [
+     "어제 창밖을 보니 눈이 ___더라고요. (오다, falling as you watched)",
+     "오",
+     [
+      "왔",
+      "올",
+      "오는"
+     ],
+     "I looked out the window yesterday and saw snow falling."
+    ],
+    [
+     "제가 도착했을 때는 회의가 이미 ___더라고요. (끝나다, already over)",
+     "끝났",
+     [
+      "끝나",
+      "끝날",
+      "끝나는"
+     ],
+     "When I arrived, I found that the meeting had already ended."
+    ],
+    [
+     "메뉴를 직접 보니 커피가 무료___. (recall finding this out with 더라고요)",
+     "더라고요",
+     [
+      "라고 해요",
+      "일지도 몰라요",
+      "인가 봐요"
+     ],
+     "I saw on the menu for myself that the coffee was free."
+    ],
+    [
+     "어제 가 보니 그날은 휴일___. (use the recollection ending after a noun)",
+     "이더라고요",
+     [
+      "이라고 해요",
+      "인지 몰라요",
+      "이냐고 해요"
+     ],
+     "When I went yesterday, I found out that it was a holiday."
+    ]
+   ]
+  },
+  {
+   "id": "i06",
+   "title": "Work out what probably happened",
+   "pattern": "V-나 봐요 · A-(으)ㄴ가 봐요 · N인가 봐요",
+   "sources": [
+    "https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=62249"
+   ],
+   "why": [
+    "A colleague's coat is gone and their desk is empty. You saw the desk. You can only guess when your colleague left. -나 봐요 presents what the clues lead you to think."
+   ],
+   "form": [
+    [
+     "An action, or 있다 and 없다",
+     "자다 → 자나 봐요 · 없다 → 없나 봐요"
+    ],
+    [
+     "A description",
+     "바쁘다 → 바쁜가 봐요 · 작다 → 작은가 봐요"
+    ],
+    [
+     "A noun",
+     "행사 → 행사인가 봐요"
+    ],
+    [
+     "A guess about an earlier event",
+     "떠나다 → 떠났나 봐요 · 오다 → 왔나 봐요"
+    ]
+   ],
+   "ex": [
+    [
+     "바닥이 젖어 있어요. 밤에 비가 왔나 봐요.",
+     "The ground is wet. It looks like it rained overnight."
+    ],
+    [
+     "옆방에서 음악 소리가 나요. 누가 연습하나 봐요.",
+     "I hear music in the next room. I guess someone is practicing."
+    ],
+    [
+     "밖에 줄이 길어요. 유명한 가게인가 봐요.",
+     "There's a long line outside. It must be a well-known shop."
+    ],
+    [
+     "계속 통화 중이에요. 오늘 많이 바쁜가 봐요.",
+     "The line has been busy each time. I guess they're very busy today."
+    ]
+   ],
+   "no": [
+    "If you actually watched the rain fall and want to share that memory, 비가 오더라고요 identifies how you know."
+   ],
+   "err": [
+    "Give 봐요 its own space. In 왔나 봐요, 왔 carries the past tense for the event. 봐요 is the guess you are making now."
+   ],
+   "vs": [
+    "비가 올 것 같아요 can express a broad impression or prediction. 비가 왔나 봐요 fits a wet street that makes you suspect an earlier shower."
+   ],
+   "q": [
+    [
+     "우산이 다 젖었네요. 밖에 비가 ___ 봐요. (오다, infer earlier rain)",
+     "왔나",
+     [
+      "오라고",
+      "오자고",
+      "오면"
+     ],
+     "The umbrella is soaking wet. It looks like it rained outside."
+    ],
+    [
+     "옆방에서 코 고는 소리가 나요. 누가 ___ 봐요. (자다, infer what is happening now)",
+     "자나",
+     [
+      "잤나",
+      "자라고",
+      "자자고"
+     ],
+     "I hear snoring next door. Someone must be sleeping."
+    ],
+    [
+     "예약표가 다 찼어요. 빈자리가 ___ 봐요. (없다)",
+     "없나",
+     [
+      "없으면",
+      "없다고",
+      "없어서"
+     ],
+     "The booking sheet is full. It looks like there are no seats left."
+    ],
+    [
+     "동생이 신발을 신자마자 벗네요. 신발이 ___ 봐요. (작다, use the adjective form with 가)",
+     "작은가",
+     [
+      "작아서",
+      "작다고",
+      "작으면"
+     ],
+     "My younger sibling takes the shoes off as soon as they put them on. I guess the shoes are small."
+    ],
+    [
+     "무대 앞에 악기가 많아요. 오늘 행사는 공연___ 봐요. (guess what kind of event it is)",
+     "인가",
+     [
+      "이라고",
+      "이면",
+      "이라서"
+     ],
+     "There are lots of instruments in front of the stage. Today's event must be a concert."
+    ],
+    [
+     "불이 꺼져 있고 사무실이 비었어요. 다들 벌써 ___ 봐요. (퇴근하다, infer a completed action)",
+     "퇴근했나",
+     [
+      "퇴근하나",
+      "퇴근하라고",
+      "퇴근하자고"
+     ],
+     "The lights are off and the office is empty. Everyone must have gone home already."
+    ]
+   ]
+  },
+  {
+   "id": "i07",
+   "title": "Keep a plan despite a possible obstacle",
+   "pattern": "V/A-더라도 · N(이)더라도",
+   "sources": [
+    "https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=80204"
+   ],
+   "why": [
+    "Suppose rain is possible on the day of a trip. Does rain change your plan? -더라도 lets you consider that obstacle and then say what still holds. The listener can hear which part of the plan is firm."
+   ],
+   "form": [
+    [
+     "A possible action",
+     "오다 → 오더라도 · 늦다 → 늦더라도"
+    ],
+    [
+     "A possible difficulty",
+     "어렵다 → 어렵더라도 · 비싸다 → 비싸더라도"
+    ],
+    [
+     "A possible identity or status",
+     "학생 → 학생이더라도 · 무료 → 무료더라도"
+    ],
+    [
+     "An action already completed",
+     "예약했다 → 예약했더라도"
+    ]
+   ],
+   "ex": [
+    [
+     "비가 오면 집에 있을 거예요.",
+     "If it rains, I'll stay home. The weather decides the plan."
+    ],
+    [
+     "비가 오더라도 역에서 만날 거예요.",
+     "Even if it rains, we'll meet at the station."
+    ],
+    [
+     "시간이 좀 걸리더라도 주소를 다시 확인해 주세요.",
+     "Even if it takes a little time, please check the address again."
+    ],
+    [
+     "이미 예약했더라도 입구에서 표를 보여 주세요.",
+     "Even if you have already booked, please show your ticket at the entrance."
+    ]
+   ],
+   "no": [
+    "If a rule applies only when the condition is met, use -(으)면. 비가 오면 취소해요 makes rain a reason to cancel."
+   ],
+   "err": [
+    "Attach 더라도 directly to the stem. 어렵다 keeps its ㅂ in 어렵더라도 because the next sound is ㄷ."
+   ],
+   "vs": [
+    "-지만 can set two known facts beside each other. 비싸더라도 살 거예요 commits to buying even before you know the price."
+   ],
+   "q": [
+    [
+     "내일 눈이 ___ 약속 장소에 갈 거예요. (오다, even if, use the ending beginning with 더)",
+     "오더라도",
+     [
+      "오면",
+      "오니까",
+      "오자마자"
+     ],
+     "Even if it snows tomorrow, I'll go to the meeting place."
+    ],
+    [
+     "시간이 조금 ___더라도 계단으로 갈게요. (걸리다, take time)",
+     "걸리",
+     [
+      "걸려",
+      "걸리는",
+      "걸릴"
+     ],
+     "Even if it takes a little time, I'll take the stairs."
+    ],
+    [
+     "이 문제가 ___ 끝까지 풀어 볼게요. (어렵다, use the ending beginning with 더)",
+     "어렵더라도",
+     [
+      "어렵다고",
+      "어려운지",
+      "어려우라고"
+     ],
+     "Even if this problem is hard, I'll try working through it to the end."
+    ],
+    [
+     "입장이 ___ 예약은 해야 해요. (무료, say “even if it is free” using the short form with 더)",
+     "무료더라도",
+     [
+      "무료라고",
+      "무료인지",
+      "무료라서"
+     ],
+     "Even if admission is free, you still need a reservation."
+    ],
+    [
+     "회원___ 표를 보여 주셔야 해요. (even members must show a ticket, use the ending with 더)",
+     "이더라도",
+     [
+      "이라서",
+      "이라고",
+      "인지"
+     ],
+     "Even if you're a member, you still have to show your ticket."
+    ],
+    [
+     "온라인으로 이미 ___더라도 여기서 이름을 확인해 주세요. (신청하다, already signed up)",
+     "신청했",
+     [
+      "신청하",
+      "신청할",
+      "신청하는"
+     ],
+     "Even if you have already signed up online, please confirm your name here."
+    ]
+   ]
+  },
+  {
+   "id": "i08",
+   "title": "Flag a possibility before making a promise",
+   "pattern": "V/A-(으)ㄹ지도 모르다 · N일지도 모르다",
+   "sources": [
+    "https://krdict.korean.go.kr/eng/dicSearch/SearchView?ParaWordNo=29712&nation=eng"
+   ],
+   "why": [
+    "A colleague is about to promise a client a time. You think the meeting might run late, but no one has confirmed a delay. -을지도 몰라요 lets you raise that possibility while leaving the outcome open."
+   ],
+   "form": [
+    [
+     "After a vowel or final ㄹ",
+     "오다 → 올지도 · 걸리다 → 걸릴지도 · 멀다 → 멀지도"
+    ],
+    [
+     "After another consonant",
+     "늦다 → 늦을지도 · 작다 → 작을지도"
+    ],
+    [
+     "A noun or a completed event",
+     "휴일 → 휴일일지도 · 출발했다 → 출발했을지도"
+    ],
+    [
+     "End the sentence for your reader or listener",
+     "늦을지도 몰라요 · 늦을지도 모릅니다"
+    ]
+   ],
+   "ex": [
+    [
+     "회의가 길어질지도 몰라요.",
+     "The meeting might run long."
+    ],
+    [
+     "오늘은 담당자가 없을지도 몰라요. 먼저 전화해 볼게요.",
+     "The person in charge might be away today. I'll call first."
+    ],
+    [
+     "기사님이 벌써 출발했을지도 몰라요.",
+     "The driver may already have left."
+    ],
+    [
+     "배송이 하루 더 걸릴지도 모릅니다.",
+     "Delivery may take an extra day."
+    ]
+   ],
+   "no": [
+    "When the company has confirmed a change, give the new time directly. Keeping -지도 모릅니다 would leave a confirmed detail sounding uncertain."
+   ],
+   "err": [
+    "Attach 도 to 지 and leave a space before 몰라요. One useful chunk to read aloud is 늦을지도 몰라요."
+   ],
+   "vs": [
+    "이미 떠났나 봐요 gives your interpretation of a clue. 이미 떠났을지도 몰라요 keeps an earlier departure open as one possibility."
+   ],
+   "q": [
+    [
+     "회의가 더 ___ 몰라요. (길어지다, use the possibility form with 도)",
+     "길어질지도",
+     [
+      "길어졌는지",
+      "길어지라고",
+      "길어지자고"
+     ],
+     "The meeting might run longer."
+    ],
+    [
+     "주말에는 길이 ___ 몰라요. (막히다, flag a possible traffic jam with 도)",
+     "막힐지도",
+     [
+      "막힌다고",
+      "막히라고",
+      "막히면"
+     ],
+     "Traffic might be heavy on the weekend."
+    ],
+    [
+     "이 상자는 너무 ___ 몰라요. (작다, use the possibility form with 도)",
+     "작을지도",
+     [
+      "작아도",
+      "작으면",
+      "작아서"
+     ],
+     "This box might be too small."
+    ],
+    [
+     "오늘이 그 가게 휴일___ 몰라요. (might be its day off, use 도)",
+     "일지도",
+     [
+      "이라고",
+      "이면",
+      "이라서"
+     ],
+     "Today might be that shop's day off."
+    ],
+    [
+     "민수 씨가 이미 자료를 ___ 몰라요. (보내다, may already have sent it, use 도)",
+     "보냈을지도",
+     [
+      "보낼지도",
+      "보내라고",
+      "보내자고"
+     ],
+     "Minsu may already have sent the materials."
+    ],
+    [
+     "배송이 하루 더 걸릴지도 ___. (모르다, use the formal statement ending for a customer notice)",
+     "모릅니다",
+     [
+      "모릅니까",
+      "몰랐습니다",
+      "몰라요"
+     ],
+     "Delivery may take an extra day."
+    ]
+   ]
+  },
+  {
+   "id": "i09",
+   "title": "Write a tactful inquiry and follow up",
+   "pattern": "-는지요? · -(으)ㄴ지요? · N인지요?",
+   "sources": [
+    "https://krdict.korean.go.kr/eng/dicSearch/SearchView?ParaWordNo=87434&nation=eng",
+    "https://krdict.korean.go.kr/eng/dicSearch/SearchView?ParaWordNo=87435&nation=eng"
+   ],
+   "why": [
+    "You are writing to a workshop organizer for the first time. 신청이 가능한지요? asks whether enrollment is possible and gives the organizer room to answer. You can use this measured, polite style when an everyday question would feel too abrupt in a message."
+   ],
+   "form": [
+    [
+     "A present action or availability",
+     "받다 → 받는지요? · 있다 → 있는지요?"
+    ],
+    [
+     "A quality or identity",
+     "가능하다 → 가능한지요? · 괜찮다 → 괜찮은지요? · 필수 → 필수인지요?"
+    ],
+    [
+     "Respect the person who did the action",
+     "받으셨어요 → 받으셨는지요?"
+    ],
+    [
+     "Acknowledge what is still uncertain",
+     "시간이 바뀔지도 모릅니다."
+    ]
+   ],
+   "ex": [
+    [
+     "다음 달 수업에 아직 자리가 있는지요?",
+     "May I ask whether there are still places in next month's class?"
+    ],
+    [
+     "자료를 이메일로 보내도 괜찮은지요?",
+     "Would it be all right to send the materials by email?"
+    ],
+    [
+     "어제 보내 드린 사진은 잘 받으셨는지요?",
+     "May I check whether you received the photos I sent yesterday?"
+    ],
+    [
+     "시간이 바뀔지도 모릅니다. 일정 변경이 가능한지요?",
+     "The time may change. Would a schedule change be possible?"
+    ]
+   ],
+   "no": [
+    "With a close friend, 시간 있어? or 시간 있어요? may fit better. Save the measured phrasing for situations where that extra distance feels natural."
+   ],
+   "err": [
+    "Choose -시- according to who carries out the action. In 받으셨는지요 the recipient receives the file. In 자리가 있는지요 the empty seat cannot be honored."
+   ],
+   "vs": [
+    "자리가 있는지 확인해 주세요 asks someone to check. 자리가 있는지요? is a complete inquiry addressed to the reader. Its 요 is polite, even though it has a different ending from a formal statement in -습니다."
+   ],
+   "q": [
+    [
+     "다음 주 수업에 빈자리가 ___? (있다, finish the inquiry with 지요)",
+     "있는지요",
+     [
+      "있다고요",
+      "있더라도",
+      "있을지도"
+     ],
+     "May I ask whether there are vacancies in next week's class?"
+    ],
+    [
+     "온라인으로도 신청이 ___? (가능하다, finish the inquiry with 지요)",
+     "가능한지요",
+     [
+      "가능하다고요",
+      "가능하더라도",
+      "가능할지도"
+     ],
+     "May I ask whether online registration is also possible?"
+    ],
+    [
+     "이 양식은 제출이 필수___? (ask whether submission is mandatory, end with 지요)",
+     "인지요",
+     [
+      "라고요",
+      "더라도",
+      "일지도"
+     ],
+     "May I ask whether submitting this form is mandatory?"
+    ],
+    [
+     "자료를 내일 보내도 ___? (괜찮다, finish the inquiry with 지요)",
+     "괜찮은지요",
+     [
+      "괜찮다고요",
+      "괜찮더라도",
+      "괜찮을지도"
+     ],
+     "Would it be all right if I sent the materials tomorrow?"
+    ],
+    [
+     "선생님, 보내 드린 파일은 잘 ___? (받다, honor the reader, past, end with 지요)",
+     "받으셨는지요",
+     [
+      "받으시는지요",
+      "받았는지요",
+      "받는지요"
+     ],
+     "May I check whether you received the file I sent you, Professor?"
+    ],
+    [
+     "일정이 바뀔지도 모릅니다. 혹시 날짜를 ___ 수 있는지요? (옮기다, ask about moving the date)",
+     "옮길",
+     [
+      "옮긴",
+      "옮기는",
+      "옮겨"
+     ],
+     "The schedule may change. Would it be possible to move the date?"
     ]
    ]
   }

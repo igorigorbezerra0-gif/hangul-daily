@@ -7,7 +7,7 @@ import { speak } from '../audio'
 import { GrammarChips, PlayBtn } from '../components/Ko'
 import { lookup, type Hit } from '../lookup'
 import { shuffle } from '../shuffle'
-import { getReads, isTextUnlocked, saveRead, UNIT_BY_ID, pathOverview } from '../progress'
+import { getReads, isTextUnlocked, saveRead, pathOverview } from '../progress'
 
 export interface Text {
   id: string
@@ -30,6 +30,7 @@ export function ReaderList({ go }: { go: (r: string) => void }) {
     })()
   }, [])
   if (!state) return <div className="page">Loading…</div>
+  const available = TEXTS.filter(t => state.unlocked.has(t.id) || state.reads[t.id])
   return (
     <div className="page">
       <h1>Reading</h1>
@@ -37,21 +38,19 @@ export function ReaderList({ go }: { go: (r: string) => void }) {
         Short texts written with the words and grammar you've already learned. Each one opens when you finish its unit. Tap any word for its meaning; play lines and repeat them out loud (shadowing).
       </p>
       <div className="units">
-        {TEXTS.map((t) => {
-          const open = state.unlocked.has(t.id)
+        {available.length === 0 && <p>Your first reading opens after its vocabulary lesson. <a href="#/next">Continue studying →</a></p>}
+        {available.map((t) => {
           const r = state.reads[t.id]
           return (
-            <div key={t.id} className={`unit ${r ? 'passed' : open ? 'current' : 'locked'}`}>
-              <span className="unit-icon">{r ? '✓' : open ? '📖' : '🔒'}</span>
+            <div key={t.id} className={`unit ${r ? 'passed' : 'current'}`}>
+              <span className="unit-icon">{r ? '✓' : '📖'}</span>
               <div className="unit-body">
                 <strong>{t.title}</strong>
-                <div className="muted small">{open ? (r ? `Read · ${r.score}/${t.q.length} questions right` : t.kind === 'dialogue' ? 'Dialogue' : 'Story') : `Opens after: ${UNIT_BY_ID.get(t.after)?.title}`}</div>
+                <div className="muted small">{r ? `Read · ${r.score}/${t.q.length} questions right` : t.kind === 'dialogue' ? 'Dialogue' : 'Story'}</div>
               </div>
-              {open && (
-                <button className="btn small primary" onClick={() => go(`#/read/${t.id}`)}>
+              <button className="btn small primary" onClick={() => go(`#/read/${t.id}`)}>
                   {r ? 'Read again' : 'Read'}
-                </button>
-              )}
+              </button>
             </div>
           )
         })}
@@ -62,6 +61,7 @@ export function ReaderList({ go }: { go: (r: string) => void }) {
 
 export function Reader({ id, go }: { id: string; go: (r: string) => void }) {
   const t = TEXTS.find((x) => x.id === id)
+  const [access, setAccess] = useState<'loading' | 'open' | 'locked' | 'error'>('loading')
   const [notes, setNotes] = useState<Note[]>([])
   const [cards, setCards] = useState<Map<string, Card>>(new Map())
   const [hit, setHit] = useState<Hit | null | undefined>(undefined)
@@ -70,18 +70,27 @@ export function Reader({ id, go }: { id: string; go: (r: string) => void }) {
   const [slow, setSlow] = useState(false)
   const audio = usePassageAudio()
   const playing = audio.line
+  const [playedPassage, setPlayedPassage] = useState(false)
   const [listenFirst, setListenFirst] = useState(false)
   const [answers, setAnswers] = useState<Record<number, string>>({})
   const [added, setAdded] = useState<Set<string>>(new Set())
 
   useEffect(() => {
+    let active = true
+    Promise.all([getReads(), pathOverview()]).then(([reads, path]) => {
+      if (active) setAccess(t && (reads[t.id] || isTextUnlocked(t.after, path)) ? 'open' : 'locked')
+    }).catch(() => { if (active) setAccess('error') })
     db.notes.toArray().then(setNotes)
     db.cards.where('dir').equals('recog').toArray().then((cs) => setCards(new Map(cs.map((c) => [c.noteId, c]))))
-  }, [])
+    return () => { active = false }
+  }, [t])
 
   const options = useMemo(() => (t ? t.q.map(([, a, d]) => shuffle([a, ...d])) : []), [t])
 
   if (!t) return <div className="page">Text not found.</div>
+  if (access === 'loading') return <div className="page">Opening reading…</div>
+  if (access === 'error') return <div className="page">Your reading history could not be opened. <a href="#/read">Back to reading</a></div>
+  if (access === 'locked') return <div className="page">This reading will open on your path. <a href="#/read">My readings</a></div>
   const rate = slow ? 0.7 : undefined
 
   const tap = (w: string) => {
@@ -98,7 +107,7 @@ export function Reader({ id, go }: { id: string; go: (r: string) => void }) {
     if (answers[i]) return
     const next = { ...answers, [i]: o }
     setAnswers(next)
-    if (Object.keys(next).length === t.q.length) await saveRead(t.id, t.q.filter(([, a], k) => next[k] === a).length)
+    if (Object.keys(next).length === t.q.length) await saveRead(t.id, t.q.filter(([, a], k) => next[k] === a).length, listenFirst ? (playedPassage ? 'listening' : null) : 'reading')
   }
 
   const addToReview = async (n: Note) => {
@@ -113,7 +122,10 @@ export function Reader({ id, go }: { id: string; go: (r: string) => void }) {
       <div className="muted small">{t.kind === 'dialogue' ? 'Dialogue' : 'Story'}</div>
       <h1>{t.title}</h1>
       <div className="row gap wrap reader-tools">
-        <button className="btn primary small" onClick={() => playing >= 0 ? audio.stop() : void audio.play(t.lines.map(l => l[0]), rate)}>
+        <button className="btn primary small" onClick={() => {
+          if (playing >= 0) audio.stop()
+          else { setPlayedPassage(true); void audio.play(t.lines.map(l => l[0]), rate) }
+        }}>
           {playing >= 0 ? 'Stop playback' : '▶ Play all'}
         </button>
         <button className={`btn small ${slow ? 'primary' : ''}`} onClick={() => setSlow(!slow)}>

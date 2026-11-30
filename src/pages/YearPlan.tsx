@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import { db, today } from '../db'
-import { checkPrefix, checkKey, isCheckIn, ratings, skills, stages, type CheckIn } from '../year'
+import { checkPrefix, checkKey, isCheckIn, nextTarget, nextVariant, targets, variantCount, ratings, skills, stages, type CheckIn } from '../year'
 import { usePassageAudio } from '../usePassageAudio'
+import { workshops } from '../workshops'
 import data from '../../content/reading.json'
 
 const practice = [
@@ -11,15 +12,11 @@ const practice = [
   ['Write three sentences from memory and compare their endings with a model.', '#/write'],
 ] as const
 
-function monthNumber(month: string) {
-  const [year, m] = month.split('-').map(Number)
-  return year * 12 + m - 1
-}
-
 export function YearPlan() {
   const [month] = useState(() => today().slice(0, 7))
   const [history, setHistory] = useState<Record<string, CheckIn> | null>(null)
   const [stage, setStage] = useState(0)
+  const [variant, setVariant] = useState(0)
   const [scores, setScores] = useState<number[]>([-1, -1, -1, -1])
   const [note, setNote] = useState('')
   const [message, setMessage] = useState('')
@@ -34,8 +31,9 @@ export function YearPlan() {
         if (checkKey(key) && isCheckIn(value)) past[key.slice(checkPrefix.length)] = value
       }
       const current = past[month]
-      const first = Object.keys(past).filter(m => m <= month).sort()[0] ?? month
-      setStage(current?.stage ?? Math.min(3, Math.floor((monthNumber(month) - monthNumber(first)) / 3)))
+      const target = nextTarget(past, month)
+      setStage(target)
+      setVariant(current?.variant ?? nextVariant(past, month, target))
       if (current) { setScores(current.scores); setNote(current.note) }
       setHistory(past)
     }).catch(() => setLoadError(true))
@@ -43,8 +41,8 @@ export function YearPlan() {
 
   if (!history) return <div className="page">{loadError ? 'The check-in history could not be opened. Reopen the app to retry.' : 'Loading…'}</div>
   const task = stages[stage]
-  const first = Object.keys(history).filter(m => m <= month).sort()[0] ?? month
-  const sample = task.texts[(monthNumber(month) - monthNumber(first)) % 3]
+  const workshop = workshops[stage - stages.length]?.[variant]
+  const sample = workshop?.audio ?? task.texts[variant]
   const passage = data.texts.find(t => t.id === sample)!
   const latestMonth = Object.keys(history).filter(m => m <= month).sort().at(-1)
   const latest = latestMonth && history[latestMonth]
@@ -52,7 +50,7 @@ export function YearPlan() {
 
   async function save() {
     setSaving(true)
-    const value = { stage, scores: [...scores], note: note.trim(), updatedAt: Date.now() }
+    const value = { stage, variant, scores: [...scores], note: note.trim(), updatedAt: Date.now() }
     try {
       await db.kv.put({ key: checkPrefix + month, value })
       setHistory(prev => ({ ...prev, [month]: value }))
@@ -62,34 +60,56 @@ export function YearPlan() {
     } finally { setSaving(false) }
   }
 
+  function chooseTarget(next: number, nextCase: number) {
+    audio.stop()
+    const saved = history?.[month]
+    const restore = saved?.stage === next && (saved.variant ?? nextVariant(history!, month, next)) === nextCase
+    setStage(next)
+    setVariant(nextCase)
+    setScores(restore ? [...saved.scores] : [-1, -1, -1, -1])
+    setNote(restore ? saved.note : '')
+    setMessage('')
+  }
+
   const exercises = [
-    <><p>Listen once without the script. Give the main idea and one detail. Replay once if needed.</p>
-      <button className="btn" onClick={() => audio.line >= 0 ? audio.stop() : void audio.play(passage.lines.map(l => l[0]))}>{audio.line >= 0 ? 'Stop audio' : 'Play passage'}</button>
-      <details><summary>Check what you heard</summary>{passage.lines.map(([ko, en], i) => <p key={i}><span lang="ko">{ko}</span><br/><span className="muted">{en}</span></p>)}</details>
-      {stage >= 2 && <p className="muted small">On a longer day, repeat with an unfamiliar conversation from the Online King Sejong Institute. Note which speaker and detail you understood.</p>}</>,
-    <><p lang="ko" className="year-passage">{task.read}</p><p>{task.question}</p><details><summary>Check the meaning</summary><p>{task.key}</p></details></>,
-    <p>{task.speak}</p>,
-    <><p>{task.write}</p><details><summary>Writing help and example</summary><p>{task.model.rule}</p><p lang="ko">{task.model.ko}</p><p>{task.model.en}</p>
-      {task.model.source && <a href={task.model.source} target="_blank" rel="noreferrer">Korean Basic Dictionary ↗</a>}</details></>,
+    <><p>{workshop?.listenFor ?? 'Listen before looking at the script. Retell the main idea and one detail in your own words.'}</p>
+      <div className="row gap wrap">
+        <button type="button" className="btn" onClick={() => void audio.play(passage.lines.map(l => l[0]))}>{workshop?.extraClip ? 'Play account 1' : 'Play passage'}</button>
+        {workshop?.extraClip && <button type="button" className="btn" onClick={() => void audio.play(workshop.extraClip!.map(l => l[0]))}>Play account 2</button>}
+        {audio.line >= 0 && <button type="button" className="btn" onClick={audio.stop}>Stop audio</button>}
+      </div>
+      <details><summary>Check what you heard</summary>{workshop && <p>{workshop.listenKey}</p>}
+        {passage.lines.map(([ko, en], i) => <p key={i}><span lang="ko">{ko}</span><br/><span className="muted">{en}</span></p>)}
+        {workshop?.extraClip && <><h3>Second account</h3>{workshop.extraClip.map(([ko, en]) => <p key={ko}><span lang="ko">{ko}</span><br/><span className="muted">{en}</span></p>)}</>}
+      </details></>,
+    <><p lang="ko" className="year-passage">{workshop?.brief ?? task.read}</p><p>{workshop?.question ?? task.question}</p><details><summary>Check your understanding</summary><p>{workshop?.key ?? task.key}</p></details></>,
+    <><p>{workshop?.speak ?? task.speak}</p>{workshop && <details><summary>Take the next turn</summary><p lang="ko">{workshop.followUp}</p><p>Reply aloud before checking.</p><details><summary>What does this reply need?</summary><p>{workshop.repair}</p></details></details>}</>,
+    <><p>{workshop?.write ?? task.write}</p><p className="small muted">Write in your notebook or use the evidence box below. Compare after your first attempt.</p><details><summary>Compare with a model</summary>
+      {workshop ? <><p className="year-note" lang="ko">{workshop.model}</p><p>{workshop.feedback}</p></>
+        : <><p>{task.model.rule}</p><p lang="ko">{task.model.ko}</p><p>{task.model.en}</p></>}</details></>,
   ]
 
   return <div className="page year-plan">
-    <a href="#/path">← Study path</a><h1>My year in Korean</h1>
-    <p>Work towards holding a conversation, following a short passage and writing connected messages about familiar topics.</p>
+    <a href="#/path">← Study path</a><h1>My Korean practice plan</h1>
+    <p>In year one, work towards handling everyday conversations and messages. Over years two to five, practise explaining decisions, following up and defending a point of view. Your check-ins guide the pace.</p>
     <section className="card">
       <h2>This week</h2>
       <p><strong>10–15 minutes.</strong> Review for five minutes. Use the rest for one short passage or lesson. Finish by saying one new sentence or writing it from memory. Alternate speaking and writing across study days.</p>
-      <p><strong>30–60 minutes.</strong> Add a first listen without captions, read to check the details, then tell the story in your own words. Once a week, take a familiar topic into a conversation and ask a follow-up question.</p>
+      <p><strong>30–60 minutes.</strong> Add a first listen without captions, read to check the details, then tell the story in your own words. Once a week, open a role-play in Speak and answer one turn again with a different detail.</p>
       {weakest >= 0 && <p><strong>From your {latestMonth} check-in · {skills[weakest]}</strong><br/><a href={practice[weakest][1]}>{practice[weakest][0]}</a></p>}
     </section>
-    <section className="card">
-      <h2>Monthly check-in · {month}</h2>
+    <details className="card home-group">
+      <summary>Monthly check-in · {month}</summary>
       <label>Practice target<select className="input" value={stage} disabled={saving} onChange={e => {
-        audio.stop(); setStage(Number(e.target.value)); setScores([-1,-1,-1,-1]); setNote(''); setMessage('')
-      }}>{stages.map((s, i) => <option key={s.name} value={i}>Months {s.months} · {s.name}</option>)}</select></label>
-      <p className="muted small">Choose a target you are ready to try. Try each task in Korean before opening the model. Using a script, translation or someone’s prompt counts as help. You can revisit a target after a break.</p>
+        const target = Number(e.target.value)
+        chooseTarget(target, nextVariant(history, month, target))
+      }}>{targets.map((s, i) => <option key={s.name} value={i}>{s.period} · {s.name}</option>)}</select></label>
+      <p className="muted small">These dates are planning goals. The next target is suggested after you do two different situations at the same target in two monthly check-ins, with all four skills rated independent. You can choose a target yourself.</p>
+      <p><strong>{workshop?.title ?? passage.title}</strong> · Situation {variant + 1} of {variantCount(stage)}</p>
+      <button type="button" className="btn small" disabled={saving} onClick={() => chooseTarget(stage, (variant + 1) % variantCount(stage))}>Try another situation</button>
+      <p className="muted small">Try each task before opening the model. Count a script or translation as help. Save one situation per month. Changing the situation starts a fresh attempt.</p>
       <form onSubmit={e => { e.preventDefault(); void save() }}>
-        {skills.map((skill, i) => <fieldset key={skill + stage} className="year-skill" disabled={saving}>
+        {skills.map((skill, i) => <fieldset key={skill + stage + "/" + variant} className="year-skill" disabled={saving}>
           <legend>{skill}</legend>
           {exercises[i]}
           <label>How did it go?<select required className="input" value={scores[i] < 0 ? '' : scores[i]} onChange={e => {
@@ -100,13 +120,13 @@ export function YearPlan() {
         <button className="btn primary" disabled={saving}>{history[month] ? 'Update this month' : 'Save this month'}</button>
         <p role="status">{message}</p>
       </form>
-    </section>
+    </details>
     {Object.keys(history).length > 0 && <section className="card"><h2>My check-ins</h2>{Object.entries(history).sort(([a],[b]) => b.localeCompare(a)).map(([m,v]) =>
-      <details key={m}><summary>{m} · {stages[v.stage].name}</summary><ul>{skills.map((s,i) => <li key={s}>{s} · {ratings[v.scores[i]]}</li>)}</ul>{v.note && <p className="year-note">{v.note}</p>}</details>
+      <details key={m}><summary>{m} · {targets[v.stage].name}</summary><ul>{skills.map((s,i) => <li key={s}>{s} · {ratings[v.scores[i]]}</li>)}</ul>{v.note && <p className="year-note">{v.note}</p>}</details>
     )}</section>}
-    <section className="card"><h2>Beyond the course</h2>
-      <p>These are personal practice targets. The built-in lessons go through pre-intermediate topics. For a harder test, use a new speaker or text and see how much you can understand and explain on the first try.</p>
-      <a href="https://www.iksi.or.kr/lms/main/main.do" target="_blank" rel="noreferrer">Online King Sejong Institute · Korean courses ↗</a>
+    <section className="card"><h2>Between check-ins</h2>
+      <p>Pick the skill that needed the most help. Work on one example today, then try a different example tomorrow with the model closed. At the next check-in, record what you could do on your first try.</p>
+      <div className="row gap wrap"><a className="btn" href="#/read">Read and listen</a><a className="btn" href="#/speak">Practise a conversation</a><a className="btn" href="#/write">Writing practice</a></div>
     </section>
   </div>
 }

@@ -1,3 +1,5 @@
+import { workshopBands, workshops } from './workshops'
+
 export const skills = ['Listening', 'Reading', 'Speaking', 'Writing'] as const
 export const ratings = ['Could not do it yet', 'With help', 'Independently'] as const
 export const stages = [
@@ -41,6 +43,7 @@ export const stages = [
 
 export interface CheckIn {
   stage: number
+  variant?: number
   scores: number[]
   note: string
   updatedAt: number
@@ -49,7 +52,8 @@ export interface CheckIn {
 export function isCheckIn(value: unknown): value is CheckIn {
   if (!value || typeof value !== 'object') return false
   const v = value as Partial<CheckIn>
-  return Number.isInteger(v.stage) && v.stage! >= 0 && v.stage! < stages.length
+  return Number.isInteger(v.stage) && v.stage! >= 0 && v.stage! < targets.length
+    && (v.variant === undefined || (Number.isInteger(v.variant) && v.variant >= 0 && v.variant < variantCount(v.stage!)))
     && Array.isArray(v.scores) && v.scores.length === skills.length
     && v.scores.every(n => Number.isInteger(n) && n >= 0 && n < ratings.length)
     && typeof v.note === 'string' && Number.isFinite(v.updatedAt)
@@ -57,3 +61,43 @@ export function isCheckIn(value: unknown): value is CheckIn {
 
 export const checkPrefix = 'year-check:'
 export const checkKey = (key: string) => /^year-check:\d{4}-(0[1-9]|1[0-2])$/.test(key)
+
+
+export const targets = [
+  ...stages.map(s => ({ name: s.name, period: `Months ${s.months}` })),
+  ...workshopBands,
+]
+
+export function variantCount(stage: number) {
+  return stage < stages.length ? stages[stage].texts.length : workshops[stage - stages.length].length
+}
+
+/** Suggest a harder task only after two independent performances at the same target. */
+export function nextTarget(history: Record<string, CheckIn>, month: string) {
+  const saved = history[month]
+  if (saved) return saved.stage
+  const [lastMonth, previousMonth] = Object.keys(history).filter(m => m < month).sort().reverse()
+  const last = history[lastMonth]
+  if (!last) return 0
+  const previous = history[previousMonth]
+  if (previous?.stage === last.stage && last.scores.every(n => n === 2) && previous.scores.every(n => n === 2)
+    && storedVariant(history, lastMonth) !== storedVariant(history, previousMonth)) {
+    return Math.min(last.stage + 1, targets.length - 1)
+  }
+  return last.stage
+}
+
+/** Old backups rotated the listening passage by months elapsed since the first check-in. */
+export function storedVariant(history: Record<string, CheckIn>, month: string): number {
+  const check = history[month]
+  if (check.variant !== undefined) return check.variant
+  const first = Object.keys(history).filter(m => m <= month).sort()[0]
+  const toMonths = (ym: string) => Number(ym.slice(0, 4)) * 12 + Number(ym.slice(5))
+  return (toMonths(month) - toMonths(first)) % variantCount(check.stage)
+}
+
+export function nextVariant(history: Record<string, CheckIn>, month: string, stage: number) {
+  if (history[month]?.stage === stage) return storedVariant(history, month)
+  const lastMonth = Object.keys(history).filter(m => m < month && history[m].stage === stage).sort().at(-1)
+  return lastMonth ? (storedVariant(history, lastMonth) + 1) % variantCount(stage) : 0
+}

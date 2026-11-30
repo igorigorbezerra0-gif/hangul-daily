@@ -1,5 +1,6 @@
 import { speak } from '../audio'
 import { grammarTags } from '../grammarTags'
+import { useStudiedRules } from '../studiedRules'
 
 /** Korean text you can click to hear. */
 export function Ko({ text, className = '', voice }: { text: string; className?: string; voice?: number | 'random' }) {
@@ -37,13 +38,15 @@ export function PlayBtn({ text, voice, label = '▶', slow }: { text: string; vo
 }
 
 /** Links from a sentence to the grammar lessons it uses. */
-export function GrammarChips({ text }: { text: string }) {
-  const tags = grammarTags(text)
+export function GrammarChips({ text, lessonId }: { text: string; lessonId?: string }) {
+  const history = useStudiedRules()
+  if (!history || history === 'error') return null
+  const tags = lessonId ? (history.grammar.has(lessonId) ? [{ id: lessonId, title: text }] : []) : grammarTags(text, history.grammar)
   if (!tags.length) return null
   return (
     <div className="chips">
       {tags.map((t) => (
-        <a key={t.id} className="chip" href={`#/grammar/${t.id}`} onClick={(e) => e.stopPropagation()}>
+        <a key={t.id} className="chip" href={`#/grammar/ref-${t.id}`} onClick={(e) => e.stopPropagation()}>
           📘 {t.title}
         </a>
       ))}

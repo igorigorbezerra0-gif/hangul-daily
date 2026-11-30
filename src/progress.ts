@@ -1,3 +1,4 @@
+import { markPractice } from './journey'
 import { shuffle } from './shuffle'
 import { db, getSettings, today, type Card, type Note } from './db'
 import { LEVELS, UNITS, UNIT_BY_ID, type Level, type Unit } from './content'
@@ -150,7 +151,14 @@ export async function nextStep(opts: { extra?: boolean } = {}): Promise<Step> {
     return at > now ? { kind: 'wait', level: ov.examDue, at, reason: 'Level exam retry' } : { kind: 'exam', level: ov.examDue }
   }
   const cur = ov.current
-  if (!cur) return { kind: 'finished' }
+  const notebookStep = async (allowRepeat: boolean): Promise<Step | undefined> => {
+    const { writingRecommendation } = await import('./writingProgress')
+    const { first, wroteToday } = await writingRecommendation(ov.levels)
+    if (first && !wroteToday && (allowRepeat || first.pending || !first.completedAt)) {
+      return { kind: 'write', unitId: first.unit.id, title: first.unit.title }
+    }
+  }
+  if (!cur) return (await notebookStep(false)) ?? { kind: 'finished' }
 
   const learnStep = (u: UnitInfo): Step => {
     const left = u.total - u.introduced
@@ -186,10 +194,8 @@ export async function nextStep(opts: { extra?: boolean } = {}): Promise<Step> {
     const learned = await db.cards.filter((c) => !!c.srs && c.dir === 'recog' && !c.noteId.startsWith('h')).count()
     if (!spoke && learned >= 5) return { kind: 'speak' }
     // and one notebook task a day for a unit you finished
-    const wrote = (await db.kv.get('writeDay'))?.value === today()
-    const writes = ((await db.kv.get('writes'))?.value as Record<string, number>) ?? {}
-    const w = ov.levels.flatMap((l) => l.units).find((u) => (u.status === 'passed' || isLearned(u)) && !writes[u.unit.id])
-    if (!wrote && w) return { kind: 'write', unitId: w.unit.id, title: w.unit.title }
+    const writing = await notebookStep(true)
+    if (writing) return writing
   }
   return s
 }
@@ -204,14 +210,14 @@ export interface PlanItem {
 
 /** Everything for today, in order: the checklist on the Home page. */
 export async function todayPlan(): Promise<PlanItem[]> {
-  const [session, ov, settings, day, path, reads, kv] = await Promise.all([
+  const [session, ov, settings, day, path, reads, speakDay] = await Promise.all([
     buildSession(),
     pathOverview(),
     getSettings(),
     db.days.get(today()),
     getPath(),
     getReads(),
-    db.kv.bulkGet(['speakDay', 'writeDay', 'writes']),
+    db.kv.get('speakDay'),
   ])
   const items: PlanItem[] = []
   const due = session.queue.length
@@ -238,23 +244,25 @@ export async function todayPlan(): Promise<PlanItem[]> {
   if (ov.examDue) items.push({ label: `Level exam · ${ov.examDue.level.title}`, href: `#/check/level/${ov.examDue.level.n}`, done: false })
   const text = readingData.texts.find((x) => !reads[x.id] && isTextUnlocked(x.after, ov))
   if (text) items.push({ label: `Read · ${text.title}`, detail: '~5 min', href: `#/read/${text.id}`, done: false, bonus: true })
-  const spoke = kv[0]?.value === today()
+  const spoke = speakDay?.value === today()
   const learnedWords = await db.cards.filter((c) => !!c.srs && c.dir === 'recog' && !c.noteId.startsWith('h')).count()
   if (learnedWords >= 5) items.push({ label: 'Speak · 5 sentences', detail: '~4 min', href: spoke ? undefined : '#/speak', done: spoke, bonus: true })
-  const wrote = kv[1]?.value === today()
-  const writes = (kv[2]?.value as Record<string, number>) ?? {}
-  const w = ov.levels.flatMap((l) => l.units).find((u) => (u.status === 'passed' || isLearned(u)) && !writes[u.unit.id])
-  if (w || wrote) items.push({ label: w && !wrote ? `Notebook · ${w.unit.title}` : 'Notebook', detail: '~10 min, by hand', href: w && !wrote ? `#/write/${w.unit.id}` : undefined, done: wrote, bonus: true })
+  const { writingRecommendation } = await import('./writingProgress')
+  const { first: w, wroteToday: wrote } = await writingRecommendation(ov.levels)
+  if (w || wrote) items.push({ label: w && !wrote ? `Notebook · ${w.unit.title}` : 'Notebook', detail: 'Short writing round', href: w && !wrote ? `#/write/${w.unit.id}` : undefined, done: wrote, bonus: true })
   return items
 }
 
 export async function getReads(): Promise<Record<string, { at: number; score: number }>> {
   return ((await db.kv.get('reads'))?.value as Record<string, { at: number; score: number }>) ?? {}
 }
-export async function saveRead(id: string, score: number) {
-  const r = await getReads()
-  r[id] = { at: Date.now(), score }
-  await db.kv.put({ key: 'reads', value: r })
+export async function saveRead(id: string, score: number, skill: 'reading' | 'listening' | null = 'reading') {
+  await db.transaction('rw', db.kv, async () => {
+    const r = await getReads()
+    r[id] = { at: Date.now(), score }
+    await db.kv.put({ key: 'reads', value: r })
+    if (skill) await markPractice(skill)
+  })
 }
 export function isTextUnlocked(afterUnit: string, ov: { levels: LevelInfo[] }) {
   const u = ov.levels.flatMap((l) => l.units).find((x) => x.unit.id === afterUnit)
@@ -263,6 +271,7 @@ export function isTextUnlocked(afterUnit: string, ov: { levels: LevelInfo[] }) {
 
 export function stepRoute(s: Step): string {
   switch (s.kind) {
+    case 'finished': return '#/year'
     case 'placement': return '#/test'
     case 'review': return '#/review'
     case 'precheck': return `#/check/pre/${s.unit.unit.id}`
@@ -284,7 +293,7 @@ export function stepLabel(s: Step): { title: string; sub: string } {
     case 'precheck': return { title: `Unit ${s.unit.unit.title}: quick check`, sub: 'Already know some of these? Words you get right are skipped. 2–3 min.' }
     case 'learn': return { title: `Learn ${s.count} new · ${s.unit.unit.title}`, sub: `${s.unit.introduced}/${s.unit.total} learned in this unit` }
     case 'grammar': return { title: `Grammar: ${s.unit.unit.title}`, sub: 'Short lesson + practice (~8 min). It prepares the sentences of the next unit.' }
-    case 'write': return { title: `Notebook: ${s.title}`, sub: 'Write by hand: dictation and your own sentences (~10 min). Handwriting makes it stick.' }
+    case 'write': return { title: `Notebook: ${s.title}`, sub: 'Recall a word or sentence, then check your own writing against a model.' }
     case 'speak': return { title: 'Speak: shadow 5 sentences', sub: 'Listen, repeat, record yourself and check your pronunciation (~4 min).' }
     case 'read': return { title: `Read: ${s.title}`, sub: 'A short text with only what you already know. Tap words, listen, answer 3 questions (~5 min).' }
     case 'check': return { title: `Unit test · ${s.unit.unit.title}`, sub: `Pass with ${PASS * 100}% to unlock the next unit.` }
@@ -295,7 +304,7 @@ export function stepLabel(s: Step): { title: string; sub: string } {
       return { title: `${s.reason} opens ${d}`, sub: 'Waiting a few hours makes the test measure real memory. Meanwhile: drills or the Hangul lesson.' }
     }
     case 'done': return { title: "You're done for today ✓", sub: s.unit?.unit.kind === 'grammar' ? `Next grammar lesson tomorrow: ${s.unit.unit.title}. Good day? You can do it now.` : s.extraLeft ? `Good day? You can learn 5 more from ${s.unit?.unit.title}.` : 'Come back tomorrow.' }
-    case 'finished': return { title: 'Curriculum complete!', sub: 'New levels coming soon.' }
+    case 'finished': return { title: 'Practise independently', sub: 'You finished the guided units. Open your four-skill plan for a new situation and a monthly check-in.' }
   }
 }
 

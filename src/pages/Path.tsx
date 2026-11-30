@@ -67,6 +67,7 @@ export function Path({ go }: { go: (r: string) => void }) {
         </p>
       </section>
       <a className="btn" href="#/year">Four-skill practice and monthly check-in →</a>
+      <a className="btn" href="#/rules">My studied rules →</a>
       {levels.map((l) => {
         const done = l.units.filter((u) => u.status === 'passed').length
         return (
@@ -85,7 +86,7 @@ export function Path({ go }: { go: (r: string) => void }) {
               </div>
             )}
             <div className="units">
-              {l.units.map((u) => {
+              {l.units.filter(u => u.status !== 'locked' || u.read || u.introduced > 0).map((u) => {
                 const pct = Math.round((u.introduced / Math.max(1, u.total)) * 100)
                 const cls = u.status
                 return (
@@ -131,6 +132,7 @@ export function Path({ go }: { go: (r: string) => void }) {
                   </div>
                 )
               })}
+              {l.units.some(u => u.status === 'locked' && !u.read && !u.introduced) && <p className="muted small">Upcoming units appear as you reach them.</p>}
               <div className={`unit exam ${l.examPassed ? 'passed' : l.allUnitsPassed ? 'current' : 'locked'}`}>
                 <span className="unit-icon">{l.examPassed ? '✓' : '📝'}</span>
                 <div className="unit-body">
