@@ -117,6 +117,7 @@ export type Step =
   | { kind: 'grammar'; unit: UnitInfo }
   | { kind: 'read'; textId: string; title: string }
   | { kind: 'speak' }
+  | { kind: 'write'; unitId: string; title: string }
   | { kind: 'check'; unit: UnitInfo }
   | { kind: 'wait'; unit?: UnitInfo; level?: LevelInfo; at: number; reason: string }
   | { kind: 'exam'; level: LevelInfo }
@@ -184,6 +185,11 @@ export async function nextStep(opts: { extra?: boolean } = {}): Promise<Step> {
     const spoke = (await db.kv.get('speakDay'))?.value === today()
     const learned = await db.cards.filter((c) => !!c.srs && c.dir === 'recog' && !c.noteId.startsWith('h')).count()
     if (!spoke && learned >= 5) return { kind: 'speak' }
+    // and one notebook task a day for a unit you finished
+    const wrote = (await db.kv.get('writeDay'))?.value === today()
+    const writes = ((await db.kv.get('writes'))?.value as Record<string, number>) ?? {}
+    const w = ov.levels.flatMap((l) => l.units).find((u) => (u.status === 'passed' || isLearned(u)) && !writes[u.unit.id])
+    if (!wrote && w) return { kind: 'write', unitId: w.unit.id, title: w.unit.title }
   }
   return s
 }
@@ -210,6 +216,7 @@ export function stepRoute(s: Step): string {
     case 'grammar': return `#/grammar/${s.unit.unit.id}`
     case 'read': return `#/read/${s.textId}`
     case 'speak': return '#/speak'
+    case 'write': return `#/write/${s.unitId}`
     case 'check': return `#/check/unit/${s.unit.unit.id}`
     case 'exam': return `#/check/level/${s.level.level.n}`
     default: return '#/'
@@ -223,6 +230,7 @@ export function stepLabel(s: Step): { title: string; sub: string } {
     case 'precheck': return { title: `Unit ${s.unit.unit.title}: quick check`, sub: 'Already know some of these? Words you get right are skipped. 2–3 min.' }
     case 'learn': return { title: `Learn ${s.count} new · ${s.unit.unit.title}`, sub: `${s.unit.introduced}/${s.unit.total} learned in this unit` }
     case 'grammar': return { title: `Grammar: ${s.unit.unit.title}`, sub: 'Short lesson + practice (~8 min). It prepares the sentences of the next unit.' }
+    case 'write': return { title: `Notebook: ${s.title}`, sub: 'Write by hand: dictation and your own sentences (~10 min). Handwriting makes it stick.' }
     case 'speak': return { title: 'Speak: shadow 5 sentences', sub: 'Listen, repeat, record yourself and check your pronunciation (~4 min).' }
     case 'read': return { title: `Read: ${s.title}`, sub: 'A short text with only what you already know. Tap words, listen, answer 3 questions (~5 min).' }
     case 'check': return { title: `Unit test · ${s.unit.unit.title}`, sub: `Pass with ${PASS * 100}% to unlock the next unit.` }

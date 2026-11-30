@@ -1,19 +1,71 @@
 import { useEffect, useState } from 'react'
-import { checkOpensAt, pathOverview, PASS, type LevelInfo } from '../progress'
+import { checkOpensAt, getPath, pathOverview, PASS, type LevelInfo } from '../progress'
+import { db, getSettings, today, type DayLog, type Settings } from '../db'
+
+const STUDY_DAYS_PER_WEEK = 5 // honest planning: not every day
+
+/** Study days still needed for a level: new words at your daily pace + one grammar lesson per day + the exam. */
+function daysLeft(l: LevelInfo, perDay: number) {
+  let d = 0
+  for (const u of l.units) {
+    if (u.status === 'passed') continue
+    d += u.unit.kind === 'grammar' ? (u.read ? 0.3 : 1) : Math.max(0.3, (u.total - u.introduced) / perDay)
+  }
+  return Math.ceil(d + (l.examPassed ? 0 : 1))
+}
 
 export function Path({ go }: { go: (r: string) => void }) {
   const [levels, setLevels] = useState<LevelInfo[] | null>(null)
+  const [settings, setSettings] = useState<Settings | null>(null)
+  const [day, setDay] = useState<DayLog | undefined>()
+  const [grammarToday, setGrammarToday] = useState(false)
   useEffect(() => {
     pathOverview().then((o) => setLevels(o.levels))
+    getSettings().then(setSettings)
+    db.days.get(today()).then(setDay)
+    getPath().then((p) => setGrammarToday(p.lastGrammarDay === today()))
   }, [])
-  if (!levels) return <div className="page">Loading…</div>
+  if (!levels || !settings) return <div className="page">Loading…</div>
+
+  const perDay = settings.newPerDay
+  let cum = 0
+  const eta = new Map<number, { days: number; date: Date }>()
+  for (const l of levels) {
+    const d = daysLeft(l, perDay)
+    cum += d
+    eta.set(l.level.n, { days: d, date: new Date(Date.now() + (cum / STUDY_DAYS_PER_WEEK) * 7 * 86400e3) })
+  }
+  const fmt = (d: Date) => d.toLocaleDateString('en', { day: 'numeric', month: 'short', year: 'numeric' })
 
   return (
     <div className="page">
       <h1>Your path</h1>
-      <p className="muted small">
-        Units open one at a time. Each unit: quick check (skip what you know) → learn ~5 words per lesson → unit test ({PASS * 100}% to pass). Each level ends with an exam.
-      </p>
+      <section className="card plan">
+        <h3>How much per day</h3>
+        <div className="plan-grid">
+          <div>
+            <strong>Minimum day · 10–15 min</strong>
+            <p className="small">Press <em>Continue</em> until it says "done for today": your reviews, then one lesson ({perDay} new words, or one grammar lesson). That's a full study day.</p>
+          </div>
+          <div>
+            <strong>Good day · 30–60 min</strong>
+            <p className="small">After that: "Learn 5 more", a reading text, 5 speaking sentences and the notebook task.</p>
+          </div>
+        </div>
+        <div className="today-row small">
+          <span>Today: </span>
+          <span className={(day?.newCards ?? 0) >= perDay ? 'ok' : ''}>
+            {day?.newCards ?? 0}/{perDay} new words
+          </span>
+          <span> · </span>
+          <span className={grammarToday ? 'ok' : ''}>grammar lesson {grammarToday ? '✓' : 'not yet'}</span>
+          <span> · </span>
+          <span className={day?.completed ? 'ok' : ''}>reviews {day?.completed ? '✓' : 'pending'}</span>
+        </div>
+        <p className="muted small">
+          Each unit: quick check (skip what you know) → lessons of 5 words → unit test ({PASS * 100}% to pass; it opens a few hours after the last new word). Each level ends with an exam. Dates assume {STUDY_DAYS_PER_WEEK} study days a week at {perDay} new words a day; they move when you speed up or pause.
+        </p>
+      </section>
       {levels.map((l) => {
         const done = l.units.filter((u) => u.status === 'passed').length
         return (
@@ -26,6 +78,11 @@ export function Path({ go }: { go: (r: string) => void }) {
                 {done}/{l.units.length} units
               </span>
             </div>
+            {!l.examPassed && (
+              <div className="muted small level-eta">
+                ≈ {eta.get(l.level.n)!.days} study days left · done around {fmt(eta.get(l.level.n)!.date)}
+              </div>
+            )}
             <div className="units">
               {l.units.map((u) => {
                 const pct = Math.round((u.introduced / Math.max(1, u.total)) * 100)

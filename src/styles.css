@@ -245,3 +245,13 @@ a.tab { text-decoration: none; }
 .bad-syl { color: var(--bad); text-decoration: underline wavy; }
 .level.ok { color: var(--ok); }
 .level.bad { color: var(--bad); }
+.plan-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+@media (max-width: 560px) { .plan-grid { grid-template-columns: 1fr; } }
+.plan-grid p { margin: 0.2rem 0 0; }
+.today-row { background: var(--surface-2); border-radius: 8px; padding: 0.4rem 0.7rem; margin: 0.6rem 0; }
+.level-eta { margin-top: -0.3rem; }
+.nb-items { display: flex; flex-direction: column; gap: 0.35rem; }
+.nb-item { padding: 0.4rem 0; border-bottom: 1px solid var(--border); }
+.nb-item:last-child { border-bottom: 0; }
+.nb-prompt { font-size: 1.05rem; }
+.nb-answer { font-family: var(--font-ko); font-size: 1.15rem; color: var(--ok); padding-top: 0.2rem; }

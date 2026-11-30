@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import { db, getSettings, saveSettings, type Settings } from '../db'
+import { exportBackup, importBackup } from '../backup'
 
-const BACKUP_VERSION = 1
+
 
 const APP_URL = location.href.split('#')[0]
 
@@ -32,45 +33,6 @@ function googleCalendarLink(time: string) {
   const end = `${endD.getFullYear()}${p(endD.getMonth() + 1)}${p(endD.getDate())}T${p(endD.getHours())}${p(endD.getMinutes())}00`
   const q = new URLSearchParams({ action: 'TEMPLATE', text: '한국어 · Korean study (10–15 min)', details: `Open Hangul Daily: ${APP_URL}`, dates: `${start}/${end}`, recur: 'RRULE:FREQ=DAILY' })
   return `https://calendar.google.com/calendar/render?${q}`
-}
-
-async function exportBackup() {
-  const data = {
-    app: 'hangul-daily',
-    version: BACKUP_VERSION,
-    exportedAt: new Date().toISOString(),
-    cards: await db.cards.toArray(),
-    notes: await db.notes.toArray(),
-    reviews: await db.reviews.toArray(),
-    days: await db.days.toArray(),
-    kv: await db.kv.toArray(),
-  }
-  const blob = new Blob([JSON.stringify(data)], { type: 'application/json' })
-  const a = document.createElement('a')
-  a.href = URL.createObjectURL(blob)
-  a.download = `hangul-daily-backup-${data.exportedAt.slice(0, 10)}.json`
-  a.click()
-  URL.revokeObjectURL(a.href)
-  await db.kv.put({ key: 'lastBackup', value: data.exportedAt })
-}
-
-async function importBackup(file: File) {
-  const data = JSON.parse(await file.text())
-  if (data.app !== 'hangul-daily') throw new Error('This is not a Hangul Daily backup file.')
-  for (const c of data.cards) {
-    if (c.srs) {
-      c.srs.dueAt = new Date(c.srs.dueAt)
-      c.srs.lastReviewAt = c.srs.lastReviewAt ? new Date(c.srs.lastReviewAt) : null
-    }
-  }
-  await db.transaction('rw', [db.cards, db.notes, db.reviews, db.days, db.kv], async () => {
-    await Promise.all([db.cards.clear(), db.notes.clear(), db.reviews.clear(), db.days.clear(), db.kv.clear()])
-    await db.cards.bulkPut(data.cards)
-    await db.notes.bulkPut(data.notes)
-    await db.reviews.bulkPut(data.reviews)
-    await db.days.bulkPut(data.days)
-    await db.kv.bulkPut(data.kv)
-  })
 }
 
 export function SettingsPage() {
@@ -146,9 +108,12 @@ export function SettingsPage() {
 
       <section className="card">
         <h3>Backup (move progress between PC and phone)</h3>
-        <p className="muted small">Your progress lives only in this browser. Export a backup file regularly, and import it on the other device. Last backup: {lastBackup ? new Date(lastBackup).toLocaleString() : 'never'}.</p>
+        <p className="muted small">
+          Your progress lives only on this device. Export on one device, import on the other: importing <strong>merges</strong> (nothing on this device is deleted; for each card the most recent review wins). On the phone, Export opens the share menu (WhatsApp, Drive…). Last backup:{' '}
+          {lastBackup ? new Date(lastBackup).toLocaleString() : 'never'}.
+        </p>
         <div className="row gap wrap">
-          <button className="btn primary" onClick={() => exportBackup().then(() => setMsg('Backup downloaded.'))}>
+          <button className="btn primary" onClick={() => exportBackup().then((r) => setMsg(r === 'shared' ? 'Backup shared.' : 'Backup downloaded.'))}>
             Export backup
           </button>
           <label className="btn">
@@ -160,10 +125,9 @@ export function SettingsPage() {
               onChange={async (e) => {
                 const f = e.target.files?.[0]
                 if (!f) return
-                if (!confirm('Importing replaces ALL progress on this device with the backup. Continue?')) return
                 try {
-                  await importBackup(f)
-                  setMsg('Backup imported. Reloading…')
+                  const r = await importBackup(f)
+                  setMsg(`Merged: ${r.cards} cards updated, ${r.reviews} reviews added. Reloading…`)
                   setTimeout(() => location.reload(), 800)
                 } catch (err) {
                   setMsg(String(err))

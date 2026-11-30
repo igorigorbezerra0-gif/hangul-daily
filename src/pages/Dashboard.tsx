@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { db, getSettings, isStudied, today, type DayLog, type Settings } from '../db'
 import { buildSession, revive, type Session } from '../srs'
 import { getPlacements, nextTestDate, type PlacementResult } from '../placement'
+import { exportBackup } from '../backup'
 import { nextStep, pathOverview, skipPlacement, stepLabel, stepRoute, updateUnit, type Step, type UnitInfo } from '../progress'
 
 // Approximate vocabulary targets (estimates from TOPIK word lists; recalibrated by the monthly test).
@@ -35,6 +36,7 @@ export function Dashboard({ go }: { go: (r: string) => void }) {
   const [last, setLast] = useState<PlacementResult | undefined>()
   const [step, setStep] = useState<Step | null>(null)
   const [unit, setUnit] = useState<UnitInfo | undefined>()
+  const [backupDue, setBackupDue] = useState(false)
 
   useEffect(() => {
     ;(async () => {
@@ -64,6 +66,9 @@ export function Dashboard({ go }: { go: (r: string) => void }) {
       setLast(lastTest)
       setStep(await nextStep())
       setUnit((await pathOverview()).current)
+      const lb = (await db.kv.get('lastBackup'))?.value as string | undefined
+      const nRev = await db.reviews.count()
+      setBackupDue(nRev > 20 && (!lb || Date.now() - new Date(lb).getTime() > 7 * 86400e3))
     })()
   }, [])
 
@@ -165,6 +170,18 @@ export function Dashboard({ go }: { go: (r: string) => void }) {
         </section>
       )}
 
+      {backupDue && (
+        <section className="card cta">
+          <div>
+            <strong>Back up your progress</strong>
+            <div className="muted small">Your progress lives only on this phone/PC. One tap saves a copy (send it to yourself on WhatsApp or Drive).</div>
+          </div>
+          <button className="btn" onClick={() => exportBackup().then(() => setBackupDue(false))}>
+            Back up now
+          </button>
+        </section>
+      )}
+
       <section className="grid stats">
         <div className="stat">
           <div className="stat-n">{stats.words}</div>
@@ -254,6 +271,10 @@ export function Dashboard({ go }: { go: (r: string) => void }) {
         <button className="card link" onClick={() => go('#/drills')}>
           <strong>👂 Listening drills</strong>
           <span className="muted small">Syllables, ㄱ/ㅋ/ㄲ pairs, sound rules</span>
+        </button>
+        <button className="card link" onClick={() => go('#/write')}>
+          <strong>✍️ Notebook</strong>
+          <span className="muted small">Handwriting tasks for each unit</span>
         </button>
         <button className="card link" onClick={() => go('#/speak')}>
           <strong>🎤 Speaking</strong>

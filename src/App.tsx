@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { seedContent } from './content'
+import { protectStorage } from './backup'
 import { Dashboard } from './pages/Dashboard'
 import { Review } from './pages/Review'
 import { HangulLesson } from './pages/HangulLesson'
@@ -13,6 +14,7 @@ import { Path } from './pages/Path'
 import { Grammar } from './pages/Grammar'
 import { Reader, ReaderList } from './pages/Reader'
 import { Speak } from './pages/Speak'
+import { Notebook, NotebookList } from './pages/Notebook'
 import { nextStep, stepRoute } from './progress'
 
 const NAV = [
@@ -40,6 +42,7 @@ export function App() {
 
   useEffect(() => {
     seedContent().then(() => setReady(true))
+    protectStorage()
     const on = () => {
       setRoute(location.hash || '#/')
       setVisit((v) => v + 1)
@@ -69,6 +72,7 @@ export function App() {
   else if (seg0 === 'check') page = <Check mode={seg1 as 'pre' | 'unit' | 'level'} target={seg2} go={go} />
   else if (seg0 === 'next') page = <Next />
   else if (seg0 === 'grammar') page = <Grammar id={seg1} go={go} />
+  else if (seg0 === 'write') page = seg1 ? <Notebook unitId={seg1} go={go} /> : <NotebookList go={go} />
   else if (seg0 === 'read') page = seg1 ? <Reader id={seg1} go={go} /> : <ReaderList go={go} />
   else switch (route) {
     case '#/path': page = <Path go={go} />; break
