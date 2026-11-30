@@ -1,0 +1,57 @@
+
+.home-hero .continue {
+  background: radial-gradient(ellipse at right top, #183e66 0, transparent 65%), #101d30;
+  border-color: #486788;
+  box-shadow: inset 3px 0 #82c1ff;
+}
+.journey {
+  margin: 0 0 1rem;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid #426487;
+  border-radius: 18px;
+  background: linear-gradient(140deg, #142943, #0d1726 52%);
+}
+.journey-head, .ability header, .journey-xp { display: flex; align-items: center; gap: .7rem; }
+.journey-head { justify-content: space-between; }
+.journey-head h2 { font-size: clamp(1.4rem, 4vw, 1.85rem); margin: 0; letter-spacing: -.025em; }
+.journey-kicker { color: #a1d1ff; font-size: .88rem; font-weight: 650; margin: 0 0 .2rem; }
+.xp-chip { border: 1px solid #48719e; background: #102944; padding: .35rem .7rem; border-radius: 2rem; font-weight: 700; color: #d2eaff; white-space: nowrap; }
+.journey-xp { flex-wrap: wrap; font-size: .84rem; color: var(--muted); margin: .8rem 0 1.25rem; }
+.journey-xp progress { flex: 1 1 6rem; min-width: 0; height: 7px; overflow: hidden; border: 0; border-radius: 4px; background: #28425e; color: #85caff; }
+.journey-xp progress::-webkit-progress-bar { background: #28425e; }
+.journey-xp progress::-webkit-progress-value { background: #85caff; }
+.journey-xp progress::-moz-progress-bar { background: #85caff; }
+.ability-grid { display: grid; gap: .75rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ability { --tone: #8cceff; display: flex; flex-direction: column; align-items: stretch; padding: 1rem; border: 1px solid #39516c; border-radius: 12px; background: #101e30; }
+.ability-reading { --tone: #a4afff; }
+.ability-speaking { --tone: #84dedb; }
+.ability-writing { --tone: #c5b7ff; }
+.ability h3 { margin: 0; font-size: 1.05rem; }
+.skill-symbol { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 9px; background: #21364d; color: var(--tone); font: 650 1rem var(--font-ko); }
+.ability-goal { margin: .65rem 0; font-weight: 600; line-height: 1.35; }
+.ability-track { margin-top: auto; display: flex; gap: .3rem; }
+.ability-track i { flex: 1; height: 5px; background: #344961; border-radius: 2px; }
+.ability-track .reached { background: var(--tone); }
+.ability-track .half { background: linear-gradient(to right, var(--tone) 50%, #344961 50%); }
+.ability-count { margin: .45rem 0 .15rem; font-size: .88rem; }
+.ability small, .award-case small { display: block; color: var(--muted); font-size: .82rem; }
+.skill-action { display: flex; justify-content: space-between; align-items: center; min-height: 44px; color: var(--tone); font-weight: 650; margin-top: .35rem; text-underline-offset: 3px; }
+.award-case, .journey-info { border-top: 1px solid #354b62; margin-top: .8rem; }
+.journey summary { cursor: pointer; padding: .65rem .1rem; min-height: 44px; }
+.award-case summary span { color: var(--muted); font-size: .85rem; margin-left: .3rem; }
+.award-case ul { padding: 0; list-style: none; display: grid; gap: .65rem; }
+.award-case li { display: flex; align-items: baseline; gap: .65rem; }
+.award-case li > span { color: #97a8bd; }
+.award-case .earned > span { color: #91dbff; }
+.journey-info { font-size: .9rem; color: var(--muted); margin-top: 0; }
+.goal-trial > a { display: inline-block; min-height: 44px; }
+.goal-trial h2 { font-size: 1.15rem; }
+.goal-trial .row { margin-top: .8rem; }
+.goal-choices { display: grid; gap: .5rem; margin: 1rem 0; padding: 0; border: 0; }
+.goal-choices label { padding: .65rem; background: #172b42; border-radius: 8px; display: flex; align-items: baseline; gap: .5rem; cursor: pointer; }
+.goal-choices label:has(:checked) { outline: 2px solid var(--accent); }
+@media (max-width: 500px) {
+  .ability-grid { grid-template-columns: 1fr; }
+  .ability { padding: .8rem 1rem .35rem; }
+  .journey { padding: .9rem; }
+}
