@@ -171,6 +171,222 @@
       ],
       "gloss": { "가서": "went and (가다 + 아서)", "사고": "buy (사다 + 고 싶다)", "마음에": "to one's liking (마음에 들다 = to like)", "드는": "that I like (들다)", "비쌌어요": "was expensive", "30%": "30 percent (삼십 퍼센트)", "줬어요": "gave (주다)", "카드로": "by card", "입어": "try on (입다 + 아/어 보다)", "봤어요": "tried (보다)", "따뜻해요": "is warm" },
       "q": [["What did the writer want to buy?", "A winter coat", ["Shoes", "A bag"]], ["What was the problem?", "It was too expensive", ["It was too small", "It was sold out"]], ["How did they solve it?", "The clerk gave a 30% coupon", ["They paid in cash", "They bought a cheaper coat"]]]
+    },
+    {
+      "id": "r13",
+      "after": "c03",
+      "title": "Planning a train trip",
+      "kind": "dialogue",
+      "lines": [
+        [
+          "친구와 여행하는 걸 좋아해요.",
+          "I like travelling with friends.",
+          "Jisu"
+        ],
+        [
+          "서울에서 부산까지 기차로 가요.",
+          "We are going from Seoul to Busan by train.",
+          "Jisu"
+        ],
+        [
+          "기차가 10시에 출발해요.",
+          "The train leaves at ten.",
+          "Minsu"
+        ],
+        [
+          "기차역에서 만나요.",
+          "Let’s meet at the train station.",
+          "Jisu"
+        ]
+      ],
+      "gloss": {
+        "출발해요": "leaves (출발하다)",
+        "기차로": "by train",
+        "부산까지": "as far as Busan"
+      },
+      "q": [
+        [
+          "Where does the journey start?",
+          "Seoul",
+          [
+            "Busan",
+            "The airport"
+          ]
+        ],
+        [
+          "Which plan would make you miss the train?",
+          "Arriving at the station after ten",
+          [
+            "Meeting a friend at the station before ten",
+            "Going to the departure station in Seoul"
+          ]
+        ]
+      ],
+      "output": "Your friend can only arrive at eleven. Suggest a new plan in Korean and ask for a reply."
+    },
+    {
+      "id": "r14",
+      "after": "c17",
+      "title": "Tennis if the weather allows",
+      "kind": "dialogue",
+      "lines": [
+        [
+          "테니스 코트를 예약했어요.",
+          "I booked a tennis court.",
+          "Minsu"
+        ],
+        [
+          "좋아요! 그런데 비가 오면 어떻게 해요?",
+          "Great! But what if it rains?",
+          "Jisu"
+        ],
+        [
+          "비가 오면 영화관에 가요.",
+          "If it rains, let’s go to the cinema.",
+          "Minsu"
+        ],
+        [
+          "좋아요. 몇 시에 만날까요?",
+          "Sounds good. What time shall we meet?",
+          "Jisu"
+        ],
+        [
+          "10시에 지하철역 앞에서 만나요.",
+          "Let’s meet in front of the subway station at ten.",
+          "Minsu"
+        ]
+      ],
+      "gloss": {
+        "코트를": "the court (object)",
+        "예약했어요": "booked",
+        "오면": "if it comes (비가 오다 = to rain)"
+      },
+      "q": [
+        [
+          "What has already been arranged?",
+          "A tennis court",
+          [
+            "Cinema tickets",
+            "A ride to the station"
+          ]
+        ],
+        [
+          "It rains. Which part of the plan changes?",
+          "The activity",
+          [
+            "The agreed meeting time",
+            "The agreed meeting point"
+          ]
+        ]
+      ],
+      "output": "Change the sport and the backup activity. Explain the condition with -(으)면 and give a time and place."
+    },
+    {
+      "id": "r15",
+      "after": "d03",
+      "title": "In the kitchen",
+      "kind": "story",
+      "lines": [
+        [
+          "저는 요리하는 것을 좋아해요.",
+          "I like cooking."
+        ],
+        [
+          "저녁에 요리해요.",
+          "I cook in the evening."
+        ],
+        [
+          "비누로 손을 씻어요.",
+          "I wash my hands with soap."
+        ],
+        [
+          "냄비에 물을 끓여요.",
+          "I boil water in a pot."
+        ],
+        [
+          "양파를 썰어요.",
+          "I slice an onion."
+        ],
+        [
+          "국자로 국을 떠요.",
+          "I serve the soup with a ladle."
+        ]
+      ],
+      "gloss": {
+        "비누로": "with soap",
+        "냄비에": "in a pot",
+        "썰어요": "slice (썰다)",
+        "국자로": "with a ladle",
+        "떠요": "scoop (뜨다)"
+      },
+      "q": [
+        [
+          "Which task is mentioned before preparing the ingredients?",
+          "Washing hands",
+          [
+            "Setting the table",
+            "Serving the soup"
+          ]
+        ],
+        [
+          "Which pair belongs in this account?",
+          "Boil water in a pot and serve soup with a ladle",
+          [
+            "Boil water in a frying pan and serve with chopsticks",
+            "Slice a carrot and grill the meat"
+          ]
+        ]
+      ],
+      "output": "Explain how you make something at home. Say what you do first, what comes next and which two actions can overlap."
+    },
+    {
+      "id": "r16",
+      "after": "d04",
+      "title": "Explaining an absence",
+      "kind": "story",
+      "lines": [
+        [
+          "어제부터 머리가 아프고 열이 났어요.",
+          "Since yesterday I have had a headache and a fever."
+        ],
+        [
+          "그래서 오늘 아침에 병원에 갔어요.",
+          "So I went to the clinic this morning."
+        ],
+        [
+          "약국에서 약을 샀어요.",
+          "I bought medicine at the pharmacy."
+        ],
+        [
+          "오늘은 회사에 못 가요. 집에서 쉴 거예요.",
+          "I can’t go to work today. I will rest at home."
+        ]
+      ],
+      "gloss": {
+        "어제부터": "since yesterday",
+        "났어요": "developed (열이 나다 = to have a fever)",
+        "약국에서": "at the pharmacy",
+        "쉴": "rest (쉬다, in 쉴 거예요)"
+      },
+      "q": [
+        [
+          "What prompted the visit?",
+          "Symptoms that began yesterday",
+          [
+            "A routine check before work",
+            "A planned visit to a colleague"
+          ]
+        ],
+        [
+          "What should a colleague expect today?",
+          "The speaker will stay home",
+          [
+            "The speaker will come after buying medicine",
+            "The speaker will work at the pharmacy"
+          ]
+        ]
+      ],
+      "output": "Leave your manager a short message explaining when a problem began, what you have already done and what you plan to do next."
     }
   ]
 }

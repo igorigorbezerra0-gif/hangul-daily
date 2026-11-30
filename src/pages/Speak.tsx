@@ -176,7 +176,7 @@ function SpeakItem({ ko, en, hideKo, onDone }: { ko: string; en: string; hideKo?
           <div className="step-row">
             <span className="step-n">3</span>
             <button className="btn" onClick={check} disabled={busy}>
-              {checking ? '🎙 Listening… speak now' : '🗣 Check my pronunciation'}
+              {checking ? '🎙 Listening… speak now' : '🗣 Check what the browser heard'}
             </button>
             <small className="muted">Optional online check. Your browser may send speech to its recognition service.</small>
             {checking && <button className="btn small" onClick={() => { recognition.current?.abort(); recognition.current = null; setChecking(false) }}>Cancel check</button>}
@@ -190,7 +190,7 @@ function SpeakItem({ ko, en, hideKo, onDone }: { ko: string; en: string; hideKo?
           <div className="muted small">
             Heard: <span lang="ko">{result.said}</span>
           </div>
-          <div className="small">{result.score >= 85 ? 'Clear! A Korean listener would understand you.' : result.score >= 60 ? 'Almost. Red syllables were not understood: listen with 🐢 and repeat those.' : 'Not understood yet. Listen with 🐢, repeat in small pieces, then try again.'}</div>
+          <div className="small">{result.score >= 85 ? 'The transcript closely matches the model.' : result.score >= 60 ? 'Some syllables differ in the transcript. Compare your recording with the model.' : 'The transcript differs from the model. Listen to both and retry a short phrase.'}</div>
         </div>
       )}
       {err && <p className="bad small">{err}</p>}
@@ -247,7 +247,7 @@ export function Speak({ go }: { go: (r: string) => void }) {
 
   const copyPrompt = () => {
     const words = vocab.slice(0, 60).map((n) => n.ko.split(' / ')[0]).join(', ')
-    const p = `You are my Korean conversation partner. I'm a beginner (around TOPIK 1). Talk with me in simple polite Korean (-아요/어요), one or two short sentences at a time, and ask me questions so I have to answer. Prefer these words that I know: ${words || 'basic everyday words'}. After each of my answers, if I made a mistake, give the corrected sentence in Korean and a one-line explanation in English, then continue the conversation. Start by greeting me and asking what I did today.`
+    const p = `You are my Korean conversation partner. Start with one or two short sentences in polite Korean (-아요/어요). Adjust the difficulty to my replies, and ask me questions so I have to answer. Prefer these words that I know: ${words || 'basic everyday words'}. After each of my answers, if I made a mistake, give the corrected sentence in Korean and a one-line explanation in English, then continue the conversation. Start by greeting me and asking what I did today.`
     navigator.clipboard.writeText(p)
     alert('Prompt copied. Open the Claude app, start voice mode (or paste it in a chat) and talk in Korean. It uses your Claude plan, no extra cost.')
   }
@@ -300,7 +300,7 @@ export function Speak({ go }: { go: (r: string) => void }) {
         </div>
         <details className="card">
           <summary>Free conversation with Claude</summary>
-          <p className="muted small">A real back-and-forth needs an AI. This copies a ready prompt (with the words you know) to use in the Claude app's voice mode. It uses your plan, with no extra cost.</p>
+          <p className="muted small">Copy a prompt with familiar words for optional voice practice using your existing Claude plan.</p>
           <button className="btn small" onClick={copyPrompt}>
             Copy conversation prompt
           </button>
@@ -315,7 +315,7 @@ export function Speak({ go }: { go: (r: string) => void }) {
       <div className="page center">
         <div className="done-big">🎤</div>
         <h2>Speaking done</h2>
-        {avg !== null && <p className="muted">Average clarity: {avg}%</p>}
+        {avg !== null && <p className="muted">Average transcript match: {avg}%</p>}
         <div className="row gap wrap center-x">
           <button className="btn primary big" onClick={() => go('#/next')}>
             Continue →

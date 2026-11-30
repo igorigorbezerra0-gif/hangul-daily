@@ -2,7 +2,8 @@ import { useEffect, useMemo, useState } from 'react'
 import data from '../../content/reading.json'
 import { db, type Card, type Note } from '../db'
 import { grade } from '../srs'
-import { speak, speakWait } from '../audio'
+import { usePassageAudio } from '../usePassageAudio'
+import { speak } from '../audio'
 import { GrammarChips, PlayBtn } from '../components/Ko'
 import { lookup, type Hit } from '../lookup'
 import { shuffle } from '../shuffle'
@@ -14,6 +15,7 @@ export interface Text {
   title: string
   kind: string
   lines: string[][]
+  output?: string
   gloss: Record<string, string>
   q: [string, string, string[]][]
 }
@@ -66,7 +68,9 @@ export function Reader({ id, go }: { id: string; go: (r: string) => void }) {
   const [showEn, setShowEn] = useState<Set<number>>(new Set())
   const [allEn, setAllEn] = useState(false)
   const [slow, setSlow] = useState(false)
-  const [playing, setPlaying] = useState(-1)
+  const audio = usePassageAudio()
+  const playing = audio.line
+  const [listenFirst, setListenFirst] = useState(false)
   const [answers, setAnswers] = useState<Record<number, string>>({})
   const [added, setAdded] = useState<Set<string>>(new Set())
 
@@ -79,15 +83,6 @@ export function Reader({ id, go }: { id: string; go: (r: string) => void }) {
 
   if (!t) return <div className="page">Text not found.</div>
   const rate = slow ? 0.7 : undefined
-
-  const playAll = async () => {
-    for (let i = 0; i < t.lines.length; i++) {
-      setPlaying(i)
-      await speakWait(t.lines[i][0], { rate })
-      await new Promise((r) => setTimeout(r, 350))
-    }
-    setPlaying(-1)
-  }
 
   const tap = (w: string) => {
     const h = lookup(w, notes, t.gloss)
@@ -118,19 +113,20 @@ export function Reader({ id, go }: { id: string; go: (r: string) => void }) {
       <div className="muted small">{t.kind === 'dialogue' ? 'Dialogue' : 'Story'}</div>
       <h1>{t.title}</h1>
       <div className="row gap wrap reader-tools">
-        <button className="btn primary small" onClick={playAll} disabled={playing >= 0}>
-          ▶ Play all
+        <button className="btn primary small" onClick={() => playing >= 0 ? audio.stop() : void audio.play(t.lines.map(l => l[0]), rate)}>
+          {playing >= 0 ? 'Stop playback' : '▶ Play all'}
         </button>
         <button className={`btn small ${slow ? 'primary' : ''}`} onClick={() => setSlow(!slow)}>
           🐢 Slow {slow ? 'on' : 'off'}
         </button>
-        <button className={`btn small ${allEn ? 'primary' : ''}`} onClick={() => setAllEn(!allEn)}>
+        <button className="btn small" aria-pressed={listenFirst} onClick={() => { setListenFirst(!listenFirst); setHit(undefined) }}>{listenFirst ? 'Show transcript' : 'Hide transcript for listening'}</button>
+        <button disabled={listenFirst} className={`btn small ${allEn ? 'primary' : ''}`} onClick={() => setAllEn(!allEn)}>
           EN translation {allEn ? 'on' : 'off'}
         </button>
       </div>
       <p className="muted small">Tip: read a line, tap the words you don't know, play it, then say it out loud at the same speed.</p>
 
-      <div className="card text">
+      {listenFirst ? <p className="card">Listen for the main idea and one detail. Answer the questions below, then reveal the transcript to check.</p> : <div className="card text" onClickCapture={() => { if (playing >= 0) audio.stop() }}>
         {t.lines.map(([ko, en, who], i) => (
           <div key={i} className={`line ${playing === i ? 'playing' : ''}`}>
             {who && <span className="speaker">{who}</span>}
@@ -153,7 +149,7 @@ export function Reader({ id, go }: { id: string; go: (r: string) => void }) {
             {(allEn || showEn.has(i)) && <GrammarChips text={ko} />}
           </div>
         ))}
-      </div>
+      </div>}
 
       {hit !== undefined && (
         <div className="popup" onClick={() => setHit(undefined)}>
@@ -216,6 +212,7 @@ export function Reader({ id, go }: { id: string; go: (r: string) => void }) {
           </p>
         )}
       </section>
+      {finished && t.output && <section className="card"><h3>Put it in your own words</h3><p>{t.output}</p><p className="muted small">Say your answer without the script. Then write it in your notebook and check the endings against the passage.</p></section>}
       <button className="btn primary big block" onClick={() => go('#/next')} disabled={!finished}>
         Continue →
       </button>

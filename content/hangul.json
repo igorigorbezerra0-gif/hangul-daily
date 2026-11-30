@@ -136,7 +136,7 @@
       },
       "tips": [
         "ㅙ ㅚ ㅞ all sound almost the same ('we'). Learn them by spelling.",
-        "ㅢ has 3 readings: 'ui' at the start of a word (의사 doctor), 'i' in the middle/end (회의 meeting → 회이), and 'e' when it is the possessive particle (나의 my → 나에)."
+        "In 의사, keep the initial 의 sound. In a later syllable, 의 may also sound like 이 (회의). After a written consonant, ㅢ sounds like 이 (무늬 → [무니]). The possessive particle 의 can sound like 의 or 에 (나의)."
       ],
       "examples": [
         { "ko": "의사", "rom": "ui-sa", "en": "doctor" },
@@ -187,7 +187,7 @@
       "rules": [
         {
           "name": "Linking (연음)",
-          "how": "Final consonant + next syllable starting with ㅇ → the final consonant moves over.",
+          "how": "Before a vowel-initial particle or ending, many final consonants link to the next syllable. For example, 옷 + 이 sounds like [오시]. Final ㅇ stays in place and ㅎ has its own rules.",
           "why": "The ㅇ is an empty slot, so the consonant fills it.",
           "examples": [
             { "ko": "음악", "pron": "으막", "en": "music" },
@@ -207,7 +207,7 @@
         },
         {
           "name": "Tensing (경음화)",
-          "how": "After a final k/t/p sound, a plain consonant becomes tense.",
+          "how": "After a final k/t/p sound, a following ㄱ, ㄷ, ㅂ, ㅅ or ㅈ becomes tense.",
           "why": "The throat is already closed from the unreleased final, so the next sound comes out tight.",
           "examples": [
             { "ko": "학교", "pron": "학꾜", "en": "school" },
@@ -247,7 +247,7 @@
         },
         {
           "name": "ㄹ rules (유음화)",
-          "how": "ㄹ as a final = 'l'; between vowels = tap 'r'. ㄴ next to ㄹ becomes ㄹ (ll).",
+          "how": "ㄹ as a final = 'l'; between vowels = tap 'r'. In words like 신라, ㄴ before ㄹ becomes ㄹ, giving a double ㄹ sound. Some words follow a different pattern.",
           "why": "Easier to keep the tongue in the 'l' position.",
           "examples": [
             { "ko": "사람", "pron": "사람", "en": "person (r)" },

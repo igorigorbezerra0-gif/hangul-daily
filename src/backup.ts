@@ -1,4 +1,5 @@
 import { db, type Card, type DayLog, type KV, type ReviewLog } from './db'
+import { checkKey, isCheckIn } from './year'
 import type { PathState } from './progress'
 import type { PlacementResult } from './placement'
 
@@ -80,6 +81,11 @@ export async function importBackup(file: File): Promise<{ cards: number; reviews
     // key/values
     const kv = new Map((data.kv as KV[]).map((k) => [k.key, k.value]))
     const get = async <T,>(k: string) => (await db.kv.get(k))?.value as T | undefined
+    for (const [key, value] of kv) {
+      if (!checkKey(key) || !isCheckIn(value)) continue
+      const local = await get(key)
+      if (!isCheckIn(local) || value.updatedAt > local.updatedAt) await db.kv.put({ key, value })
+    }
     const placements = [...((await get<PlacementResult[]>('placements')) ?? []), ...((kv.get('placements') as PlacementResult[]) ?? [])]
     const uniq = [...new Map(placements.map((p) => [p.at, p])).values()].sort((a, b) => a.at - b.at)
     if (uniq.length) await db.kv.put({ key: 'placements', value: uniq })

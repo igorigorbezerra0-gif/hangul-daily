@@ -661,11 +661,11 @@
    ],
    "q": [
     [
-     "학교___ 가요.",
+     "학교___ 가요. (destination)",
      "에",
      [
       "에서",
-      "를",
+      "한테",
       "이"
      ],
      "I go to school."
@@ -1485,7 +1485,7 @@
    ],
    "err": [
     "저의 in speech sounds stiff → 제.",
-    "Reading 의 as \"ui\" here. As a possessive it sounds like [에]."
+    "Write the possessive particle as 의. Both [의] and [에] are standard pronunciations."
    ],
    "vs": [
     "제 (humble, polite) vs 내 (casual) vs 우리 (shared things: family, home, country)."

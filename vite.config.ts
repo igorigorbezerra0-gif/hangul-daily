@@ -15,8 +15,8 @@ export default defineConfig({
         description: 'Korean study: spaced repetition, grammar, reading, listening',
         start_url: '.',
         display: 'standalone',
-        background_color: '#faf8f5',
-        theme_color: '#c2410c',
+        background_color: '#090e17',
+        theme_color: '#090e17',
         icons: [
           { src: 'icon-192.png', sizes: '192x192', type: 'image/png' },
           { src: 'icon-512.png', sizes: '512x512', type: 'image/png' },

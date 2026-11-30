@@ -45,11 +45,11 @@ export function Path({ go }: { go: (r: string) => void }) {
         <div className="plan-grid">
           <div>
             <strong>Minimum day · 10–15 min</strong>
-            <p className="small">Press <em>Continue</em> until it says "done for today": your reviews, then one lesson ({perDay} new words, or one grammar lesson). That's a full study day.</p>
+            <p className="small">Start with reviews, then continue the current lesson. Finish with one sentence of your own, spoken or written. Stop at your time limit and pick up here next time.</p>
           </div>
           <div>
             <strong>Good day · 30–60 min</strong>
-            <p className="small">After that: "Learn 5 more", a reading text, 5 speaking sentences and the notebook task.</p>
+            <p className="small">Use one text twice. Listen with the transcript hidden, read to check, then retell it aloud and write a different ending. Add new words if you have time.</p>
           </div>
         </div>
         <div className="today-row small">
@@ -66,6 +66,7 @@ export function Path({ go }: { go: (r: string) => void }) {
           Each unit: quick check (skip what you know) → lessons of 5 words → unit test ({PASS * 100}% to pass; it opens a few hours after the last new word). Each level ends with an exam. Dates assume {STUDY_DAYS_PER_WEEK} study days a week at {perDay} new words a day; they move when you speed up or pause.
         </p>
       </section>
+      <a className="btn" href="#/year">Four-skill practice and monthly check-in →</a>
       {levels.map((l) => {
         const done = l.units.filter((u) => u.status === 'passed').length
         return (

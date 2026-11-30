@@ -37,6 +37,7 @@ export interface PlacementResult {
 }
 
 export const SECTIONS = data.sections as Section[]
+export const COURSE_BANDS = ['Foundations', 'Basic 1', 'Basic 2', 'Pre-intermediate']
 export const NOTE = data.note
 export const RETEST_DAYS = 30
 
@@ -79,7 +80,7 @@ export function score(answers: Record<string, Outcome[]>): PlacementResult {
   if (vocabEstimate >= 300 && gp(1) >= 0.6) levelCode = 1
   if (levelCode >= 1 && vocabEstimate >= 800 && gp(2) >= 0.5) levelCode = 2
   if (levelCode >= 2 && vocabEstimate >= 1500 && gp(3) >= 0.5) levelCode = 3
-  const level = ['Beginner (before TOPIK 1)', 'TOPIK 1 range', 'TOPIK 2 range', 'TOPIK 3+ range'][levelCode]
+  const level = COURSE_BANDS[levelCode]
 
   return { at: Date.now(), sections, vocabEstimate, level, levelCode, weakGrammar }
 }

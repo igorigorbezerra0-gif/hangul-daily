@@ -10,6 +10,7 @@ import { SettingsPage } from './pages/SettingsPage'
 import { Placement } from './pages/Placement'
 import { Learn } from './pages/Learn'
 import { Check } from './pages/Check'
+import { YearPlan } from './pages/YearPlan'
 import { Path } from './pages/Path'
 import { Grammar } from './pages/Grammar'
 import { Reader, ReaderList } from './pages/Reader'
@@ -62,7 +63,12 @@ export function App() {
       tid = window.setTimeout(() => setToast(''), 3000)
     }
     window.addEventListener('audio-blocked', onBlocked)
-    return () => window.removeEventListener('hashchange', on)
+    return () => {
+      window.removeEventListener('hashchange', on)
+      window.removeEventListener('audio-missing', onMissing)
+      window.removeEventListener('audio-blocked', onBlocked)
+      clearTimeout(tid)
+    }
   }, [])
 
   const go = (r: string) => {
@@ -73,6 +79,7 @@ export function App() {
   if (!ready) return <div className="page">Loading…</div>
 
   const [seg0, seg1, seg2] = route.replace(/^#\//, '').split('/')
+  const navRoute = ({ year: '#/path', learn: '#/path', check: '#/path', grammar: '#/path', read: '#/read', drills: '#/hangul', keyboard: '#/hangul', hangul: '#/hangul' } as Record<string, string>)[seg0] ?? route
   let page
   if (seg0 === 'learn') page = <Learn unitId={seg1} go={go} />
   else if (seg0 === 'check') page = <Check mode={seg1 as 'pre' | 'unit' | 'level'} target={seg2} go={go} />
@@ -82,6 +89,7 @@ export function App() {
   else if (seg0 === 'write') page = seg1 ? <Notebook unitId={seg1} go={go} /> : <NotebookList go={go} />
   else if (seg0 === 'read') page = seg1 ? <Reader id={seg1} go={go} /> : <ReaderList go={go} />
   else switch (route) {
+    case '#/year': page = <YearPlan />; break
     case '#/path': page = <Path go={go} />; break
     case '#/speak': page = <Speak go={go} />; break
     case '#/review': page = <Review go={go} />; break
@@ -100,7 +108,7 @@ export function App() {
         <a className="gear" href="#/settings" aria-label="Settings" title="Settings">⚙</a>
         <nav className="topnav">
           {NAV.map((n) => (
-            <a key={n.r} href={n.r} className={route === n.r || (n.r === '#/' && !NAV.some((x) => x.r === route)) ? 'on' : ''}>
+            <a key={n.r} href={n.r} className={navRoute === n.r ? 'on' : ''}>
               {n.label}
             </a>
           ))}
@@ -110,7 +118,7 @@ export function App() {
       {toast && <div className="toast">{toast}</div>}
       <nav className="bottomnav">
         {NAV.map((n) => (
-          <a key={n.r} href={n.r} className={route === n.r ? 'on' : ''}>
+          <a key={n.r} href={n.r} className={navRoute === n.r ? 'on' : ''}>
             <span className="bn-icon">{n.icon}</span>
             <span className="bn-label">{n.label}</span>
           </a>

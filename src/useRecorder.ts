@@ -1,4 +1,4 @@
-﻿import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { levelVoice } from './levelVoice'
 import { stopSpeech } from './audio'
 
@@ -43,9 +43,12 @@ export function useRecorder() {
     setPhase('idle')
   }
   useEffect(() => {
-    const hide = () => { if (document.hidden) cancel() }
+    // A mobile permission prompt may briefly hide the page before it opens the mic.
+    const hide = () => { if (document.hidden && active.current?.recorder) cancel() }
+    window.addEventListener('pagehide', cancel)
     document.addEventListener('visibilitychange', hide)
     return () => {
+      window.removeEventListener('pagehide', cancel)
       document.removeEventListener('visibilitychange', hide)
       if (active.current) release(active.current)
       active.current = null
@@ -87,6 +90,7 @@ export function useRecorder() {
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: { autoGainControl: true } })
       if (active.current !== a) { stream.getTracks().forEach(t => t.stop()); return }
+      if (document.hidden) { stream.getTracks().forEach(t => t.stop()); cancel(); setError('Return to this screen and tap Record again.'); return }
       a.stream = stream
       // The browser chooses its native container and codec.
       const r = new MediaRecorder(stream)

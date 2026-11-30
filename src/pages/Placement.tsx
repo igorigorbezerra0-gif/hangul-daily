@@ -4,7 +4,7 @@ import { db } from '../db'
 import { markKnown } from '../srs'
 import { updateUnit } from '../progress'
 import { speak } from '../audio'
-import { NOTE, SECTIONS, getPlacements, nextTestDate, savePlacement, score, type Outcome, type PlacementResult } from '../placement'
+import { COURSE_BANDS, NOTE, SECTIONS, getPlacements, nextTestDate, savePlacement, score, type Outcome, type PlacementResult } from '../placement'
 
 const IDK = "I don't know"
 
@@ -92,7 +92,7 @@ export function Placement({ go }: { go: (r: string) => void }) {
         <div className="card">
           <p>About 10–12 minutes. Five parts: Hangul reading, vocabulary, listening, grammar, reading. It goes from easy to hard.</p>
           <p className="muted">{NOTE}</p>
-          <p className="muted small">You'll repeat it every {30} days. Your goal dates are recalculated from it.</p>
+          <p className="muted small">Repeat in 30 days to compare results. Use the monthly four-skill check-in for speaking and writing.</p>
           <ul className="small">
             {SECTIONS.map((s) => (
               <li key={s.id}>
@@ -195,7 +195,7 @@ function Result({ r, history, go }: { r: PlacementResult; history: PlacementResu
 
   const rows: { label: string; value: string; p: number }[] = [
     { label: 'Hangul reading', value: `${pct(h.right, h.total)}%`, p: pct(h.right, h.total) },
-    { label: 'Vocabulary (estimated size)', value: `~${r.vocabEstimate} words`, p: Math.min(100, (r.vocabEstimate / 3000) * 100) },
+    { label: 'Vocabulary sample', value: `${r.sections.vocab.right}/${r.sections.vocab.total}`, p: pct(r.sections.vocab.right, r.sections.vocab.total) },
     ...(['listening', 'grammar', 'reading'] as const).map((id) => {
       const s = r.sections[id]
       return { label: id[0].toUpperCase() + id.slice(1), value: `${s.right}/${s.total}`, p: pct(s.right, s.total) }
@@ -204,10 +204,10 @@ function Result({ r, history, go }: { r: PlacementResult; history: PlacementResu
 
   const recs: { t: string; href?: string; label?: string }[] = []
   if (pct(h.right, h.total) < 85)
-    recs.push({ t: 'Hangul and sound rules are your weakest part. Your path starts there: read the Hangul lesson once (letters, batchim, the 8 sound rules), then the Hangul units drill it with audio.', href: '#/hangul', label: 'Open the Hangul lesson' })
+    recs.push({ t: 'Some Hangul items still need practice. Your path starts there: read the Hangul lesson once (letters, batchim, the 8 sound rules), then the Hangul units drill it with audio.', href: '#/hangul', label: 'Open the Hangul lesson' })
   else recs.push({ t: 'Hangul is solid. Use the fast-track below so you don’t waste reviews on letters.' })
   recs.push({
-    t: `Vocabulary: you recognized words at a level of ~${r.vocabEstimate}. Multiple choice overestimates (recognizing ≠ remembering), so the app doesn't count these as learned. Each unit starts with a quick check: words you really know are skipped, the rest you learn.`,
+    t: 'Try the quick check at the start of each unit. Recall the word aloud before looking at the options, then use it in a sentence of your own.',
   })
   if (r.weakGrammar.length) recs.push({ t: `Grammar to fix first: ${r.weakGrammar.slice(0, 4).join(', ')}. These lessons are in your path, in order.` })
   const l = r.sections.listening
@@ -218,8 +218,8 @@ function Result({ r, history, go }: { r: PlacementResult; history: PlacementResu
     <div className="page">
       <h1>Your result</h1>
       <div className="card center">
-        <div className="muted small">Estimated level</div>
-        <div className="level">{r.level}</div>
+        <div className="muted small">Suggested course band · vocabulary and grammar sample</div>
+        <div className="level">{COURSE_BANDS[r.levelCode]}</div>
         <div className="muted small">Next test: {nextTestDate(r).toLocaleDateString('en', { day: 'numeric', month: 'short' })}</div>
       </div>
       <div className="card">
@@ -279,7 +279,7 @@ function History({ history }: { history: PlacementResult[] }) {
         <thead>
           <tr>
             <th>Date</th>
-            <th>Level</th>
+            <th>Course band</th>
             <th>Vocabulary</th>
             <th>Grammar</th>
           </tr>
@@ -288,8 +288,8 @@ function History({ history }: { history: PlacementResult[] }) {
           {[...history].reverse().map((h) => (
             <tr key={h.at}>
               <td>{new Date(h.at).toLocaleDateString()}</td>
-              <td>{h.level}</td>
-              <td>~{h.vocabEstimate}</td>
+              <td>{COURSE_BANDS[h.levelCode]}</td>
+              <td>{h.sections.vocab.right}/{h.sections.vocab.total}</td>
               <td>
                 {h.sections.grammar.right}/{h.sections.grammar.total}
               </td>
