@@ -255,3 +255,14 @@ a.tab { text-decoration: none; }
 .nb-item:last-child { border-bottom: 0; }
 .nb-prompt { font-size: 1.05rem; }
 .nb-answer { font-family: var(--font-ko); font-size: 1.15rem; color: var(--ok); padding-top: 0.2rem; }
+.meter { display: inline-block; width: 90px; height: 8px; border-radius: 99px; background: var(--surface-2); overflow: hidden; vertical-align: middle; }
+.meter span { display: block; height: 100%; background: var(--ok); transition: width 0.08s; }
+.my-voice { height: 36px; max-width: 100%; }
+.card.today { margin: 0; display: flex; flex-direction: column; gap: 0.15rem; }
+.todo { display: flex; align-items: center; gap: 0.6rem; padding: 0.45rem 0.2rem; border-top: 1px solid var(--border); text-decoration: none; color: var(--text); }
+.todo:hover:not(.nolink) { background: var(--surface-2); border-radius: 8px; }
+.todo.nolink { cursor: default; }
+.todo-box { width: 1.4rem; height: 1.4rem; border-radius: 50%; border: 2px solid var(--border); display: inline-flex; align-items: center; justify-content: center; font-size: 0.8rem; flex: none; }
+.todo.done .todo-box { background: var(--ok); border-color: var(--ok); color: #fff; }
+.todo.done .todo-text { color: var(--muted); text-decoration: line-through; }
+.todo-text { flex: 1; }

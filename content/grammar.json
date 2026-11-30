@@ -1,305 +1,5321 @@
 {
-  "note": "Original explanations. Order synthesized from TOPIK 1 requirements and common curricula (Sejong, TTMIK, How to Study Korean), re-sequenced so each point appears right before the vocabulary unit whose sentences need it. q = [sentence with ___, answer, distractors, translation].",
-  "lessons": [
-    {
-      "id": "g01", "before": "b01", "title": "Word order & 이에요/예요 (to be)", "pattern": "N이에요 / N예요",
-      "why": ["Korean puts the verb at the END of the sentence: I coffee drink (SOV). Once you accept that, everything else falls into place.", "이에요/예요 glues to a noun and means \"is / am / are\" when you say what something IS (A = B)."],
-      "form": [["After a consonant", "N + 이에요 → 학생이에요"], ["After a vowel", "N + 예요 → 의사예요"], ["Negative", "N이/가 아니에요 → 의사가 아니에요"]],
-      "ex": [["저는 학생이에요.", "I'm a student."], ["이건 커피예요.", "This is coffee."], ["제 이름은 민수예요.", "My name is Minsu."], ["저는 브라질 사람이에요.", "I'm Brazilian."], ["여기는 학교예요.", "This place is a school."], ["저는 의사가 아니에요.", "I'm not a doctor."]],
-      "no": ["Not for adjectives or verbs: 좋아요 (it's good), never 좋이에요.", "Not for location (\"is at home\"): that's 있어요 (lesson 3)."],
-      "err": ["학생예요 ✗ → 학생이에요 (consonant needs 이).", "Putting the verb in the middle like English."],
-      "vs": ["이에요 = identity (A is B). 있어요 = existence or location (A is at / there is A)."],
-      "q": [["저는 학생___.", "이에요", ["예요", "있어요", "가요"], "I'm a student."], ["이건 커피___.", "예요", ["이에요", "있어요", "아요"], "This is coffee."], ["제 이름은 민수___.", "예요", ["이에요", "은", "를"], "My name is Minsu."], ["저는 의사가 ___.", "아니에요", ["없어요", "안 이에요", "못이에요"], "I'm not a doctor."], ["여기는 도서관___.", "이에요", ["예요", "에", "에서"], "This is a library."], ["이 사람은 선생님___.", "이에요", ["예요", "있어요", "해요"], "This person is a teacher."]]
-    },
-    {
-      "id": "g02", "before": "b01", "title": "Topic particle 은/는", "pattern": "N은 / N는",
-      "why": ["은/는 marks the topic: \"as for…\". It tells the listener what you're talking about, and often adds contrast (\"coffee I like, tea I don't\")."],
-      "form": [["After a consonant", "N + 은 → 책은"], ["After a vowel", "N + 는 → 저는"]],
-      "ex": [["저는 브라질 사람이에요.", "I'm Brazilian."], ["오늘은 바빠요.", "Today, I'm busy."], ["커피는 좋아해요. 차는 안 좋아해요.", "Coffee I like. Tea I don't."], ["이름은 뭐예요?", "What's your name?"], ["한국어는 재미있어요.", "Korean is fun."], ["주말에는 쉬어요.", "On weekends I rest."]],
-      "no": ["Not for brand-new information answering \"who/what\": 누가 왔어요? → 민수가 왔어요 (not 민수는).", "Question words never take 은/는 as the subject: 누가, not 누구는."],
-      "err": ["책는 ✗ → 책은.", "Using it in every sentence. Koreans drop a topic both people already know: (저는) 학생이에요."],
-      "vs": ["은/는 = topic or contrast. 이/가 = the subject, new information (next lesson)."],
-      "q": [["저___ 학생이에요.", "는", ["은", "를", "에"], "I'm a student."], ["오늘___ 바빠요.", "은", ["는", "을", "이에요"], "Today I'm busy."], ["한국어___ 재미있어요.", "는", ["은", "를", "에서"], "Korean is fun."], ["커피는 좋아해요. 차___ 안 좋아해요.", "는", ["을", "에", "이에요"], "Coffee I like. Tea I don't."], ["이름___ 뭐예요?", "은", ["는", "를", "에"], "What's your name?"], ["주말에___ 쉬어요.", "는", ["은", "를", "가"], "On weekends I rest."]]
-    },
-    {
-      "id": "g03", "before": "b02", "title": "Subject particle 이/가 & 있어요/없어요", "pattern": "N이 / N가 · 있어요 / 없어요",
-      "why": ["이/가 marks the subject: who does it, or what is being described, especially when it's new information.", "있어요 = there is / I have. 없어요 = there isn't / I don't have. Korean says \"time exists\": 시간이 있어요."],
-      "form": [["After a consonant", "N + 이 → 시간이"], ["After a vowel", "N + 가 → 친구가"], ["Special forms", "저 → 제가 · 나 → 내가 · 누구 → 누가"]],
-      "ex": [["시간이 있어요?", "Do you have time?"], ["돈이 없어요.", "I don't have money."], ["친구가 와요.", "A friend is coming."], ["누가 왔어요?", "Who came?"], ["고양이가 귀여워요.", "The cat is cute."], ["집에 고양이가 있어요.", "There's a cat at home."]],
-      "no": ["For simply introducing yourself, use 은/는: 저는 학생이에요."],
-      "err": ["저가 ✗ → 제가.", "누구가 ✗ → 누가.", "Translating \"I have\" word by word. Just say \"N exists\": 차가 있어요 (I have a car)."],
-      "vs": ["저는 학생이에요 = (talking about me) I'm a student. 제가 학생이에요 = I'm the student (the one you're looking for)."],
-      "q": [["시간___ 있어요?", "이", ["가", "을", "에"], "Do you have time?"], ["친구___ 와요.", "가", ["이", "를", "에"], "A friend is coming."], ["돈___ 없어요.", "이", ["가", "를", "에서"], "I don't have money."], ["___ 왔어요?", "누가", ["누구가", "누구를", "누구는"], "Who came?"], ["집에 고양이___ 있어요.", "가", ["이", "를", "에서"], "There's a cat at home."]]
-    },
-    {
-      "id": "g04", "before": "b03", "title": "Object particle 을/를", "pattern": "N을 / N를",
-      "why": ["을/를 marks the object: the thing the action is done to. Because Korean word order is flexible, particles (not position) show who does what."],
-      "form": [["After a consonant", "N + 을 → 밥을"], ["After a vowel", "N + 를 → 커피를"]],
-      "ex": [["밥을 먹어요.", "I eat (a meal)."], ["커피를 마셔요.", "I drink coffee."], ["드라마를 봐요.", "I watch dramas."], ["한국어를 공부해요.", "I study Korean."], ["친구를 만나요.", "I meet a friend."], ["음악을 들어요.", "I listen to music."]],
-      "no": ["Adjectives don't take objects: 이 노래가 좋아요 (this song is good), not 노래를 좋아요.", "있다 / 없다 don't take 을/를."],
-      "err": ["밥를 ✗ → 밥을.", "In casual speech it's often dropped: 밥 먹었어요? That's normal."],
-      "vs": ["좋아요 (X is good: 이/가) vs 좋아해요 (I like X: 을/를)."],
-      "q": [["밥___ 먹어요.", "을", ["를", "이", "에"], "I eat."], ["커피___ 마셔요.", "를", ["을", "가", "에서"], "I drink coffee."], ["드라마___ 좋아해요.", "를", ["가", "에", "와"], "I like dramas."], ["이 노래___ 좋아요.", "가", ["를", "에", "을"], "This song is good."], ["친구___ 만나요.", "를", ["가", "에", "에서"], "I meet a friend."]]
-    },
-    {
-      "id": "g05", "before": "b03", "title": "Polite present: -아요 / -어요 / 해요", "pattern": "V/A-아요 · -어요 · 해요",
-      "why": ["The dictionary form (먹다) is never used in conversation. Remove 다 and add 아요/어요: this is the polite style you'll use 90% of the time.", "The rule follows vowel harmony: bright vowels (ㅏ, ㅗ) take 아요; all other vowels take 어요."],
-      "form": [["Last vowel ㅏ or ㅗ", "아요 → 살다 → 살아요"], ["Any other vowel", "어요 → 먹다 → 먹어요"], ["하다 verbs", "해요 → 공부하다 → 공부해요"], ["Vowels merge", "가다 → 가요 · 오다 → 와요 · 보다 → 봐요 · 마시다 → 마셔요 · 주다 → 줘요"]],
-      "ex": [["저는 매일 커피를 마셔요.", "I drink coffee every day."], ["친구가 집에 와요.", "My friend comes to my house."], ["동생은 학교에 가요.", "My sibling goes to school."], ["저는 상파울루에 살아요.", "I live in São Paulo."], ["지금 뭐 해요?", "What are you doing now?"], ["같이 가요!", "Let's go together!"]],
-      "no": ["The same form works for statements, questions (rising tone) and suggestions (같이 가요 = let's go).", "In very formal situations (presentations, news) Koreans use -습니다 instead."],
-      "err": ["먹아요 ✗ (wrong vowel) → 먹어요.", "하요 ✗ → 해요.", "가아요 ✗ → 가요 (same vowels merge)."],
-      "vs": ["-아요/어요 = polite daily speech. -습니다 = formal. -아/어 = casual with friends."],
-      "q": [["저는 커피를 ___. (마시다)", "마셔요", ["마시요", "마사요", "마셔다"], "I drink coffee."], ["지금 뭐 ___? (하다)", "해요", ["하요", "하어요", "했다"], "What are you doing now?"], ["친구가 ___. (오다)", "와요", ["오어요", "오요", "와다"], "My friend is coming."], ["밥을 ___. (먹다)", "먹어요", ["먹아요", "먹요", "먹해요"], "I eat."], ["저는 서울에 ___. (살다)", "살아요", ["살어요", "사요", "살해요"], "I live in Seoul."], ["학교에 ___. (가다)", "가요", ["가아요", "가어요", "갔다"], "I go to school."]]
-    },
-    {
-      "id": "g06", "before": "b04", "title": "Places & time: 에 / 에서", "pattern": "N에 · N에서",
-      "why": ["에 points to a spot: where you go, where something is, or when (at 3 o'clock).", "에서 marks the stage where an action happens, or the starting point (from)."],
-      "form": [["Destination", "N에 가다/오다 → 학교에 가요"], ["Location of existence", "N에 있다 → 집에 있어요"], ["Time", "N에 → 3시에, 월요일에"], ["Place of an action", "N에서 + verb → 카페에서 공부해요"], ["From", "N에서 → 브라질에서 왔어요"]],
-      "ex": [["학교에 가요.", "I go to school."], ["집에 있어요.", "I'm at home."], ["7시에 일어나요.", "I get up at 7."], ["도서관에서 공부해요.", "I study at the library."], ["회사에서 일해요.", "I work at a company."], ["브라질에서 왔어요.", "I'm from Brazil."]],
-      "no": ["No 에 after 오늘, 어제, 내일, 지금: 오늘 가요.", "있다 always takes 에: 집에 있어요 (never 집에서 있어요)."],
-      "err": ["카페에 공부해요 ✗ → 카페에서 (an action happens there).", "오늘에 ✗ → 오늘."],
-      "vs": ["에 = a point (to / at / when). 에서 = the stage of an action, or \"from\"."],
-      "q": [["학교___ 가요.", "에", ["에서", "를", "이"], "I go to school."], ["도서관___ 공부해요.", "에서", ["에", "를", "가"], "I study at the library."], ["7시___ 일어나요.", "에", ["에서", "를", "이"], "I get up at 7."], ["집___ 있어요.", "에", ["에서", "을", "가"], "I'm at home."], ["브라질___ 왔어요.", "에서", ["에", "을", "이"], "I came from Brazil."], ["카페___ 친구를 만나요.", "에서", ["에", "를", "이"], "I meet my friend at a café."]]
-    },
-    {
-      "id": "g07", "before": "b05", "title": "Negation: 안 / 못", "pattern": "안 V · 못 V",
-      "why": ["안 = not / don't: a choice or a simple fact.", "못 = can't: you want to, but you're unable."],
-      "form": [["Short negation", "안 + verb → 안 가요"], ["하다 verbs", "N 안 해요 → 공부 안 해요"], ["Can't", "못 + verb → 못 가요"], ["Long form (more written)", "-지 않아요 / -지 못해요"]],
-      "ex": [["저는 술을 안 마셔요.", "I don't drink alcohol."], ["오늘은 학교에 안 가요.", "I'm not going to school today."], ["저는 수영을 못 해요.", "I can't swim."], ["매운 음식을 못 먹어요.", "I can't eat spicy food."], ["오늘은 공부 안 해요.", "I'm not studying today."], ["이 영화는 안 무서워요.", "This movie isn't scary."]],
-      "no": ["Not with 이에요: use 아니에요.", "Not with 있다: use 없다 (시간이 없어요).", "Not with 알다: use 모르다 (몰라요)."],
-      "err": ["안 공부해요 ✗ → 공부 안 해요 (안 goes right before 해요).", "못 with adjectives ✗ (못 예뻐요)."],
-      "vs": ["안 가요 = I'm not going (I decided). 못 가요 = I can't go (something prevents me)."],
-      "q": [["저는 술을 ___ 마셔요. (I don't)", "안", ["못", "아니", "없"], "I don't drink alcohol."], ["저는 수영을 ___ 해요. (I can't)", "못", ["안", "없", "아니"], "I can't swim."], ["오늘은 ___. (not studying)", "공부 안 해요", ["안 공부해요", "공부 아니에요", "공부 없어요"], "I'm not studying today."], ["시간이 ___.", "없어요", ["안 있어요", "못 있어요", "아니에요"], "I don't have time."], ["그 사람을 ___.", "몰라요", ["안 알아요", "못 알아요", "없어요"], "I don't know that person."]]
-    },
-    {
-      "id": "g08", "before": "b06", "title": "Past tense: -았어요 / -었어요", "pattern": "V/A-았/었어요 · 했어요",
-      "why": ["Same vowel rule as the present: 아요 → 았어요, 어요 → 었어요, 해요 → 했어요. If you know the present, you know the past."],
-      "form": [["ㅏ / ㅗ", "살다 → 살았어요"], ["Other vowels", "먹다 → 먹었어요"], ["하다", "공부하다 → 공부했어요"], ["Contractions", "가다 → 갔어요 · 오다 → 왔어요 · 보다 → 봤어요 · 마시다 → 마셨어요"], ["Nouns", "학생이었어요 · 의사였어요"]],
-      "ex": [["어제 영화를 봤어요.", "I watched a movie yesterday."], ["아침에 커피를 마셨어요.", "I drank coffee in the morning."], ["주말에 친구를 만났어요.", "I met a friend on the weekend."], ["숙제를 했어요.", "I did my homework."], ["한국에 갔어요?", "Did you go to Korea?"], ["밥 먹었어요?", "Did you eat?"]],
-      "no": ["Don't mix a past time word with the present: 어제 가요 ✗ → 어제 갔어요."],
-      "err": ["먹았어요 ✗ → 먹었어요.", "하었어요 ✗ → 했어요.", "가았어요 ✗ → 갔어요."],
-      "vs": ["Present 봐요 / past 봤어요 / future 볼 거예요 (lesson 11)."],
-      "q": [["어제 영화를 ___. (보다)", "봤어요", ["봐요", "볼 거예요", "봤다요"], "I watched a movie yesterday."], ["숙제를 ___. (하다)", "했어요", ["하었어요", "해요", "핬어요"], "I did my homework."], ["밥 ___? (먹다)", "먹었어요", ["먹았어요", "먹어요", "먹했어요"], "Did you eat?"], ["친구가 집에 ___. (오다)", "왔어요", ["오었어요", "와요", "왔다"], "My friend came to my house."], ["어제 학교에 ___. (가다)", "갔어요", ["가았어요", "가요", "갔다요"], "I went to school yesterday."], ["저는 학생___. (I was)", "이었어요", ["였어요", "이에요", "있었어요"], "I was a student."]]
-    },
-    {
-      "id": "g09", "before": "b07", "title": "Requests: -(으)세요 / -아·어 주세요", "pattern": "V-(으)세요 · V-아/어 주세요 · N 주세요",
-      "why": ["-(으)세요 = polite \"please do\". It also shows respect to the person doing it.", "-아/어 주세요 = \"please do it for me\": you're asking a favor."],
-      "form": [["Vowel stem", "세요 → 가세요, 보세요"], ["Consonant stem", "으세요 → 앉으세요, 읽으세요"], ["Asking for a thing", "N 주세요 → 물 주세요"], ["Asking a favor", "V-아/어 주세요 → 말해 주세요, 도와주세요"]],
-      "ex": [["여기 앉으세요.", "Please sit here."], ["천천히 말해 주세요.", "Please speak slowly."], ["물 좀 주세요.", "Water, please."], ["이거 보세요.", "Look at this."], ["다시 한번 말해 주세요.", "Please say it one more time."], ["안녕히 가세요.", "Goodbye (to someone leaving)."]],
-      "no": ["To elders, some verbs change: 먹다 → 드세요, 자다 → 주무세요.", "Don't say 주세요 when the action isn't for you."],
-      "err": ["앉세요 ✗ → 앉으세요.", "안녕히 가세요 vs 안녕히 계세요: 가세요 to the person LEAVING, 계세요 to the person STAYING."],
-      "vs": ["가세요 = please go (you, respectfully). 가 주세요 = please go (for me), e.g. to a taxi driver: 여기로 가 주세요."],
-      "q": [["여기 ___. (앉다)", "앉으세요", ["앉세요", "앉아요세요", "앉으요"], "Please sit here."], ["천천히 ___. (말하다, for me)", "말해 주세요", ["말하세요 주세요", "말해 줘세요", "말 주세요"], "Please speak slowly."], ["물 좀 ___.", "주세요", ["줘세요", "주으세요", "주요"], "Water, please."], ["이 책을 ___. (읽다)", "읽으세요", ["읽세요", "읽어세요", "읽요"], "Please read this book."], ["안녕히 ___. (to someone leaving)", "가세요", ["계세요", "가요", "와요"], "Goodbye."], ["안녕히 ___. (to someone staying)", "계세요", ["가세요", "오세요", "있어세요"], "Goodbye."]]
-    },
-    {
-      "id": "g10", "before": "b08", "title": "Want to: -고 싶다", "pattern": "V-고 싶어요",
-      "why": ["Stem + 고 싶어요 = \"I want to…\". One of the most useful patterns for real conversation."],
-      "form": [["Any verb stem", "가다 → 가고 싶어요 · 먹다 → 먹고 싶어요"], ["Someone else wants", "-고 싶어해요 → 민수는 가고 싶어해요"]],
-      "ex": [["한국에 가고 싶어요.", "I want to go to Korea."], ["뭐 먹고 싶어요?", "What do you want to eat?"], ["좀 쉬고 싶어요.", "I want to rest a bit."], ["그 드라마를 보고 싶어요.", "I want to watch that drama."], ["민수는 커피를 마시고 싶어해요.", "Minsu wants to drink coffee."], ["한국어를 잘하고 싶어요.", "I want to be good at Korean."]],
-      "no": ["Only with verbs. \"I want coffee\" → 커피 마시고 싶어요, or simply 커피 주세요.", "When stating what another person wants, use 싶어해요."],
-      "err": ["가 싶어요 ✗ → 가고 싶어요.", "싶다요 ✗ → 싶어요."],
-      "vs": ["-고 싶어요 = want to. -(으)ㄹ 거예요 = will (lesson 11)."],
-      "q": [["한국에 ___. (I want to go)", "가고 싶어요", ["가 싶어요", "가고 싶어해요", "가고 싶요"], "I want to go to Korea."], ["뭐 ___? (먹다)", "먹고 싶어요", ["먹 싶어요", "먹어 싶어요", "먹고 싶다요"], "What do you want to eat?"], ["민수는 커피를 ___. (마시다)", "마시고 싶어해요", ["마셔 싶어요", "마시 싶어해요", "마시고 싶다"], "Minsu wants to drink coffee."], ["좀 ___. (쉬다)", "쉬고 싶어요", ["쉬어 싶어요", "쉬 싶어요", "쉬고 싶다"], "I want to rest a bit."]]
-    },
-    {
-      "id": "g11", "before": "b09", "title": "Future: -(으)ㄹ 거예요", "pattern": "V-(으)ㄹ 거예요",
-      "why": ["-(으)ㄹ 거예요 = \"will / going to\". It also means \"probably\" when guessing: 비가 올 거예요 (it'll probably rain)."],
-      "form": [["Vowel stem", "ㄹ 거예요 → 갈 거예요"], ["Consonant stem", "을 거예요 → 먹을 거예요"], ["ㄹ stem", "살다 → 살 거예요 (no extra 을)"]],
-      "ex": [["내일 친구를 만날 거예요.", "I'm going to meet a friend tomorrow."], ["주말에 뭐 할 거예요?", "What are you going to do this weekend?"], ["저녁에 요리할 거예요.", "I'll cook in the evening."], ["내년에 한국에 갈 거예요.", "I'll go to Korea next year."], ["내일은 비가 올 거예요.", "It'll probably rain tomorrow."], ["이 영화는 재미있을 거예요.", "This movie will probably be fun."]],
-      "no": ["A promise to the listener (\"I'll do it for you\") uses -(으)ㄹ게요 (Level 2).", "With a time word, the present also works for plans: 내일 가요."],
-      "err": ["먹ㄹ 거예요 ✗ → 먹을 거예요.", "거에요 ✗ (spelling) → 거예요.", "살을 거예요 ✗ → 살 거예요."],
-      "vs": ["Plans: 갈 거예요 (will go) vs 가고 싶어요 (want to go)."],
-      "q": [["내일 친구를 ___. (만나다)", "만날 거예요", ["만나을 거예요", "만날 거에요", "만났 거예요"], "I'll meet a friend tomorrow."], ["저녁에 뭐 ___? (먹다)", "먹을 거예요", ["먹ㄹ 거예요", "먹 거예요", "먹을 거이에요"], "What will you eat for dinner?"], ["주말에 ___. (쉬다)", "쉴 거예요", ["쉬을 거예요", "쉬 거예요", "쉴을 거예요"], "I'll rest on the weekend."], ["서울에서 ___. (살다)", "살 거예요", ["살을 거예요", "사을 거예요", "살ㄹ 거예요"], "I'll live in Seoul."], ["내일은 비가 ___.", "올 거예요", ["오을 거예요", "와 거예요", "오 거예요"], "It'll probably rain tomorrow."]]
-    },
-    {
-      "id": "g12", "before": "b10", "title": "And: -고 · 하고 · 와/과", "pattern": "V-고 · N하고 N · N와/과 N",
-      "why": ["Korean uses different \"and\"s: one for verbs/adjectives (-고) and others for nouns (하고, 와/과, 이랑)."],
-      "form": [["Verbs & adjectives", "stem + 고 → 먹고, 크고"], ["Nouns (spoken)", "N하고 N → 엄마하고 아빠"], ["Nouns (written)", "와 after a vowel, 과 after a consonant → 커피와 빵, 빵과 우유"], ["Nouns (casual)", "N(이)랑 → 너랑 나"]],
-      "ex": [["밥을 먹고 커피를 마셔요.", "I eat and then drink coffee."], ["이 집은 크고 좋아요.", "This house is big and nice."], ["엄마하고 아빠는 회사원이에요.", "Mom and Dad are office workers."], ["빵과 우유를 샀어요.", "I bought bread and milk."], ["친구하고 영화를 봤어요.", "I watched a movie with a friend."], ["저는 키가 크고 동생은 작아요.", "I'm tall and my sibling is short."]],
-      "no": ["그리고 joins two separate sentences; -고 joins clauses inside one sentence.", "와/과 and 하고 never join verbs."],
-      "err": ["먹어고 ✗ → 먹고.", "빵와 ✗ → 빵과."],
-      "vs": ["하고 / 와·과 / (이)랑 all mean \"and / with\": the difference is how formal you sound."],
-      "q": [["밥을 ___ 커피를 마셔요. (먹다)", "먹고", ["먹어고", "먹하고", "먹와"], "I eat and then drink coffee."], ["빵___ 우유를 샀어요.", "과", ["와", "고", "를"], "I bought bread and milk."], ["커피___ 케이크를 주세요.", "와", ["과", "고", "을"], "Coffee and cake, please."], ["이 집은 ___ 좋아요. (크다)", "크고", ["커고", "크와", "큰고"], "This house is big and nice."], ["친구___ 영화를 봤어요. (with a friend)", "하고", ["하고서", "고", "를"], "I watched a movie with a friend."]]
-    },
-    {
-      "id": "g17", "before": "b10", "title": "Possession: 의 · 제 · 내 · 우리", "pattern": "N의 N · 제 / 내 / 우리",
-      "why": ["의 = 's (of). In speech it's usually dropped (친구 집 = friend's house), and with pronouns it contracts."],
-      "form": [["Noun + noun", "N의 N → 선생님의 책 (spoken: 선생님 책)"], ["My (polite)", "저의 → 제"], ["My (casual)", "나의 → 내"], ["Your (casual)", "너의 → 네 (spoken [니])"], ["Family, home, country", "우리 → 우리 엄마, 우리 집"]],
-      "ex": [["제 이름은 민수예요.", "My name is Minsu."], ["이건 제 가방이에요.", "This is my bag."], ["친구 집에 가요.", "I'm going to my friend's house."], ["내 동생은 학생이야.", "My little sibling is a student. (casual)"], ["선생님의 책이에요.", "It's the teacher's book."], ["우리 엄마는 요리사예요.", "My mom is a chef."]],
-      "no": ["Koreans say 우리 엄마 / 우리 집 (\"our\") even when it's only yours. 제 엄마 sounds odd."],
-      "err": ["저의 in speech sounds stiff → 제.", "Reading 의 as \"ui\" here. As a possessive it sounds like [에]."],
-      "vs": ["제 (humble, polite) vs 내 (casual) vs 우리 (shared things: family, home, country)."],
-      "q": [["___ 이름은 민수예요. (My, polite)", "제", ["저", "저는", "내가"], "My name is Minsu."], ["이건 ___ 가방이야. (my, casual)", "내", ["나", "나는", "제가"], "This is my bag."], ["___ 엄마는 요리사예요. (natural \"my mom\")", "우리", ["우리를", "저는", "나를"], "My mom is a chef."], ["선생님___ 책이에요.", "의", ["에", "을", "이에요"], "It's the teacher's book."]]
-    },
-    {
-      "id": "g13", "before": "b11", "title": "Also & only: 도 / 만", "pattern": "N도 · N만",
-      "why": ["도 = also / too. 만 = only. Both stick right onto the noun."],
-      "form": [["도 replaces 은/는, 이/가, 을/를", "저도, 커피도"], ["With 에 / 에서, add it after", "학교에도, 집에서만"], ["만", "N만 → 물만, 오늘만"]],
-      "ex": [["저도 학생이에요.", "I'm a student too."], ["커피도 마셔요.", "I drink coffee too."], ["저는 물만 마셔요.", "I only drink water."], ["오늘만 시간이 있어요.", "I only have time today."], ["민수도 왔어요.", "Minsu came too."], ["한국어만 공부해요.", "I only study Korean."]],
-      "no": ["Never stack 도 on 이/가 or 을/를: 저가도 ✗, 커피를도 ✗."],
-      "err": ["저는도 ✗ → 저도.", "에 + 도 order: 학교도에 ✗ → 학교에도."],
-      "vs": ["도 (also) vs 만 (only)."],
-      "q": [["저___ 학생이에요. (too)", "도", ["는도", "가도", "만"], "I'm a student too."], ["저는 물___ 마셔요. (only)", "만", ["도", "을도", "은만"], "I only drink water."], ["민수___ 왔어요. (too)", "도", ["가도", "만이", "를"], "Minsu came too."], ["학교___ 가요. (to school too)", "에도", ["도에", "에만도", "를도"], "I go to school too."], ["오늘___ 시간이 있어요. (only)", "만", ["도", "에만도", "은만"], "I only have time today."]]
-    },
-    {
-      "id": "g18", "before": "b11", "title": "Honorific -(으)시-", "pattern": "V-(으)세요 · -(으)셨어요",
-      "why": ["Korean shows respect to the PERSON DOING the action (elders, bosses, customers) by adding -(으)시- to the verb. It's everywhere in dramas."],
-      "form": [["Present", "가다 → 가세요 · 읽다 → 읽으세요"], ["Past", "가셨어요 · 읽으셨어요"], ["Special verbs", "먹다 → 드시다 · 자다 → 주무시다 · 있다 → 계시다 · 말하다 → 말씀하시다"], ["Particles", "이/가 → 께서 (formal) · 에게 → 께"]],
-      "ex": [["할머니가 주무세요.", "Grandma is sleeping."], ["선생님이 오셨어요.", "The teacher has arrived."], ["아버지는 회사에 다니세요.", "My father works at a company."], ["사장님 지금 계세요?", "Is the boss in now?"], ["할아버지께서 말씀하셨어요.", "Grandpa said (so)."], ["어머니께 선물을 드렸어요.", "I gave my mother a present."]],
-      "no": ["NEVER about yourself: 제가 가세요 ✗.", "It honors the subject of the sentence, not just the person you're talking to."],
-      "err": ["할머니가 먹으세요 ✗ → 드세요.", "계세요 (is somewhere) vs 있으세요 (has something)."],
-      "vs": ["친구가 와요 (a friend comes) vs 선생님이 오세요 (the teacher comes: respect)."],
-      "q": [["할머니가 ___. (sleep)", "주무세요", ["자세요", "자요", "주무셔요세요"], "Grandma is sleeping."], ["선생님이 ___. (came)", "오셨어요", ["왔어요셨", "오세요었어요", "와셨어요"], "The teacher came."], ["저는 학생___.", "이에요", ["이세요", "이셨어요", "께서"], "I'm a student."], ["사장님 지금 ___? (is in)", "계세요", ["있으세요", "있어요세요", "계셔요세요"], "Is the boss in now?"], ["어머니___ 선물을 드렸어요.", "께", ["께서", "에게서", "가"], "I gave my mother a present."]]
-    },
-    {
-      "id": "g14", "before": "b12", "title": "This / that: 이·그·저 · 여기·거기·저기", "pattern": "이/그/저 + N · 이거 · 여기",
-      "why": ["Three distances: 이 (near me), 그 (near you, or something already mentioned), 저 (over there, far from both)."],
-      "form": [["Before a noun", "이 사람 · 그 영화 · 저 건물"], ["Thing (spoken)", "이거 · 그거 · 저거 (subject: 이게, topic: 이건)"], ["Place", "여기 · 거기 · 저기"]],
-      "ex": [["이거 얼마예요?", "How much is this?"], ["그 사람은 누구예요?", "Who is that person?"], ["저기가 화장실이에요.", "Over there is the bathroom."], ["여기 앉으세요.", "Sit here."], ["이건 제 가방이에요.", "This is my bag."], ["그 영화 봤어요?", "Did you see that movie?"]],
-      "no": ["이/그/저 can't stand alone as \"this one\": use 이거 / 그거 / 저거."],
-      "err": ["거기 vs 저기: 거기 = near the listener or already mentioned; 저기 = far from both."],
-      "vs": ["그 also points to things not visible: 그 영화 (that movie we talked about)."],
-      "q": [["___ 얼마예요? (this)", "이거", ["이", "여기", "저기"], "How much is this?"], ["___ 사람은 누구예요? (over there)", "저", ["저기", "이거", "거기"], "Who is that person over there?"], ["화장실은 ___ 있어요. (over there)", "저기에", ["저에", "그거에", "이에"], "The bathroom is over there."], ["___ 앉으세요. (here)", "여기", ["이거", "이", "그"], "Sit here."], ["___ 제 가방이에요. (This is)", "이건", ["이는", "여긴", "이가"], "This is my bag."]]
-    },
-    {
-      "id": "g15", "before": "b13", "title": "Numbers 1: Sino-Korean (일, 이, 삼)", "pattern": "일 이 삼 사 오 육 칠 팔 구 십 · 백 천 만",
-      "why": ["Korean has two number systems. Sino-Korean numbers (from Chinese) are used for money, dates, minutes, phone numbers and floors."],
-      "form": [["1–10", "일 이 삼 사 오 육 칠 팔 구 십"], ["Bigger", "십오 (15) · 이십 (20) · 백 (100) · 천 (1,000) · 만 (10,000)"], ["Months", "일월 … 유월 (June) … 시월 (October) … 십이월"]],
-      "ex": [["이거 만 원이에요.", "This is 10,000 won."], ["오늘은 오월 삼일이에요.", "Today is May 3rd."], ["십 분만 기다려 주세요.", "Please wait just 10 minutes."], ["삼 층에 있어요.", "It's on the 3rd floor."], ["제 전화번호는 공일공이에요.", "My phone number starts with 010."], ["이만 오천 원이에요.", "It's 25,000 won."]],
-      "no": ["Not for hours (한 시), counting things, or age: those use native numbers (next lesson)."],
-      "err": ["육월 ✗ → 유월 (June). 십월 ✗ → 시월 (October).", "10,000 is 만, not 십천: Korean groups by 4 digits."],
-      "vs": ["삼 분 (3 minutes, Sino) vs 세 시 (3 o'clock, native)."],
-      "q": [["10,000 won = ___ 원", "만", ["십천", "열천", "백백"], "10,000 won"], ["June = ___", "유월", ["육월", "여섯월", "육 월요일"], "June"], ["30 minutes = ___ 분", "삼십", ["서른", "삼", "셋"], "30 minutes"], ["3rd floor = ___ 층", "삼", ["세", "셋", "석"], "3rd floor"], ["15 = ___", "십오", ["오십", "일오", "열다섯"], "fifteen (Sino-Korean)"]]
-    },
-    {
-      "id": "g26", "before": "b14", "title": "Describing nouns: adjective + (으)ㄴ", "pattern": "A-(으)ㄴ + N · 있다/없다 → -는 N",
-      "why": ["To put an adjective BEFORE a noun (a big house), Korean changes its ending to -(으)ㄴ. That's why colors look like 빨간 and 하얀."],
-      "form": [["Vowel stem", "ㄴ → 크다 → 큰 집, 예쁘다 → 예쁜 꽃"], ["Consonant stem", "은 → 작다 → 작은 방, 좋다 → 좋은 사람"], ["있다 / 없다", "는 → 맛있는 음식, 재미없는 영화"], ["ㅂ adjectives", "맵다 → 매운 · 춥다 → 추운"]],
-      "ex": [["큰 가방을 샀어요.", "I bought a big bag."], ["좋은 사람이에요.", "He's a good person."], ["맛있는 음식을 먹었어요.", "I ate delicious food."], ["재미있는 드라마를 추천해 주세요.", "Please recommend a fun drama."], ["예쁜 꽃이 많아요.", "There are many pretty flowers."], ["매운 음식을 좋아해요.", "I like spicy food."]],
-      "no": ["Verbs before nouns use -는 (먹는 사람 = a person who eats): Level 2."],
-      "err": ["맛있은 ✗ → 맛있는.", "맵은 ✗ → 매운."],
-      "vs": ["집이 커요 (the house is big: a sentence) vs 큰 집 (a big house: a phrase)."],
-      "q": [["___ 집 (크다)", "큰", ["크은", "커", "크는"], "a big house"], ["___ 사람 (좋다)", "좋은", ["좋는", "좋", "조은"], "a good person"], ["___ 음식 (맛있다)", "맛있는", ["맛있은", "맛있", "맛있어"], "delicious food"], ["___ 음식 (맵다)", "매운", ["맵은", "매워", "맵는"], "spicy food"], ["___ 방 (작다)", "작은", ["작는", "작", "자근"], "a small room"]]
-    },
-    {
-      "id": "g19", "before": "b15", "title": "Can / can't: -(으)ㄹ 수 있다 / 없다", "pattern": "V-(으)ㄹ 수 있어요 / 없어요",
-      "why": ["Literally \"there is / isn't a way to do it\". It covers ability and possibility."],
-      "form": [["Vowel stem", "ㄹ 수 있어요 → 갈 수 있어요"], ["Consonant stem", "을 수 있어요 → 먹을 수 있어요"], ["Can't", "-(으)ㄹ 수 없어요"]],
-      "ex": [["한국어를 읽을 수 있어요.", "I can read Korean."], ["내일 올 수 있어요?", "Can you come tomorrow?"], ["매운 음식을 먹을 수 있어요?", "Can you eat spicy food?"], ["지금은 갈 수 없어요.", "I can't go now."], ["여기서 사진을 찍을 수 없어요.", "You can't take pictures here."], ["수영할 수 있어요?", "Can you swim?"]],
-      "no": ["For skills, 잘하다 / 못하다 is also very common: 수영 못해요."],
-      "err": ["읽ㄹ 수 ✗ → 읽을 수.", "수 안 있어요 ✗ → 수 없어요."],
-      "vs": ["못 가요 (short, spoken) ≈ 갈 수 없어요 (a bit more formal / clear)."],
-      "q": [["한국어를 ___. (읽다)", "읽을 수 있어요", ["읽ㄹ 수 있어요", "읽는 수 있어요", "읽을 수 해요"], "I can read Korean."], ["내일 ___? (오다)", "올 수 있어요", ["오을 수 있어요", "와 수 있어요", "올 수 해요"], "Can you come tomorrow?"], ["지금은 ___. (can't go)", "갈 수 없어요", ["갈 수 안 있어요", "가을 수 없어요", "못 수 있어요"], "I can't go now."], ["매운 음식을 ___?", "먹을 수 있어요", ["먹ㄹ 수 있어요", "먹는 수 있어요", "먹을 수 돼요"], "Can you eat spicy food?"]]
-    },
-    {
-      "id": "g20", "before": "b16", "title": "Must: -아/어야 하다", "pattern": "V-아/어야 해요 / 돼요",
-      "why": ["Stem + 아/어 (same vowel rule) + 야 해요 = \"I have to\". 야 돼요 means the same and is very common in speech."],
-      "form": [["ㅏ / ㅗ", "가다 → 가야 해요"], ["Other vowels", "먹다 → 먹어야 해요"], ["하다", "하다 → 해야 해요"]],
-      "ex": [["내일 일찍 일어나야 해요.", "I have to get up early tomorrow."], ["숙제를 해야 해요.", "I have to do homework."], ["약을 먹어야 해요.", "I have to take medicine."], ["지금 가야 돼요.", "I have to go now."], ["한국어를 매일 연습해야 해요.", "I have to practice Korean every day."], ["돈을 내야 해요.", "You have to pay."]],
-      "no": ["\"Don't have to\" is a different pattern (-지 않아도 돼요): Level 2."],
-      "err": ["가아야 ✗ → 가야.", "하야 해요 ✗ → 해야 해요.", "되요 ✗ (spelling) → 돼요."],
-      "vs": ["해야 해요 (must) vs 하고 싶어요 (want to)."],
-      "q": [["내일 일찍 ___. (일어나다)", "일어나야 해요", ["일어나어야 해요", "일어나야 하요", "일어나고 해요"], "I have to get up early tomorrow."], ["숙제를 ___. (하다)", "해야 해요", ["하야 해요", "하어야 해요", "해야 하요"], "I have to do homework."], ["약을 ___. (먹다)", "먹어야 해요", ["먹아야 해요", "먹야 해요", "먹어야 있어요"], "I have to take medicine."], ["지금 ___. (가다)", "가야 돼요", ["가아야 돼요", "가어야 돼요", "가야 되요"], "I have to go now."]]
-    },
-    {
-      "id": "g21", "before": "b17", "title": "Shall we? Let's: -(으)ㄹ까요?", "pattern": "V-(으)ㄹ까요?",
-      "why": ["-(으)ㄹ까요? suggests or offers: \"Shall we…?\" / \"Shall I…?\". Answer with 네, 좋아요! or 같이 -아요 (let's)."],
-      "form": [["Vowel stem", "ㄹ까요 → 갈까요?"], ["Consonant stem", "을까요 → 먹을까요?"], ["ㄹ stem", "열다 → 열까요?"]],
-      "ex": [["같이 점심 먹을까요?", "Shall we have lunch together?"], ["영화 볼까요?", "Shall we watch a movie?"], ["몇 시에 만날까요?", "What time shall we meet?"], ["제가 문을 열까요?", "Shall I open the door?"], ["네, 같이 가요!", "Yes, let's go together!"], ["커피 마실까요?", "Shall we get coffee?"]],
-      "no": ["It can also mean \"I wonder…\": 내일 비가 올까요? (I wonder if it'll rain tomorrow)."],
-      "err": ["먹ㄹ까요 ✗ → 먹을까요.", "열을까요 ✗ → 열까요 (ㄹ stem)."],
-      "vs": ["-(으)ㄹ까요? (shall we?) vs -아요 (let's, as an answer)."],
-      "q": [["같이 점심 ___? (먹다)", "먹을까요", ["먹ㄹ까요", "먹까요", "먹을까해요"], "Shall we have lunch together?"], ["몇 시에 ___? (만나다)", "만날까요", ["만나을까요", "만나까요", "만날래까요"], "What time shall we meet?"], ["제가 창문을 ___? (열다)", "열까요", ["열을까요", "여을까요", "열어까요"], "Shall I open the window?"], ["커피 ___? (마시다)", "마실까요", ["마시을까요", "마셔까요", "마시까요"], "Shall we get coffee?"]]
-    },
-    {
-      "id": "g22", "before": "b19", "title": "Because: -아/어서 · -(으)니까", "pattern": "V/A-아/어서 · V/A-(으)니까",
-      "why": ["Both mean \"because / so\". -아/어서 is the neutral one (also for apologies and thanks). -(으)니까 gives a reason to justify a request or suggestion."],
-      "form": [["-아/어서", "바쁘다 → 바빠서 · 먹다 → 먹어서 · 피곤하다 → 피곤해서"], ["-(으)니까", "오다 → 오니까 · 없다 → 없으니까"], ["Past", "Only in the second clause with -아/어서: 늦어서 미안했어요"]],
-      "ex": [["배가 아파서 병원에 갔어요.", "My stomach hurt, so I went to the hospital."], ["늦어서 미안해요.", "Sorry I'm late."], ["시간이 없어서 못 가요.", "I don't have time, so I can't go."], ["비가 오니까 우산을 가져가세요.", "It's raining, so take an umbrella."], ["피곤하니까 일찍 잘까요?", "We're tired, so shall we sleep early?"], ["감기에 걸려서 학교에 안 갔어요.", "I caught a cold, so I didn't go to school."]],
-      "no": ["-아/어서 can't be followed by a command or suggestion: 비가 와서 우산 가져가세요 ✗ → 오니까.", "No past tense inside -아/어서: 갔어서 ✗."],
-      "err": ["늦었어서 ✗ → 늦어서.", "Using -니까 for apologies (늦으니까 미안해요 ✗) sounds like an excuse."],
-      "vs": ["-아/어서 = natural cause, apologies, thanks. -(으)니까 = reason behind a request."],
-      "q": [["배가 ___ 병원에 갔어요. (아프다)", "아파서", ["아프니까서", "아팠어서", "아프고서"], "My stomach hurt, so I went to the hospital."], ["___ 미안해요. (늦다)", "늦어서", ["늦었어서", "늦니까", "늦으니까서"], "Sorry I'm late."], ["비가 ___ 우산을 가져가세요.", "오니까", ["와서", "오어서", "왔어서"], "It's raining, so take an umbrella."], ["시간이 ___ 못 가요.", "없어서", ["없었어서", "없서", "없어니까"], "I don't have time, so I can't go."]]
-    },
-    {
-      "id": "g25", "before": "b20", "title": "Irregular verbs: ㅂ · ㄷ · 르 · ㅡ", "pattern": "춥다 → 추워요 · 듣다 → 들어요 · 모르다 → 몰라요 · 크다 → 커요",
-      "why": ["A few common stems change when a vowel ending (아요/어요) is added. They exist because the original sounds were hard to say. You've already seen them in your vocabulary."],
-      "form": [["ㅂ → 우", "춥다 → 추워요 · 맵다 → 매워요 · 돕다 → 도와요"], ["ㄷ → ㄹ", "듣다 → 들어요 · 걷다 → 걸어요"], ["르 → ㄹㄹ", "모르다 → 몰라요 · 빠르다 → 빨라요 · 부르다 → 불러요"], ["ㅡ drops", "크다 → 커요 · 바쁘다 → 바빠요 · 슬프다 → 슬퍼요"]],
-      "ex": [["오늘 너무 추워요.", "It's so cold today."], ["음악을 들어요.", "I listen to music."], ["저는 잘 몰라요.", "I don't really know."], ["지하철이 빨라요.", "The subway is fast."], ["요즘 바빠요.", "I'm busy these days."], ["이 김치는 매워요.", "This kimchi is spicy."]],
-      "no": ["Not every ㅂ / ㄷ stem is irregular: 입다 → 입어요, 받다 → 받아요, 닫다 → 닫아요. Learn them word by word (your cards' notes say which)."],
-      "err": ["춥어요 ✗ → 추워요.", "듣어요 ✗ → 들어요.", "모르어요 ✗ → 몰라요."],
-      "vs": ["Regular 입다 → 입어요 vs irregular 춥다 → 추워요."],
-      "q": [["오늘 너무 ___. (춥다)", "추워요", ["춥어요", "추어요", "춥아요"], "It's so cold today."], ["음악을 ___. (듣다)", "들어요", ["듣어요", "드어요", "들아요"], "I listen to music."], ["저는 잘 ___. (모르다)", "몰라요", ["모르어요", "몰러요", "모라요"], "I don't really know."], ["요즘 ___. (바쁘다)", "바빠요", ["바쁘어요", "바뻐요", "바쁘아요"], "I'm busy these days."], ["옷을 ___. (입다)", "입어요", ["이워요", "입워요", "이버요"], "I put on clothes."]]
-    },
-    {
-      "id": "g16", "before": "b21", "title": "Numbers 2: native numbers, counters & time", "pattern": "하나 둘 셋 · 한 개 · 세 시 · 스무 살",
-      "why": ["Native Korean numbers count things, people, age and hours. Before a counter, 1–4 and 20 get shorter."],
-      "form": [["1–10", "하나 둘 셋 넷 다섯 여섯 일곱 여덟 아홉 열"], ["Before a counter", "한 · 두 · 세 · 네 · 스무 (20)"], ["Counters", "개 (things) · 명 (people) · 살 (age) · 시 (o'clock) · 잔 (cups) · 병 (bottles) · 권 (books)"], ["Time", "hour = native, minute = Sino: 세 시 십 분"]],
-      "ex": [["사과 두 개 주세요.", "Two apples, please."], ["우리 가족은 네 명이에요.", "There are four people in my family."], ["저는 서른 살이에요.", "I'm thirty years old."], ["지금 세 시 반이에요.", "It's 3:30 now."], ["커피 한 잔 주세요.", "One coffee, please."], ["책을 세 권 샀어요.", "I bought three books."]],
-      "no": ["Minutes, money and dates are Sino-Korean: 십 분, 만 원, 삼월."],
-      "err": ["하나 개 ✗ → 한 개.", "셋 시 ✗ → 세 시.", "삼 시 ✗ → 세 시."],
-      "vs": ["세 시 (3 o'clock) vs 삼 분 (3 minutes)."],
-      "q": [["사과 ___ 개 주세요. (2)", "두", ["둘", "이", "두울"], "Two apples, please."], ["지금 ___ 시예요. (3 o'clock)", "세", ["셋", "삼", "서"], "It's 3 o'clock."], ["커피 ___ 잔 주세요. (1)", "한", ["하나", "일", "첫"], "One coffee, please."], ["우리 가족은 ___ 명이에요. (4)", "네", ["넷", "사", "너"], "There are four of us."], ["지금 세 시 ___. (3:30)", "반이에요", ["삼십 시예요", "서른 분이에요", "셋이에요"], "It's 3:30."]]
-    },
-    {
-      "id": "g24", "before": "b22", "title": "If / when: -(으)면", "pattern": "V/A-(으)면",
-      "why": ["-(으)면 = \"if\" or \"whenever\". The condition always comes first in Korean."],
-      "form": [["Vowel or ㄹ stem", "면 → 가면, 살면"], ["Consonant stem", "으면 → 먹으면, 있으면"]],
-      "ex": [["시간이 있으면 같이 가요.", "If you have time, let's go together."], ["비가 오면 집에 있을 거예요.", "If it rains, I'll stay home."], ["피곤하면 쉬세요.", "If you're tired, rest."], ["이 버튼을 누르면 문이 열려요.", "If you press this button, the door opens."], ["한국에 가면 김치를 많이 먹을 거예요.", "When I go to Korea, I'll eat lots of kimchi."], ["모르면 물어보세요.", "If you don't know, ask."]],
-      "no": ["For one specific past moment (\"when I went…\") use -(으)ㄹ 때 (Level 2)."],
-      "err": ["먹면 ✗ → 먹으면.", "살으면 ✗ → 살면 (ㄹ stem)."],
-      "vs": ["만약 + -(으)면 = \"if, by any chance\" (more hypothetical)."],
-      "q": [["시간이 ___ 같이 가요.", "있으면", ["있면", "있어면", "있으면서"], "If you have time, let's go together."], ["비가 ___ 집에 있을 거예요.", "오면", ["오으면", "와면", "오니면"], "If it rains, I'll stay home."], ["피곤___ 쉬세요.", "하면", ["해면", "하으면", "했면"], "If you're tired, rest."], ["모르___ 물어보세요.", "면", ["으면", "어면", "니면"], "If you don't know, ask."]]
-    },
-    {
-      "id": "g23", "before": "b23", "title": "But: -지만", "pattern": "V/A-지만",
-      "why": ["Stem + 지만 = \"but\" inside one sentence. It's the clean, clear contrast."],
-      "form": [["Any stem", "어렵다 → 어렵지만 · 비싸다 → 비싸지만"], ["Past", "-았/었지만 → 추웠지만"]],
-      "ex": [["한국어는 어렵지만 재미있어요.", "Korean is hard but fun."], ["비싸지만 맛있어요.", "It's expensive but tasty."], ["피곤하지만 운동해요.", "I'm tired, but I work out."], ["어제는 추웠지만 오늘은 따뜻해요.", "Yesterday was cold, but today is warm."], ["미안하지만 시간이 없어요.", "Sorry, but I don't have time."], ["작지만 편해요.", "It's small but comfortable."]],
-      "no": ["For a soft \"but / and\" giving background, Koreans use -는데 (Level 2)."],
-      "err": ["어려워지만 ✗ → 어렵지만 (no vowel ending, so no irregular change)."],
-      "vs": ["-지만 (inside a sentence) vs 하지만 (starts a new sentence)."],
-      "q": [["한국어는 ___ 재미있어요. (어렵다)", "어렵지만", ["어려워지만", "어렵고만", "어렵지만서"], "Korean is hard but fun."], ["비싸___ 맛있어요.", "지만", ["고만", "서만", "니까"], "It's expensive but tasty."], ["어제는 ___ 오늘은 따뜻해요. (춥다, past)", "추웠지만", ["춥었지만", "추워지만", "춥지만었"], "Yesterday was cold, but today is warm."], ["피곤하___ 운동해요.", "지만", ["아서", "니까", "고서"], "I'm tired, but I work out."]]
-    },
-    {
-      "id": "g28", "before": "b25", "title": "Doing right now: -고 있다", "pattern": "V-고 있어요",
-      "why": ["Stem + 고 있어요 = \"be doing\" (right now, or these days)."],
-      "form": [["Any verb stem", "하다 → 하고 있어요 · 먹다 → 먹고 있어요"], ["Honorific", "-고 계세요 → 요리하고 계세요"]],
-      "ex": [["지금 뭐 하고 있어요?", "What are you doing right now?"], ["밥을 먹고 있어요.", "I'm eating."], ["비가 오고 있어요.", "It's raining."], ["친구를 기다리고 있어요.", "I'm waiting for a friend."], ["요즘 한국어를 배우고 있어요.", "I'm learning Korean these days."], ["엄마는 요리하고 계세요.", "Mom is cooking."]],
-      "no": ["Not with adjectives: 바쁘고 있어요 ✗ → 바빠요.", "The simple present often works too: 지금 뭐 해요?"],
-      "err": ["해고 있어요 ✗ → 하고 있어요 (just the stem)."],
-      "vs": ["-고 있어요 (in progress) vs -았/었어요 (finished)."],
-      "q": [["지금 뭐 ___? (하다)", "하고 있어요", ["해고 있어요", "하고 있요", "해 있어요"], "What are you doing now?"], ["비가 ___. (오다)", "오고 있어요", ["와고 있어요", "오고 해요", "와고 해요"], "It's raining."], ["친구를 ___. (기다리다)", "기다리고 있어요", ["기다려고 있어요", "기다리 있어요", "기다리고 했어요"], "I'm waiting for a friend."], ["할머니는 ___. (주무시다)", "주무시고 계세요", ["주무셔고 계세요", "주무시고 계셔요요", "주무세요고 있어요"], "Grandma is sleeping."]]
-    },
-    {
-      "id": "g30", "before": "b26", "title": "From, to, by: 에서·부터 ~ 까지 · (으)로", "pattern": "A에서 B까지 · A부터 B까지 · N(으)로",
-      "why": ["까지 = until / up to. 에서 = from (a place), 부터 = from (a time). (으)로 = by (means) or toward (direction)."],
-      "form": [["Place range", "A에서 B까지 → 집에서 회사까지"], ["Time range", "A부터 B까지 → 9시부터 6시까지"], ["Means / direction", "vowel or ㄹ + 로 (버스로, 지하철로) · consonant + 으로 (손으로, 오른쪽으로)"]],
-      "ex": [["집에서 회사까지 30분 걸려요.", "It takes 30 minutes from home to work."], ["9시부터 6시까지 일해요.", "I work from 9 to 6."], ["지하철로 출근해요.", "I commute by subway."], ["오른쪽으로 가세요.", "Go to the right."], ["젓가락으로 먹어요.", "I eat with chopsticks."], ["서울에서 부산까지 기차로 가요.", "I go from Seoul to Busan by train."]],
-      "no": ["ㄹ-final nouns take 로, not 으로: 지하철로, 연필로."],
-      "err": ["지하철으로 ✗ → 지하철로.", "Mixing up 에 (to a destination) and (으)로 (toward / by means of)."],
-      "vs": ["학교에 가요 (go to school) vs 학교로 가요 (head toward school)."],
-      "q": [["집___ 회사까지 30분 걸려요.", "에서", ["에", "를", "으로"], "It takes 30 minutes from home to work."], ["9시___ 6시까지 일해요.", "부터", ["에서", "에", "로"], "I work from 9 to 6."], ["지하철___ 출근해요.", "로", ["으로", "에서", "을"], "I commute by subway."], ["오른쪽___ 가세요.", "으로", ["로", "에서", "을로"], "Go to the right."], ["젓가락___ 먹어요.", "으로", ["로", "에서", "를"], "I eat with chopsticks."]]
-    },
-    {
-      "id": "g27", "before": "b27", "title": "Comparing: 보다 (더) · 제일", "pattern": "A가 B보다 (더) … · 제일 …",
-      "why": ["보다 marks the thing you compare AGAINST (\"than B\"). 더 (more) is optional. 제일 / 가장 = the most."],
-      "form": [["Comparison", "A가 B보다 (더) + adjective → 지하철이 버스보다 빨라요"], ["Superlative", "제일 / 가장 + adjective → 제일 좋아요"]],
-      "ex": [["지하철이 버스보다 빨라요.", "The subway is faster than the bus."], ["오늘이 어제보다 더 추워요.", "Today is colder than yesterday."], ["저는 커피보다 차를 더 좋아해요.", "I like tea more than coffee."], ["제일 좋아하는 음식이 뭐예요?", "What's your favorite food?"], ["이게 제일 싸요.", "This one is the cheapest."], ["서울은 부산보다 커요.", "Seoul is bigger than Busan."]],
-      "no": ["보다 goes on the \"loser\" of the comparison, not the winner."],
-      "err": ["Reading 버스보다 as \"more bus\". It means \"than the bus\". Word order is flexible: 버스보다 지하철이 빨라요 means the same."],
-      "vs": ["더 (more) vs 제일 (most)."],
-      "q": [["지하철이 버스___ 빨라요.", "보다", ["더", "제일", "만"], "The subway is faster than the bus."], ["오늘이 어제보다 ___ 추워요.", "더", ["보다", "제일", "만큼도"], "Today is colder than yesterday."], ["___ 좋아하는 음식이 뭐예요? (most)", "제일", ["더", "보다", "많이"], "What's your favorite food?"], ["저는 커피___ 차를 더 좋아해요.", "보다", ["더", "에", "만"], "I like tea more than coffee."]]
-    },
-    {
-      "id": "g29", "before": "b28", "title": "Try & experience: -아/어 보다", "pattern": "V-아/어 보세요 · V-아/어 본 적이 있어요",
-      "why": ["-아/어 보다 = \"try doing\". With 적이 있다/없다 it means \"have (ever) done\"."],
-      "form": [["Try (request)", "먹어 보세요 · 해 보세요"], ["Tried", "먹어 봤어요"], ["Experience", "가 본 적이 있어요 / 없어요"]],
-      "ex": [["이거 먹어 보세요.", "Try this."], ["한국 음식을 먹어 봤어요.", "I've tried Korean food."], ["한국에 가 본 적이 있어요?", "Have you ever been to Korea?"], ["김치를 만들어 봤어요.", "I tried making kimchi."], ["스키를 타 본 적이 없어요.", "I've never skied."], ["한번 해 보세요!", "Give it a try!"]],
-      "no": ["보다 here doesn't mean \"see\"; it means \"try\"."],
-      "err": ["먹고 보세요 ✗ → 먹어 보세요.", "가 볼 적 ✗ → 가 본 적."],
-      "vs": ["먹어 봤어요 (I tried it) vs 먹었어요 (I ate it)."],
-      "q": [["이거 ___. (먹다, try)", "먹어 보세요", ["먹고 보세요", "먹 보세요", "먹어 봐세요"], "Try this."], ["한국에 ___ 적이 있어요? (가다)", "가 본", ["가 볼", "가는", "갔 본"], "Have you ever been to Korea?"], ["스키를 타 본 적이 ___. (never)", "없어요", ["안 있어요", "못 있어요", "아니에요"], "I've never skied."], ["한번 ___! (하다)", "해 보세요", ["하 보세요", "해 봐세요", "하고 보세요"], "Give it a try!"]]
-    }
-  ]
+ "note": "Original explanations. Order synthesized from TOPIK 1 requirements and common curricula (Sejong, TTMIK, How to Study Korean), re-sequenced so each point appears right before the vocabulary unit whose sentences need it. q = [sentence with ___, answer, distractors, translation].",
+ "lessons": [
+  {
+   "id": "g01",
+   "before": "b01",
+   "title": "Word order & 이에요/예요 (to be)",
+   "pattern": "N이에요 / N예요",
+   "why": [
+    "Korean puts the verb at the END of the sentence: I coffee drink (SOV). Once you accept that, everything else falls into place.",
+    "이에요/예요 glues to a noun and means \"is / am / are\" when you say what something IS (A = B)."
+   ],
+   "form": [
+    [
+     "After a consonant",
+     "N + 이에요 → 학생이에요"
+    ],
+    [
+     "After a vowel",
+     "N + 예요 → 의사예요"
+    ],
+    [
+     "Negative",
+     "N이/가 아니에요 → 의사가 아니에요"
+    ]
+   ],
+   "ex": [
+    [
+     "저는 학생이에요.",
+     "I'm a student."
+    ],
+    [
+     "이건 커피예요.",
+     "This is coffee."
+    ],
+    [
+     "제 이름은 민수예요.",
+     "My name is Minsu."
+    ],
+    [
+     "저는 브라질 사람이에요.",
+     "I'm Brazilian."
+    ],
+    [
+     "여기는 학교예요.",
+     "This place is a school."
+    ],
+    [
+     "저는 의사가 아니에요.",
+     "I'm not a doctor."
+    ]
+   ],
+   "no": [
+    "Not for adjectives or verbs: 좋아요 (it's good), never 좋이에요.",
+    "Not for location (\"is at home\"): that's 있어요 (lesson 3)."
+   ],
+   "err": [
+    "학생예요 ✗ → 학생이에요 (consonant needs 이).",
+    "Putting the verb in the middle like English."
+   ],
+   "vs": [
+    "이에요 = identity (A is B). 있어요 = existence or location (A is at / there is A)."
+   ],
+   "q": [
+    [
+     "저는 학생___.",
+     "이에요",
+     [
+      "예요",
+      "있어요",
+      "가요"
+     ],
+     "I'm a student."
+    ],
+    [
+     "이건 커피___.",
+     "예요",
+     [
+      "이에요",
+      "있어요",
+      "아요"
+     ],
+     "This is coffee."
+    ],
+    [
+     "제 이름은 민수___.",
+     "예요",
+     [
+      "이에요",
+      "은",
+      "를"
+     ],
+     "My name is Minsu."
+    ],
+    [
+     "저는 의사가 ___.",
+     "아니에요",
+     [
+      "없어요",
+      "안 이에요",
+      "못이에요"
+     ],
+     "I'm not a doctor."
+    ],
+    [
+     "여기는 도서관___.",
+     "이에요",
+     [
+      "예요",
+      "에",
+      "에서"
+     ],
+     "This is a library."
+    ],
+    [
+     "이 사람은 선생님___.",
+     "이에요",
+     [
+      "예요",
+      "있어요",
+      "해요"
+     ],
+     "This person is a teacher."
+    ]
+   ]
+  },
+  {
+   "id": "g02",
+   "before": "b01",
+   "title": "Topic particle 은/는",
+   "pattern": "N은 / N는",
+   "why": [
+    "은/는 marks the topic: \"as for…\". It tells the listener what you're talking about, and often adds contrast (\"coffee I like, tea I don't\")."
+   ],
+   "form": [
+    [
+     "After a consonant",
+     "N + 은 → 책은"
+    ],
+    [
+     "After a vowel",
+     "N + 는 → 저는"
+    ]
+   ],
+   "ex": [
+    [
+     "저는 브라질 사람이에요.",
+     "I'm Brazilian."
+    ],
+    [
+     "오늘은 바빠요.",
+     "Today, I'm busy."
+    ],
+    [
+     "커피는 좋아해요. 차는 안 좋아해요.",
+     "Coffee I like. Tea I don't."
+    ],
+    [
+     "이름은 뭐예요?",
+     "What's your name?"
+    ],
+    [
+     "한국어는 재미있어요.",
+     "Korean is fun."
+    ],
+    [
+     "주말에는 쉬어요.",
+     "On weekends I rest."
+    ]
+   ],
+   "no": [
+    "Not for brand-new information answering \"who/what\": 누가 왔어요? → 민수가 왔어요 (not 민수는).",
+    "Question words never take 은/는 as the subject: 누가, not 누구는."
+   ],
+   "err": [
+    "책는 ✗ → 책은.",
+    "Using it in every sentence. Koreans drop a topic both people already know: (저는) 학생이에요."
+   ],
+   "vs": [
+    "은/는 = topic or contrast. 이/가 = the subject, new information (next lesson)."
+   ],
+   "q": [
+    [
+     "저___ 학생이에요.",
+     "는",
+     [
+      "은",
+      "를",
+      "에"
+     ],
+     "I'm a student."
+    ],
+    [
+     "오늘___ 바빠요.",
+     "은",
+     [
+      "는",
+      "을",
+      "이에요"
+     ],
+     "Today I'm busy."
+    ],
+    [
+     "한국어___ 재미있어요.",
+     "는",
+     [
+      "은",
+      "를",
+      "에서"
+     ],
+     "Korean is fun."
+    ],
+    [
+     "커피는 좋아해요. 차___ 안 좋아해요.",
+     "는",
+     [
+      "을",
+      "에",
+      "이에요"
+     ],
+     "Coffee I like. Tea I don't."
+    ],
+    [
+     "이름___ 뭐예요?",
+     "은",
+     [
+      "는",
+      "를",
+      "에"
+     ],
+     "What's your name?"
+    ],
+    [
+     "주말에___ 쉬어요.",
+     "는",
+     [
+      "은",
+      "를",
+      "가"
+     ],
+     "On weekends I rest."
+    ]
+   ]
+  },
+  {
+   "id": "g03",
+   "before": "b02",
+   "title": "Subject particle 이/가 & 있어요/없어요",
+   "pattern": "N이 / N가 · 있어요 / 없어요",
+   "why": [
+    "이/가 marks the subject: who does it, or what is being described, especially when it's new information.",
+    "있어요 = there is / I have. 없어요 = there isn't / I don't have. Korean says \"time exists\": 시간이 있어요."
+   ],
+   "form": [
+    [
+     "After a consonant",
+     "N + 이 → 시간이"
+    ],
+    [
+     "After a vowel",
+     "N + 가 → 친구가"
+    ],
+    [
+     "Special forms",
+     "저 → 제가 · 나 → 내가 · 누구 → 누가"
+    ]
+   ],
+   "ex": [
+    [
+     "시간이 있어요?",
+     "Do you have time?"
+    ],
+    [
+     "돈이 없어요.",
+     "I don't have money."
+    ],
+    [
+     "친구가 와요.",
+     "A friend is coming."
+    ],
+    [
+     "누가 왔어요?",
+     "Who came?"
+    ],
+    [
+     "고양이가 귀여워요.",
+     "The cat is cute."
+    ],
+    [
+     "집에 고양이가 있어요.",
+     "There's a cat at home."
+    ]
+   ],
+   "no": [
+    "For simply introducing yourself, use 은/는: 저는 학생이에요."
+   ],
+   "err": [
+    "저가 ✗ → 제가.",
+    "누구가 ✗ → 누가.",
+    "Translating \"I have\" word by word. Just say \"N exists\": 차가 있어요 (I have a car)."
+   ],
+   "vs": [
+    "저는 학생이에요 = (talking about me) I'm a student. 제가 학생이에요 = I'm the student (the one you're looking for)."
+   ],
+   "q": [
+    [
+     "시간___ 있어요?",
+     "이",
+     [
+      "가",
+      "을",
+      "에"
+     ],
+     "Do you have time?"
+    ],
+    [
+     "친구___ 와요.",
+     "가",
+     [
+      "이",
+      "를",
+      "에"
+     ],
+     "A friend is coming."
+    ],
+    [
+     "돈___ 없어요.",
+     "이",
+     [
+      "가",
+      "를",
+      "에서"
+     ],
+     "I don't have money."
+    ],
+    [
+     "___ 왔어요?",
+     "누가",
+     [
+      "누구가",
+      "누구를",
+      "누구는"
+     ],
+     "Who came?"
+    ],
+    [
+     "집에 고양이___ 있어요.",
+     "가",
+     [
+      "이",
+      "를",
+      "에서"
+     ],
+     "There's a cat at home."
+    ]
+   ]
+  },
+  {
+   "id": "g04",
+   "before": "b03",
+   "title": "Object particle 을/를",
+   "pattern": "N을 / N를",
+   "why": [
+    "을/를 marks the object: the thing the action is done to. Because Korean word order is flexible, particles (not position) show who does what."
+   ],
+   "form": [
+    [
+     "After a consonant",
+     "N + 을 → 밥을"
+    ],
+    [
+     "After a vowel",
+     "N + 를 → 커피를"
+    ]
+   ],
+   "ex": [
+    [
+     "밥을 먹어요.",
+     "I eat (a meal)."
+    ],
+    [
+     "커피를 마셔요.",
+     "I drink coffee."
+    ],
+    [
+     "드라마를 봐요.",
+     "I watch dramas."
+    ],
+    [
+     "한국어를 공부해요.",
+     "I study Korean."
+    ],
+    [
+     "친구를 만나요.",
+     "I meet a friend."
+    ],
+    [
+     "음악을 들어요.",
+     "I listen to music."
+    ]
+   ],
+   "no": [
+    "Adjectives don't take objects: 이 노래가 좋아요 (this song is good), not 노래를 좋아요.",
+    "있다 / 없다 don't take 을/를."
+   ],
+   "err": [
+    "밥를 ✗ → 밥을.",
+    "In casual speech it's often dropped: 밥 먹었어요? That's normal."
+   ],
+   "vs": [
+    "좋아요 (X is good: 이/가) vs 좋아해요 (I like X: 을/를)."
+   ],
+   "q": [
+    [
+     "밥___ 먹어요.",
+     "을",
+     [
+      "를",
+      "이",
+      "에"
+     ],
+     "I eat."
+    ],
+    [
+     "커피___ 마셔요.",
+     "를",
+     [
+      "을",
+      "가",
+      "에서"
+     ],
+     "I drink coffee."
+    ],
+    [
+     "드라마___ 좋아해요.",
+     "를",
+     [
+      "가",
+      "에",
+      "와"
+     ],
+     "I like dramas."
+    ],
+    [
+     "이 노래___ 좋아요.",
+     "가",
+     [
+      "를",
+      "에",
+      "을"
+     ],
+     "This song is good."
+    ],
+    [
+     "친구___ 만나요.",
+     "를",
+     [
+      "가",
+      "에",
+      "에서"
+     ],
+     "I meet a friend."
+    ]
+   ]
+  },
+  {
+   "id": "g05",
+   "before": "b03",
+   "title": "Polite present: -아요 / -어요 / 해요",
+   "pattern": "V/A-아요 · -어요 · 해요",
+   "why": [
+    "The dictionary form (먹다) is never used in conversation. Remove 다 and add 아요/어요: this is the polite style you'll use 90% of the time.",
+    "The rule follows vowel harmony: bright vowels (ㅏ, ㅗ) take 아요; all other vowels take 어요."
+   ],
+   "form": [
+    [
+     "Last vowel ㅏ or ㅗ",
+     "아요 → 살다 → 살아요"
+    ],
+    [
+     "Any other vowel",
+     "어요 → 먹다 → 먹어요"
+    ],
+    [
+     "하다 verbs",
+     "해요 → 공부하다 → 공부해요"
+    ],
+    [
+     "Vowels merge",
+     "가다 → 가요 · 오다 → 와요 · 보다 → 봐요 · 마시다 → 마셔요 · 주다 → 줘요"
+    ]
+   ],
+   "ex": [
+    [
+     "저는 매일 커피를 마셔요.",
+     "I drink coffee every day."
+    ],
+    [
+     "친구가 집에 와요.",
+     "My friend comes to my house."
+    ],
+    [
+     "동생은 학교에 가요.",
+     "My sibling goes to school."
+    ],
+    [
+     "저는 상파울루에 살아요.",
+     "I live in São Paulo."
+    ],
+    [
+     "지금 뭐 해요?",
+     "What are you doing now?"
+    ],
+    [
+     "같이 가요!",
+     "Let's go together!"
+    ]
+   ],
+   "no": [
+    "The same form works for statements, questions (rising tone) and suggestions (같이 가요 = let's go).",
+    "In very formal situations (presentations, news) Koreans use -습니다 instead."
+   ],
+   "err": [
+    "먹아요 ✗ (wrong vowel) → 먹어요.",
+    "하요 ✗ → 해요.",
+    "가아요 ✗ → 가요 (same vowels merge)."
+   ],
+   "vs": [
+    "-아요/어요 = polite daily speech. -습니다 = formal. -아/어 = casual with friends."
+   ],
+   "q": [
+    [
+     "저는 커피를 ___. (마시다)",
+     "마셔요",
+     [
+      "마시요",
+      "마사요",
+      "마셔다"
+     ],
+     "I drink coffee."
+    ],
+    [
+     "지금 뭐 ___? (하다)",
+     "해요",
+     [
+      "하요",
+      "하어요",
+      "했다"
+     ],
+     "What are you doing now?"
+    ],
+    [
+     "친구가 ___. (오다)",
+     "와요",
+     [
+      "오어요",
+      "오요",
+      "와다"
+     ],
+     "My friend is coming."
+    ],
+    [
+     "밥을 ___. (먹다)",
+     "먹어요",
+     [
+      "먹아요",
+      "먹요",
+      "먹해요"
+     ],
+     "I eat."
+    ],
+    [
+     "저는 서울에 ___. (살다)",
+     "살아요",
+     [
+      "살어요",
+      "사요",
+      "살해요"
+     ],
+     "I live in Seoul."
+    ],
+    [
+     "학교에 ___. (가다)",
+     "가요",
+     [
+      "가아요",
+      "가어요",
+      "갔다"
+     ],
+     "I go to school."
+    ]
+   ]
+  },
+  {
+   "id": "g06",
+   "before": "b04",
+   "title": "Places & time: 에 / 에서",
+   "pattern": "N에 · N에서",
+   "why": [
+    "에 points to a spot: where you go, where something is, or when (at 3 o'clock).",
+    "에서 marks the stage where an action happens, or the starting point (from)."
+   ],
+   "form": [
+    [
+     "Destination",
+     "N에 가다/오다 → 학교에 가요"
+    ],
+    [
+     "Location of existence",
+     "N에 있다 → 집에 있어요"
+    ],
+    [
+     "Time",
+     "N에 → 3시에, 월요일에"
+    ],
+    [
+     "Place of an action",
+     "N에서 + verb → 카페에서 공부해요"
+    ],
+    [
+     "From",
+     "N에서 → 브라질에서 왔어요"
+    ]
+   ],
+   "ex": [
+    [
+     "학교에 가요.",
+     "I go to school."
+    ],
+    [
+     "집에 있어요.",
+     "I'm at home."
+    ],
+    [
+     "7시에 일어나요.",
+     "I get up at 7."
+    ],
+    [
+     "도서관에서 공부해요.",
+     "I study at the library."
+    ],
+    [
+     "회사에서 일해요.",
+     "I work at a company."
+    ],
+    [
+     "브라질에서 왔어요.",
+     "I'm from Brazil."
+    ]
+   ],
+   "no": [
+    "No 에 after 오늘, 어제, 내일, 지금: 오늘 가요.",
+    "있다 always takes 에: 집에 있어요 (never 집에서 있어요)."
+   ],
+   "err": [
+    "카페에 공부해요 ✗ → 카페에서 (an action happens there).",
+    "오늘에 ✗ → 오늘."
+   ],
+   "vs": [
+    "에 = a point (to / at / when). 에서 = the stage of an action, or \"from\"."
+   ],
+   "q": [
+    [
+     "학교___ 가요.",
+     "에",
+     [
+      "에서",
+      "를",
+      "이"
+     ],
+     "I go to school."
+    ],
+    [
+     "도서관___ 공부해요.",
+     "에서",
+     [
+      "에",
+      "를",
+      "가"
+     ],
+     "I study at the library."
+    ],
+    [
+     "7시___ 일어나요.",
+     "에",
+     [
+      "에서",
+      "를",
+      "이"
+     ],
+     "I get up at 7."
+    ],
+    [
+     "집___ 있어요.",
+     "에",
+     [
+      "에서",
+      "을",
+      "가"
+     ],
+     "I'm at home."
+    ],
+    [
+     "브라질___ 왔어요.",
+     "에서",
+     [
+      "에",
+      "을",
+      "이"
+     ],
+     "I came from Brazil."
+    ],
+    [
+     "카페___ 친구를 만나요.",
+     "에서",
+     [
+      "에",
+      "를",
+      "이"
+     ],
+     "I meet my friend at a café."
+    ]
+   ]
+  },
+  {
+   "id": "g07",
+   "before": "b05",
+   "title": "Negation: 안 / 못",
+   "pattern": "안 V · 못 V",
+   "why": [
+    "안 = not / don't: a choice or a simple fact.",
+    "못 = can't: you want to, but you're unable."
+   ],
+   "form": [
+    [
+     "Short negation",
+     "안 + verb → 안 가요"
+    ],
+    [
+     "하다 verbs",
+     "N 안 해요 → 공부 안 해요"
+    ],
+    [
+     "Can't",
+     "못 + verb → 못 가요"
+    ],
+    [
+     "Long form (more written)",
+     "-지 않아요 / -지 못해요"
+    ]
+   ],
+   "ex": [
+    [
+     "저는 술을 안 마셔요.",
+     "I don't drink alcohol."
+    ],
+    [
+     "오늘은 학교에 안 가요.",
+     "I'm not going to school today."
+    ],
+    [
+     "저는 수영을 못 해요.",
+     "I can't swim."
+    ],
+    [
+     "매운 음식을 못 먹어요.",
+     "I can't eat spicy food."
+    ],
+    [
+     "오늘은 공부 안 해요.",
+     "I'm not studying today."
+    ],
+    [
+     "이 영화는 안 무서워요.",
+     "This movie isn't scary."
+    ]
+   ],
+   "no": [
+    "Not with 이에요: use 아니에요.",
+    "Not with 있다: use 없다 (시간이 없어요).",
+    "Not with 알다: use 모르다 (몰라요)."
+   ],
+   "err": [
+    "안 공부해요 ✗ → 공부 안 해요 (안 goes right before 해요).",
+    "못 with adjectives ✗ (못 예뻐요)."
+   ],
+   "vs": [
+    "안 가요 = I'm not going (I decided). 못 가요 = I can't go (something prevents me)."
+   ],
+   "q": [
+    [
+     "저는 술을 ___ 마셔요. (I don't)",
+     "안",
+     [
+      "못",
+      "아니",
+      "없"
+     ],
+     "I don't drink alcohol."
+    ],
+    [
+     "저는 수영을 ___ 해요. (I can't)",
+     "못",
+     [
+      "안",
+      "없",
+      "아니"
+     ],
+     "I can't swim."
+    ],
+    [
+     "오늘은 ___. (not studying)",
+     "공부 안 해요",
+     [
+      "안 공부해요",
+      "공부 아니에요",
+      "공부 없어요"
+     ],
+     "I'm not studying today."
+    ],
+    [
+     "시간이 ___.",
+     "없어요",
+     [
+      "안 있어요",
+      "못 있어요",
+      "아니에요"
+     ],
+     "I don't have time."
+    ],
+    [
+     "그 사람을 ___.",
+     "몰라요",
+     [
+      "안 알아요",
+      "못 알아요",
+      "없어요"
+     ],
+     "I don't know that person."
+    ]
+   ]
+  },
+  {
+   "id": "g08",
+   "before": "b06",
+   "title": "Past tense: -았어요 / -었어요",
+   "pattern": "V/A-았/었어요 · 했어요",
+   "why": [
+    "Same vowel rule as the present: 아요 → 았어요, 어요 → 었어요, 해요 → 했어요. If you know the present, you know the past."
+   ],
+   "form": [
+    [
+     "ㅏ / ㅗ",
+     "살다 → 살았어요"
+    ],
+    [
+     "Other vowels",
+     "먹다 → 먹었어요"
+    ],
+    [
+     "하다",
+     "공부하다 → 공부했어요"
+    ],
+    [
+     "Contractions",
+     "가다 → 갔어요 · 오다 → 왔어요 · 보다 → 봤어요 · 마시다 → 마셨어요"
+    ],
+    [
+     "Nouns",
+     "학생이었어요 · 의사였어요"
+    ]
+   ],
+   "ex": [
+    [
+     "어제 영화를 봤어요.",
+     "I watched a movie yesterday."
+    ],
+    [
+     "아침에 커피를 마셨어요.",
+     "I drank coffee in the morning."
+    ],
+    [
+     "주말에 친구를 만났어요.",
+     "I met a friend on the weekend."
+    ],
+    [
+     "숙제를 했어요.",
+     "I did my homework."
+    ],
+    [
+     "한국에 갔어요?",
+     "Did you go to Korea?"
+    ],
+    [
+     "밥 먹었어요?",
+     "Did you eat?"
+    ]
+   ],
+   "no": [
+    "Don't mix a past time word with the present: 어제 가요 ✗ → 어제 갔어요."
+   ],
+   "err": [
+    "먹았어요 ✗ → 먹었어요.",
+    "하었어요 ✗ → 했어요.",
+    "가았어요 ✗ → 갔어요."
+   ],
+   "vs": [
+    "Present 봐요 / past 봤어요 / future 볼 거예요 (lesson 11)."
+   ],
+   "q": [
+    [
+     "어제 영화를 ___. (보다)",
+     "봤어요",
+     [
+      "봐요",
+      "볼 거예요",
+      "봤다요"
+     ],
+     "I watched a movie yesterday."
+    ],
+    [
+     "숙제를 ___. (하다)",
+     "했어요",
+     [
+      "하었어요",
+      "해요",
+      "핬어요"
+     ],
+     "I did my homework."
+    ],
+    [
+     "밥 ___? (먹다)",
+     "먹었어요",
+     [
+      "먹았어요",
+      "먹어요",
+      "먹했어요"
+     ],
+     "Did you eat?"
+    ],
+    [
+     "친구가 집에 ___. (오다)",
+     "왔어요",
+     [
+      "오었어요",
+      "와요",
+      "왔다"
+     ],
+     "My friend came to my house."
+    ],
+    [
+     "어제 학교에 ___. (가다)",
+     "갔어요",
+     [
+      "가았어요",
+      "가요",
+      "갔다요"
+     ],
+     "I went to school yesterday."
+    ],
+    [
+     "저는 학생___. (I was)",
+     "이었어요",
+     [
+      "였어요",
+      "이에요",
+      "있었어요"
+     ],
+     "I was a student."
+    ]
+   ]
+  },
+  {
+   "id": "g09",
+   "before": "b07",
+   "title": "Requests: -(으)세요 / -아·어 주세요",
+   "pattern": "V-(으)세요 · V-아/어 주세요 · N 주세요",
+   "why": [
+    "-(으)세요 = polite \"please do\". It also shows respect to the person doing it.",
+    "-아/어 주세요 = \"please do it for me\": you're asking a favor."
+   ],
+   "form": [
+    [
+     "Vowel stem",
+     "세요 → 가세요, 보세요"
+    ],
+    [
+     "Consonant stem",
+     "으세요 → 앉으세요, 읽으세요"
+    ],
+    [
+     "Asking for a thing",
+     "N 주세요 → 물 주세요"
+    ],
+    [
+     "Asking a favor",
+     "V-아/어 주세요 → 말해 주세요, 도와주세요"
+    ]
+   ],
+   "ex": [
+    [
+     "여기 앉으세요.",
+     "Please sit here."
+    ],
+    [
+     "천천히 말해 주세요.",
+     "Please speak slowly."
+    ],
+    [
+     "물 좀 주세요.",
+     "Water, please."
+    ],
+    [
+     "이거 보세요.",
+     "Look at this."
+    ],
+    [
+     "다시 한번 말해 주세요.",
+     "Please say it one more time."
+    ],
+    [
+     "안녕히 가세요.",
+     "Goodbye (to someone leaving)."
+    ]
+   ],
+   "no": [
+    "To elders, some verbs change: 먹다 → 드세요, 자다 → 주무세요.",
+    "Don't say 주세요 when the action isn't for you."
+   ],
+   "err": [
+    "앉세요 ✗ → 앉으세요.",
+    "안녕히 가세요 vs 안녕히 계세요: 가세요 to the person LEAVING, 계세요 to the person STAYING."
+   ],
+   "vs": [
+    "가세요 = please go (you, respectfully). 가 주세요 = please go (for me), e.g. to a taxi driver: 여기로 가 주세요."
+   ],
+   "q": [
+    [
+     "여기 ___. (앉다)",
+     "앉으세요",
+     [
+      "앉세요",
+      "앉아요세요",
+      "앉으요"
+     ],
+     "Please sit here."
+    ],
+    [
+     "천천히 ___. (말하다, for me)",
+     "말해 주세요",
+     [
+      "말하세요 주세요",
+      "말해 줘세요",
+      "말 주세요"
+     ],
+     "Please speak slowly."
+    ],
+    [
+     "물 좀 ___.",
+     "주세요",
+     [
+      "줘세요",
+      "주으세요",
+      "주요"
+     ],
+     "Water, please."
+    ],
+    [
+     "이 책을 ___. (읽다)",
+     "읽으세요",
+     [
+      "읽세요",
+      "읽어세요",
+      "읽요"
+     ],
+     "Please read this book."
+    ],
+    [
+     "안녕히 ___. (to someone leaving)",
+     "가세요",
+     [
+      "계세요",
+      "가요",
+      "와요"
+     ],
+     "Goodbye."
+    ],
+    [
+     "안녕히 ___. (to someone staying)",
+     "계세요",
+     [
+      "가세요",
+      "오세요",
+      "있어세요"
+     ],
+     "Goodbye."
+    ]
+   ]
+  },
+  {
+   "id": "g10",
+   "before": "b08",
+   "title": "Want to: -고 싶다",
+   "pattern": "V-고 싶어요",
+   "why": [
+    "Stem + 고 싶어요 = \"I want to…\". One of the most useful patterns for real conversation."
+   ],
+   "form": [
+    [
+     "Any verb stem",
+     "가다 → 가고 싶어요 · 먹다 → 먹고 싶어요"
+    ],
+    [
+     "Someone else wants",
+     "-고 싶어해요 → 민수는 가고 싶어해요"
+    ]
+   ],
+   "ex": [
+    [
+     "한국에 가고 싶어요.",
+     "I want to go to Korea."
+    ],
+    [
+     "뭐 먹고 싶어요?",
+     "What do you want to eat?"
+    ],
+    [
+     "좀 쉬고 싶어요.",
+     "I want to rest a bit."
+    ],
+    [
+     "그 드라마를 보고 싶어요.",
+     "I want to watch that drama."
+    ],
+    [
+     "민수는 커피를 마시고 싶어해요.",
+     "Minsu wants to drink coffee."
+    ],
+    [
+     "한국어를 잘하고 싶어요.",
+     "I want to be good at Korean."
+    ]
+   ],
+   "no": [
+    "Only with verbs. \"I want coffee\" → 커피 마시고 싶어요, or simply 커피 주세요.",
+    "When stating what another person wants, use 싶어해요."
+   ],
+   "err": [
+    "가 싶어요 ✗ → 가고 싶어요.",
+    "싶다요 ✗ → 싶어요."
+   ],
+   "vs": [
+    "-고 싶어요 = want to. -(으)ㄹ 거예요 = will (lesson 11)."
+   ],
+   "q": [
+    [
+     "한국에 ___. (I want to go)",
+     "가고 싶어요",
+     [
+      "가 싶어요",
+      "가고 싶어해요",
+      "가고 싶요"
+     ],
+     "I want to go to Korea."
+    ],
+    [
+     "뭐 ___? (먹다)",
+     "먹고 싶어요",
+     [
+      "먹 싶어요",
+      "먹어 싶어요",
+      "먹고 싶다요"
+     ],
+     "What do you want to eat?"
+    ],
+    [
+     "민수는 커피를 ___. (마시다)",
+     "마시고 싶어해요",
+     [
+      "마셔 싶어요",
+      "마시 싶어해요",
+      "마시고 싶다"
+     ],
+     "Minsu wants to drink coffee."
+    ],
+    [
+     "좀 ___. (쉬다)",
+     "쉬고 싶어요",
+     [
+      "쉬어 싶어요",
+      "쉬 싶어요",
+      "쉬고 싶다"
+     ],
+     "I want to rest a bit."
+    ]
+   ]
+  },
+  {
+   "id": "g11",
+   "before": "b09",
+   "title": "Future: -(으)ㄹ 거예요",
+   "pattern": "V-(으)ㄹ 거예요",
+   "why": [
+    "-(으)ㄹ 거예요 = \"will / going to\". It also means \"probably\" when guessing: 비가 올 거예요 (it'll probably rain)."
+   ],
+   "form": [
+    [
+     "Vowel stem",
+     "ㄹ 거예요 → 갈 거예요"
+    ],
+    [
+     "Consonant stem",
+     "을 거예요 → 먹을 거예요"
+    ],
+    [
+     "ㄹ stem",
+     "살다 → 살 거예요 (no extra 을)"
+    ]
+   ],
+   "ex": [
+    [
+     "내일 친구를 만날 거예요.",
+     "I'm going to meet a friend tomorrow."
+    ],
+    [
+     "주말에 뭐 할 거예요?",
+     "What are you going to do this weekend?"
+    ],
+    [
+     "저녁에 요리할 거예요.",
+     "I'll cook in the evening."
+    ],
+    [
+     "내년에 한국에 갈 거예요.",
+     "I'll go to Korea next year."
+    ],
+    [
+     "내일은 비가 올 거예요.",
+     "It'll probably rain tomorrow."
+    ],
+    [
+     "이 영화는 재미있을 거예요.",
+     "This movie will probably be fun."
+    ]
+   ],
+   "no": [
+    "A promise to the listener (\"I'll do it for you\") uses -(으)ㄹ게요 (Level 2).",
+    "With a time word, the present also works for plans: 내일 가요."
+   ],
+   "err": [
+    "먹ㄹ 거예요 ✗ → 먹을 거예요.",
+    "거에요 ✗ (spelling) → 거예요.",
+    "살을 거예요 ✗ → 살 거예요."
+   ],
+   "vs": [
+    "Plans: 갈 거예요 (will go) vs 가고 싶어요 (want to go)."
+   ],
+   "q": [
+    [
+     "내일 친구를 ___. (만나다)",
+     "만날 거예요",
+     [
+      "만나을 거예요",
+      "만날 거에요",
+      "만났 거예요"
+     ],
+     "I'll meet a friend tomorrow."
+    ],
+    [
+     "저녁에 뭐 ___? (먹다)",
+     "먹을 거예요",
+     [
+      "먹ㄹ 거예요",
+      "먹 거예요",
+      "먹을 거이에요"
+     ],
+     "What will you eat for dinner?"
+    ],
+    [
+     "주말에 ___. (쉬다)",
+     "쉴 거예요",
+     [
+      "쉬을 거예요",
+      "쉬 거예요",
+      "쉴을 거예요"
+     ],
+     "I'll rest on the weekend."
+    ],
+    [
+     "서울에서 ___. (살다)",
+     "살 거예요",
+     [
+      "살을 거예요",
+      "사을 거예요",
+      "살ㄹ 거예요"
+     ],
+     "I'll live in Seoul."
+    ],
+    [
+     "내일은 비가 ___.",
+     "올 거예요",
+     [
+      "오을 거예요",
+      "와 거예요",
+      "오 거예요"
+     ],
+     "It'll probably rain tomorrow."
+    ]
+   ]
+  },
+  {
+   "id": "g12",
+   "before": "b10",
+   "title": "And: -고 · 하고 · 와/과",
+   "pattern": "V-고 · N하고 N · N와/과 N",
+   "why": [
+    "Korean uses different \"and\"s: one for verbs/adjectives (-고) and others for nouns (하고, 와/과, 이랑)."
+   ],
+   "form": [
+    [
+     "Verbs & adjectives",
+     "stem + 고 → 먹고, 크고"
+    ],
+    [
+     "Nouns (spoken)",
+     "N하고 N → 엄마하고 아빠"
+    ],
+    [
+     "Nouns (written)",
+     "와 after a vowel, 과 after a consonant → 커피와 빵, 빵과 우유"
+    ],
+    [
+     "Nouns (casual)",
+     "N(이)랑 → 너랑 나"
+    ]
+   ],
+   "ex": [
+    [
+     "밥을 먹고 커피를 마셔요.",
+     "I eat and then drink coffee."
+    ],
+    [
+     "이 집은 크고 좋아요.",
+     "This house is big and nice."
+    ],
+    [
+     "엄마하고 아빠는 회사원이에요.",
+     "Mom and Dad are office workers."
+    ],
+    [
+     "빵과 우유를 샀어요.",
+     "I bought bread and milk."
+    ],
+    [
+     "친구하고 영화를 봤어요.",
+     "I watched a movie with a friend."
+    ],
+    [
+     "저는 키가 크고 동생은 작아요.",
+     "I'm tall and my sibling is short."
+    ]
+   ],
+   "no": [
+    "그리고 joins two separate sentences; -고 joins clauses inside one sentence.",
+    "와/과 and 하고 never join verbs."
+   ],
+   "err": [
+    "먹어고 ✗ → 먹고.",
+    "빵와 ✗ → 빵과."
+   ],
+   "vs": [
+    "하고 / 와·과 / (이)랑 all mean \"and / with\": the difference is how formal you sound."
+   ],
+   "q": [
+    [
+     "밥을 ___ 커피를 마셔요. (먹다)",
+     "먹고",
+     [
+      "먹어고",
+      "먹하고",
+      "먹와"
+     ],
+     "I eat and then drink coffee."
+    ],
+    [
+     "빵___ 우유를 샀어요.",
+     "과",
+     [
+      "와",
+      "고",
+      "를"
+     ],
+     "I bought bread and milk."
+    ],
+    [
+     "커피___ 케이크를 주세요.",
+     "와",
+     [
+      "과",
+      "고",
+      "을"
+     ],
+     "Coffee and cake, please."
+    ],
+    [
+     "이 집은 ___ 좋아요. (크다)",
+     "크고",
+     [
+      "커고",
+      "크와",
+      "큰고"
+     ],
+     "This house is big and nice."
+    ],
+    [
+     "친구___ 영화를 봤어요. (with a friend)",
+     "하고",
+     [
+      "하고서",
+      "고",
+      "를"
+     ],
+     "I watched a movie with a friend."
+    ]
+   ]
+  },
+  {
+   "id": "g17",
+   "before": "b10",
+   "title": "Possession: 의 · 제 · 내 · 우리",
+   "pattern": "N의 N · 제 / 내 / 우리",
+   "why": [
+    "의 = 's (of). In speech it's usually dropped (친구 집 = friend's house), and with pronouns it contracts."
+   ],
+   "form": [
+    [
+     "Noun + noun",
+     "N의 N → 선생님의 책 (spoken: 선생님 책)"
+    ],
+    [
+     "My (polite)",
+     "저의 → 제"
+    ],
+    [
+     "My (casual)",
+     "나의 → 내"
+    ],
+    [
+     "Your (casual)",
+     "너의 → 네 (spoken [니])"
+    ],
+    [
+     "Family, home, country",
+     "우리 → 우리 엄마, 우리 집"
+    ]
+   ],
+   "ex": [
+    [
+     "제 이름은 민수예요.",
+     "My name is Minsu."
+    ],
+    [
+     "이건 제 가방이에요.",
+     "This is my bag."
+    ],
+    [
+     "친구 집에 가요.",
+     "I'm going to my friend's house."
+    ],
+    [
+     "내 동생은 학생이야.",
+     "My little sibling is a student. (casual)"
+    ],
+    [
+     "선생님의 책이에요.",
+     "It's the teacher's book."
+    ],
+    [
+     "우리 엄마는 요리사예요.",
+     "My mom is a chef."
+    ]
+   ],
+   "no": [
+    "Koreans say 우리 엄마 / 우리 집 (\"our\") even when it's only yours. 제 엄마 sounds odd."
+   ],
+   "err": [
+    "저의 in speech sounds stiff → 제.",
+    "Reading 의 as \"ui\" here. As a possessive it sounds like [에]."
+   ],
+   "vs": [
+    "제 (humble, polite) vs 내 (casual) vs 우리 (shared things: family, home, country)."
+   ],
+   "q": [
+    [
+     "___ 이름은 민수예요. (My, polite)",
+     "제",
+     [
+      "저",
+      "저는",
+      "내가"
+     ],
+     "My name is Minsu."
+    ],
+    [
+     "이건 ___ 가방이야. (my, casual)",
+     "내",
+     [
+      "나",
+      "나는",
+      "제가"
+     ],
+     "This is my bag."
+    ],
+    [
+     "___ 엄마는 요리사예요. (natural \"my mom\")",
+     "우리",
+     [
+      "우리를",
+      "저는",
+      "나를"
+     ],
+     "My mom is a chef."
+    ],
+    [
+     "선생님___ 책이에요.",
+     "의",
+     [
+      "에",
+      "을",
+      "이에요"
+     ],
+     "It's the teacher's book."
+    ]
+   ]
+  },
+  {
+   "id": "g13",
+   "before": "b11",
+   "title": "Also & only: 도 / 만",
+   "pattern": "N도 · N만",
+   "why": [
+    "도 = also / too. 만 = only. Both stick right onto the noun."
+   ],
+   "form": [
+    [
+     "도 replaces 은/는, 이/가, 을/를",
+     "저도, 커피도"
+    ],
+    [
+     "With 에 / 에서, add it after",
+     "학교에도, 집에서만"
+    ],
+    [
+     "만",
+     "N만 → 물만, 오늘만"
+    ]
+   ],
+   "ex": [
+    [
+     "저도 학생이에요.",
+     "I'm a student too."
+    ],
+    [
+     "커피도 마셔요.",
+     "I drink coffee too."
+    ],
+    [
+     "저는 물만 마셔요.",
+     "I only drink water."
+    ],
+    [
+     "오늘만 시간이 있어요.",
+     "I only have time today."
+    ],
+    [
+     "민수도 왔어요.",
+     "Minsu came too."
+    ],
+    [
+     "한국어만 공부해요.",
+     "I only study Korean."
+    ]
+   ],
+   "no": [
+    "Never stack 도 on 이/가 or 을/를: 저가도 ✗, 커피를도 ✗."
+   ],
+   "err": [
+    "저는도 ✗ → 저도.",
+    "에 + 도 order: 학교도에 ✗ → 학교에도."
+   ],
+   "vs": [
+    "도 (also) vs 만 (only)."
+   ],
+   "q": [
+    [
+     "저___ 학생이에요. (too)",
+     "도",
+     [
+      "는도",
+      "가도",
+      "만"
+     ],
+     "I'm a student too."
+    ],
+    [
+     "저는 물___ 마셔요. (only)",
+     "만",
+     [
+      "도",
+      "을도",
+      "은만"
+     ],
+     "I only drink water."
+    ],
+    [
+     "민수___ 왔어요. (too)",
+     "도",
+     [
+      "가도",
+      "만이",
+      "를"
+     ],
+     "Minsu came too."
+    ],
+    [
+     "학교___ 가요. (to school too)",
+     "에도",
+     [
+      "도에",
+      "에만도",
+      "를도"
+     ],
+     "I go to school too."
+    ],
+    [
+     "오늘___ 시간이 있어요. (only)",
+     "만",
+     [
+      "도",
+      "에만도",
+      "은만"
+     ],
+     "I only have time today."
+    ]
+   ]
+  },
+  {
+   "id": "g18",
+   "before": "b11",
+   "title": "Honorific -(으)시-",
+   "pattern": "V-(으)세요 · -(으)셨어요",
+   "why": [
+    "Korean shows respect to the PERSON DOING the action (elders, bosses, customers) by adding -(으)시- to the verb. It's everywhere in dramas."
+   ],
+   "form": [
+    [
+     "Present",
+     "가다 → 가세요 · 읽다 → 읽으세요"
+    ],
+    [
+     "Past",
+     "가셨어요 · 읽으셨어요"
+    ],
+    [
+     "Special verbs",
+     "먹다 → 드시다 · 자다 → 주무시다 · 있다 → 계시다 · 말하다 → 말씀하시다"
+    ],
+    [
+     "Particles",
+     "이/가 → 께서 (formal) · 에게 → 께"
+    ]
+   ],
+   "ex": [
+    [
+     "할머니가 주무세요.",
+     "Grandma is sleeping."
+    ],
+    [
+     "선생님이 오셨어요.",
+     "The teacher has arrived."
+    ],
+    [
+     "아버지는 회사에 다니세요.",
+     "My father works at a company."
+    ],
+    [
+     "사장님 지금 계세요?",
+     "Is the boss in now?"
+    ],
+    [
+     "할아버지께서 말씀하셨어요.",
+     "Grandpa said (so)."
+    ],
+    [
+     "어머니께 선물을 드렸어요.",
+     "I gave my mother a present."
+    ]
+   ],
+   "no": [
+    "NEVER about yourself: 제가 가세요 ✗.",
+    "It honors the subject of the sentence, not just the person you're talking to."
+   ],
+   "err": [
+    "할머니가 먹으세요 ✗ → 드세요.",
+    "계세요 (is somewhere) vs 있으세요 (has something)."
+   ],
+   "vs": [
+    "친구가 와요 (a friend comes) vs 선생님이 오세요 (the teacher comes: respect)."
+   ],
+   "q": [
+    [
+     "할머니가 ___. (sleep)",
+     "주무세요",
+     [
+      "자세요",
+      "자요",
+      "주무셔요세요"
+     ],
+     "Grandma is sleeping."
+    ],
+    [
+     "선생님이 ___. (came)",
+     "오셨어요",
+     [
+      "왔어요셨",
+      "오세요었어요",
+      "와셨어요"
+     ],
+     "The teacher came."
+    ],
+    [
+     "저는 학생___.",
+     "이에요",
+     [
+      "이세요",
+      "이셨어요",
+      "께서"
+     ],
+     "I'm a student."
+    ],
+    [
+     "사장님 지금 ___? (is in)",
+     "계세요",
+     [
+      "있으세요",
+      "있어요세요",
+      "계셔요세요"
+     ],
+     "Is the boss in now?"
+    ],
+    [
+     "어머니___ 선물을 드렸어요.",
+     "께",
+     [
+      "께서",
+      "에게서",
+      "가"
+     ],
+     "I gave my mother a present."
+    ]
+   ]
+  },
+  {
+   "id": "g14",
+   "before": "b12",
+   "title": "This / that: 이·그·저 · 여기·거기·저기",
+   "pattern": "이/그/저 + N · 이거 · 여기",
+   "why": [
+    "Three distances: 이 (near me), 그 (near you, or something already mentioned), 저 (over there, far from both)."
+   ],
+   "form": [
+    [
+     "Before a noun",
+     "이 사람 · 그 영화 · 저 건물"
+    ],
+    [
+     "Thing (spoken)",
+     "이거 · 그거 · 저거 (subject: 이게, topic: 이건)"
+    ],
+    [
+     "Place",
+     "여기 · 거기 · 저기"
+    ]
+   ],
+   "ex": [
+    [
+     "이거 얼마예요?",
+     "How much is this?"
+    ],
+    [
+     "그 사람은 누구예요?",
+     "Who is that person?"
+    ],
+    [
+     "저기가 화장실이에요.",
+     "Over there is the bathroom."
+    ],
+    [
+     "여기 앉으세요.",
+     "Sit here."
+    ],
+    [
+     "이건 제 가방이에요.",
+     "This is my bag."
+    ],
+    [
+     "그 영화 봤어요?",
+     "Did you see that movie?"
+    ]
+   ],
+   "no": [
+    "이/그/저 can't stand alone as \"this one\": use 이거 / 그거 / 저거."
+   ],
+   "err": [
+    "거기 vs 저기: 거기 = near the listener or already mentioned; 저기 = far from both."
+   ],
+   "vs": [
+    "그 also points to things not visible: 그 영화 (that movie we talked about)."
+   ],
+   "q": [
+    [
+     "___ 얼마예요? (this)",
+     "이거",
+     [
+      "이",
+      "여기",
+      "저기"
+     ],
+     "How much is this?"
+    ],
+    [
+     "___ 사람은 누구예요? (over there)",
+     "저",
+     [
+      "저기",
+      "이거",
+      "거기"
+     ],
+     "Who is that person over there?"
+    ],
+    [
+     "화장실은 ___ 있어요. (over there)",
+     "저기에",
+     [
+      "저에",
+      "그거에",
+      "이에"
+     ],
+     "The bathroom is over there."
+    ],
+    [
+     "___ 앉으세요. (here)",
+     "여기",
+     [
+      "이거",
+      "이",
+      "그"
+     ],
+     "Sit here."
+    ],
+    [
+     "___ 제 가방이에요. (This is)",
+     "이건",
+     [
+      "이는",
+      "여긴",
+      "이가"
+     ],
+     "This is my bag."
+    ]
+   ]
+  },
+  {
+   "id": "g15",
+   "before": "b13",
+   "title": "Numbers 1: Sino-Korean (일, 이, 삼)",
+   "pattern": "일 이 삼 사 오 육 칠 팔 구 십 · 백 천 만",
+   "why": [
+    "Korean has two number systems. Sino-Korean numbers (from Chinese) are used for money, dates, minutes, phone numbers and floors."
+   ],
+   "form": [
+    [
+     "1–10",
+     "일 이 삼 사 오 육 칠 팔 구 십"
+    ],
+    [
+     "Bigger",
+     "십오 (15) · 이십 (20) · 백 (100) · 천 (1,000) · 만 (10,000)"
+    ],
+    [
+     "Months",
+     "일월 … 유월 (June) … 시월 (October) … 십이월"
+    ]
+   ],
+   "ex": [
+    [
+     "이거 만 원이에요.",
+     "This is 10,000 won."
+    ],
+    [
+     "오늘은 오월 삼일이에요.",
+     "Today is May 3rd."
+    ],
+    [
+     "십 분만 기다려 주세요.",
+     "Please wait just 10 minutes."
+    ],
+    [
+     "삼 층에 있어요.",
+     "It's on the 3rd floor."
+    ],
+    [
+     "제 전화번호는 공일공이에요.",
+     "My phone number starts with 010."
+    ],
+    [
+     "이만 오천 원이에요.",
+     "It's 25,000 won."
+    ]
+   ],
+   "no": [
+    "Not for hours (한 시), counting things, or age: those use native numbers (next lesson)."
+   ],
+   "err": [
+    "육월 ✗ → 유월 (June). 십월 ✗ → 시월 (October).",
+    "10,000 is 만, not 십천: Korean groups by 4 digits."
+   ],
+   "vs": [
+    "삼 분 (3 minutes, Sino) vs 세 시 (3 o'clock, native)."
+   ],
+   "q": [
+    [
+     "10,000 won = ___ 원",
+     "만",
+     [
+      "십천",
+      "열천",
+      "백백"
+     ],
+     "10,000 won"
+    ],
+    [
+     "June = ___",
+     "유월",
+     [
+      "육월",
+      "여섯월",
+      "육 월요일"
+     ],
+     "June"
+    ],
+    [
+     "30 minutes = ___ 분",
+     "삼십",
+     [
+      "서른",
+      "삼",
+      "셋"
+     ],
+     "30 minutes"
+    ],
+    [
+     "3rd floor = ___ 층",
+     "삼",
+     [
+      "세",
+      "셋",
+      "석"
+     ],
+     "3rd floor"
+    ],
+    [
+     "15 = ___",
+     "십오",
+     [
+      "오십",
+      "일오",
+      "열다섯"
+     ],
+     "fifteen (Sino-Korean)"
+    ]
+   ]
+  },
+  {
+   "id": "g26",
+   "before": "b14",
+   "title": "Describing nouns: adjective + (으)ㄴ",
+   "pattern": "A-(으)ㄴ + N · 있다/없다 → -는 N",
+   "why": [
+    "To put an adjective BEFORE a noun (a big house), Korean changes its ending to -(으)ㄴ. That's why colors look like 빨간 and 하얀."
+   ],
+   "form": [
+    [
+     "Vowel stem",
+     "ㄴ → 크다 → 큰 집, 예쁘다 → 예쁜 꽃"
+    ],
+    [
+     "Consonant stem",
+     "은 → 작다 → 작은 방, 좋다 → 좋은 사람"
+    ],
+    [
+     "있다 / 없다",
+     "는 → 맛있는 음식, 재미없는 영화"
+    ],
+    [
+     "ㅂ adjectives",
+     "맵다 → 매운 · 춥다 → 추운"
+    ]
+   ],
+   "ex": [
+    [
+     "큰 가방을 샀어요.",
+     "I bought a big bag."
+    ],
+    [
+     "좋은 사람이에요.",
+     "He's a good person."
+    ],
+    [
+     "맛있는 음식을 먹었어요.",
+     "I ate delicious food."
+    ],
+    [
+     "재미있는 드라마를 추천해 주세요.",
+     "Please recommend a fun drama."
+    ],
+    [
+     "예쁜 꽃이 많아요.",
+     "There are many pretty flowers."
+    ],
+    [
+     "매운 음식을 좋아해요.",
+     "I like spicy food."
+    ]
+   ],
+   "no": [
+    "Verbs before nouns use -는 (먹는 사람 = a person who eats): Level 2."
+   ],
+   "err": [
+    "맛있은 ✗ → 맛있는.",
+    "맵은 ✗ → 매운."
+   ],
+   "vs": [
+    "집이 커요 (the house is big: a sentence) vs 큰 집 (a big house: a phrase)."
+   ],
+   "q": [
+    [
+     "___ 집 (크다)",
+     "큰",
+     [
+      "크은",
+      "커",
+      "크는"
+     ],
+     "a big house"
+    ],
+    [
+     "___ 사람 (좋다)",
+     "좋은",
+     [
+      "좋는",
+      "좋",
+      "조은"
+     ],
+     "a good person"
+    ],
+    [
+     "___ 음식 (맛있다)",
+     "맛있는",
+     [
+      "맛있은",
+      "맛있",
+      "맛있어"
+     ],
+     "delicious food"
+    ],
+    [
+     "___ 음식 (맵다)",
+     "매운",
+     [
+      "맵은",
+      "매워",
+      "맵는"
+     ],
+     "spicy food"
+    ],
+    [
+     "___ 방 (작다)",
+     "작은",
+     [
+      "작는",
+      "작",
+      "자근"
+     ],
+     "a small room"
+    ]
+   ]
+  },
+  {
+   "id": "g19",
+   "before": "b15",
+   "title": "Can / can't: -(으)ㄹ 수 있다 / 없다",
+   "pattern": "V-(으)ㄹ 수 있어요 / 없어요",
+   "why": [
+    "Literally \"there is / isn't a way to do it\". It covers ability and possibility."
+   ],
+   "form": [
+    [
+     "Vowel stem",
+     "ㄹ 수 있어요 → 갈 수 있어요"
+    ],
+    [
+     "Consonant stem",
+     "을 수 있어요 → 먹을 수 있어요"
+    ],
+    [
+     "Can't",
+     "-(으)ㄹ 수 없어요"
+    ]
+   ],
+   "ex": [
+    [
+     "한국어를 읽을 수 있어요.",
+     "I can read Korean."
+    ],
+    [
+     "내일 올 수 있어요?",
+     "Can you come tomorrow?"
+    ],
+    [
+     "매운 음식을 먹을 수 있어요?",
+     "Can you eat spicy food?"
+    ],
+    [
+     "지금은 갈 수 없어요.",
+     "I can't go now."
+    ],
+    [
+     "여기서 사진을 찍을 수 없어요.",
+     "You can't take pictures here."
+    ],
+    [
+     "수영할 수 있어요?",
+     "Can you swim?"
+    ]
+   ],
+   "no": [
+    "For skills, 잘하다 / 못하다 is also very common: 수영 못해요."
+   ],
+   "err": [
+    "읽ㄹ 수 ✗ → 읽을 수.",
+    "수 안 있어요 ✗ → 수 없어요."
+   ],
+   "vs": [
+    "못 가요 (short, spoken) ≈ 갈 수 없어요 (a bit more formal / clear)."
+   ],
+   "q": [
+    [
+     "한국어를 ___. (읽다)",
+     "읽을 수 있어요",
+     [
+      "읽ㄹ 수 있어요",
+      "읽는 수 있어요",
+      "읽을 수 해요"
+     ],
+     "I can read Korean."
+    ],
+    [
+     "내일 ___? (오다)",
+     "올 수 있어요",
+     [
+      "오을 수 있어요",
+      "와 수 있어요",
+      "올 수 해요"
+     ],
+     "Can you come tomorrow?"
+    ],
+    [
+     "지금은 ___. (can't go)",
+     "갈 수 없어요",
+     [
+      "갈 수 안 있어요",
+      "가을 수 없어요",
+      "못 수 있어요"
+     ],
+     "I can't go now."
+    ],
+    [
+     "매운 음식을 ___?",
+     "먹을 수 있어요",
+     [
+      "먹ㄹ 수 있어요",
+      "먹는 수 있어요",
+      "먹을 수 돼요"
+     ],
+     "Can you eat spicy food?"
+    ]
+   ]
+  },
+  {
+   "id": "g20",
+   "before": "b16",
+   "title": "Must: -아/어야 하다",
+   "pattern": "V-아/어야 해요 / 돼요",
+   "why": [
+    "Stem + 아/어 (same vowel rule) + 야 해요 = \"I have to\". 야 돼요 means the same and is very common in speech."
+   ],
+   "form": [
+    [
+     "ㅏ / ㅗ",
+     "가다 → 가야 해요"
+    ],
+    [
+     "Other vowels",
+     "먹다 → 먹어야 해요"
+    ],
+    [
+     "하다",
+     "하다 → 해야 해요"
+    ]
+   ],
+   "ex": [
+    [
+     "내일 일찍 일어나야 해요.",
+     "I have to get up early tomorrow."
+    ],
+    [
+     "숙제를 해야 해요.",
+     "I have to do homework."
+    ],
+    [
+     "약을 먹어야 해요.",
+     "I have to take medicine."
+    ],
+    [
+     "지금 가야 돼요.",
+     "I have to go now."
+    ],
+    [
+     "한국어를 매일 연습해야 해요.",
+     "I have to practice Korean every day."
+    ],
+    [
+     "돈을 내야 해요.",
+     "You have to pay."
+    ]
+   ],
+   "no": [
+    "\"Don't have to\" is a different pattern (-지 않아도 돼요): Level 2."
+   ],
+   "err": [
+    "가아야 ✗ → 가야.",
+    "하야 해요 ✗ → 해야 해요.",
+    "되요 ✗ (spelling) → 돼요."
+   ],
+   "vs": [
+    "해야 해요 (must) vs 하고 싶어요 (want to)."
+   ],
+   "q": [
+    [
+     "내일 일찍 ___. (일어나다)",
+     "일어나야 해요",
+     [
+      "일어나어야 해요",
+      "일어나야 하요",
+      "일어나고 해요"
+     ],
+     "I have to get up early tomorrow."
+    ],
+    [
+     "숙제를 ___. (하다)",
+     "해야 해요",
+     [
+      "하야 해요",
+      "하어야 해요",
+      "해야 하요"
+     ],
+     "I have to do homework."
+    ],
+    [
+     "약을 ___. (먹다)",
+     "먹어야 해요",
+     [
+      "먹아야 해요",
+      "먹야 해요",
+      "먹어야 있어요"
+     ],
+     "I have to take medicine."
+    ],
+    [
+     "지금 ___. (가다)",
+     "가야 돼요",
+     [
+      "가아야 돼요",
+      "가어야 돼요",
+      "가야 되요"
+     ],
+     "I have to go now."
+    ]
+   ]
+  },
+  {
+   "id": "g21",
+   "before": "b17",
+   "title": "Shall we? Let's: -(으)ㄹ까요?",
+   "pattern": "V-(으)ㄹ까요?",
+   "why": [
+    "-(으)ㄹ까요? suggests or offers: \"Shall we…?\" / \"Shall I…?\". Answer with 네, 좋아요! or 같이 -아요 (let's)."
+   ],
+   "form": [
+    [
+     "Vowel stem",
+     "ㄹ까요 → 갈까요?"
+    ],
+    [
+     "Consonant stem",
+     "을까요 → 먹을까요?"
+    ],
+    [
+     "ㄹ stem",
+     "열다 → 열까요?"
+    ]
+   ],
+   "ex": [
+    [
+     "같이 점심 먹을까요?",
+     "Shall we have lunch together?"
+    ],
+    [
+     "영화 볼까요?",
+     "Shall we watch a movie?"
+    ],
+    [
+     "몇 시에 만날까요?",
+     "What time shall we meet?"
+    ],
+    [
+     "제가 문을 열까요?",
+     "Shall I open the door?"
+    ],
+    [
+     "네, 같이 가요!",
+     "Yes, let's go together!"
+    ],
+    [
+     "커피 마실까요?",
+     "Shall we get coffee?"
+    ]
+   ],
+   "no": [
+    "It can also mean \"I wonder…\": 내일 비가 올까요? (I wonder if it'll rain tomorrow)."
+   ],
+   "err": [
+    "먹ㄹ까요 ✗ → 먹을까요.",
+    "열을까요 ✗ → 열까요 (ㄹ stem)."
+   ],
+   "vs": [
+    "-(으)ㄹ까요? (shall we?) vs -아요 (let's, as an answer)."
+   ],
+   "q": [
+    [
+     "같이 점심 ___? (먹다)",
+     "먹을까요",
+     [
+      "먹ㄹ까요",
+      "먹까요",
+      "먹을까해요"
+     ],
+     "Shall we have lunch together?"
+    ],
+    [
+     "몇 시에 ___? (만나다)",
+     "만날까요",
+     [
+      "만나을까요",
+      "만나까요",
+      "만날래까요"
+     ],
+     "What time shall we meet?"
+    ],
+    [
+     "제가 창문을 ___? (열다)",
+     "열까요",
+     [
+      "열을까요",
+      "여을까요",
+      "열어까요"
+     ],
+     "Shall I open the window?"
+    ],
+    [
+     "커피 ___? (마시다)",
+     "마실까요",
+     [
+      "마시을까요",
+      "마셔까요",
+      "마시까요"
+     ],
+     "Shall we get coffee?"
+    ]
+   ]
+  },
+  {
+   "id": "g22",
+   "before": "b19",
+   "title": "Because: -아/어서 · -(으)니까",
+   "pattern": "V/A-아/어서 · V/A-(으)니까",
+   "why": [
+    "Both mean \"because / so\". -아/어서 is the neutral one (also for apologies and thanks). -(으)니까 gives a reason to justify a request or suggestion."
+   ],
+   "form": [
+    [
+     "-아/어서",
+     "바쁘다 → 바빠서 · 먹다 → 먹어서 · 피곤하다 → 피곤해서"
+    ],
+    [
+     "-(으)니까",
+     "오다 → 오니까 · 없다 → 없으니까"
+    ],
+    [
+     "Past",
+     "Only in the second clause with -아/어서: 늦어서 미안했어요"
+    ]
+   ],
+   "ex": [
+    [
+     "배가 아파서 병원에 갔어요.",
+     "My stomach hurt, so I went to the hospital."
+    ],
+    [
+     "늦어서 미안해요.",
+     "Sorry I'm late."
+    ],
+    [
+     "시간이 없어서 못 가요.",
+     "I don't have time, so I can't go."
+    ],
+    [
+     "비가 오니까 우산을 가져가세요.",
+     "It's raining, so take an umbrella."
+    ],
+    [
+     "피곤하니까 일찍 잘까요?",
+     "We're tired, so shall we sleep early?"
+    ],
+    [
+     "감기에 걸려서 학교에 안 갔어요.",
+     "I caught a cold, so I didn't go to school."
+    ]
+   ],
+   "no": [
+    "-아/어서 can't be followed by a command or suggestion: 비가 와서 우산 가져가세요 ✗ → 오니까.",
+    "No past tense inside -아/어서: 갔어서 ✗."
+   ],
+   "err": [
+    "늦었어서 ✗ → 늦어서.",
+    "Using -니까 for apologies (늦으니까 미안해요 ✗) sounds like an excuse."
+   ],
+   "vs": [
+    "-아/어서 = natural cause, apologies, thanks. -(으)니까 = reason behind a request."
+   ],
+   "q": [
+    [
+     "배가 ___ 병원에 갔어요. (아프다)",
+     "아파서",
+     [
+      "아프니까서",
+      "아팠어서",
+      "아프고서"
+     ],
+     "My stomach hurt, so I went to the hospital."
+    ],
+    [
+     "___ 미안해요. (늦다)",
+     "늦어서",
+     [
+      "늦었어서",
+      "늦니까",
+      "늦으니까서"
+     ],
+     "Sorry I'm late."
+    ],
+    [
+     "비가 ___ 우산을 가져가세요.",
+     "오니까",
+     [
+      "와서",
+      "오어서",
+      "왔어서"
+     ],
+     "It's raining, so take an umbrella."
+    ],
+    [
+     "시간이 ___ 못 가요.",
+     "없어서",
+     [
+      "없었어서",
+      "없서",
+      "없어니까"
+     ],
+     "I don't have time, so I can't go."
+    ]
+   ]
+  },
+  {
+   "id": "g25",
+   "before": "b20",
+   "title": "Irregular verbs: ㅂ · ㄷ · 르 · ㅡ",
+   "pattern": "춥다 → 추워요 · 듣다 → 들어요 · 모르다 → 몰라요 · 크다 → 커요",
+   "why": [
+    "A few common stems change when a vowel ending (아요/어요) is added. They exist because the original sounds were hard to say. You've already seen them in your vocabulary."
+   ],
+   "form": [
+    [
+     "ㅂ → 우",
+     "춥다 → 추워요 · 맵다 → 매워요 · 돕다 → 도와요"
+    ],
+    [
+     "ㄷ → ㄹ",
+     "듣다 → 들어요 · 걷다 → 걸어요"
+    ],
+    [
+     "르 → ㄹㄹ",
+     "모르다 → 몰라요 · 빠르다 → 빨라요 · 부르다 → 불러요"
+    ],
+    [
+     "ㅡ drops",
+     "크다 → 커요 · 바쁘다 → 바빠요 · 슬프다 → 슬퍼요"
+    ]
+   ],
+   "ex": [
+    [
+     "오늘 너무 추워요.",
+     "It's so cold today."
+    ],
+    [
+     "음악을 들어요.",
+     "I listen to music."
+    ],
+    [
+     "저는 잘 몰라요.",
+     "I don't really know."
+    ],
+    [
+     "지하철이 빨라요.",
+     "The subway is fast."
+    ],
+    [
+     "요즘 바빠요.",
+     "I'm busy these days."
+    ],
+    [
+     "이 김치는 매워요.",
+     "This kimchi is spicy."
+    ]
+   ],
+   "no": [
+    "Not every ㅂ / ㄷ stem is irregular: 입다 → 입어요, 받다 → 받아요, 닫다 → 닫아요. Learn them word by word (your cards' notes say which)."
+   ],
+   "err": [
+    "춥어요 ✗ → 추워요.",
+    "듣어요 ✗ → 들어요.",
+    "모르어요 ✗ → 몰라요."
+   ],
+   "vs": [
+    "Regular 입다 → 입어요 vs irregular 춥다 → 추워요."
+   ],
+   "q": [
+    [
+     "오늘 너무 ___. (춥다)",
+     "추워요",
+     [
+      "춥어요",
+      "추어요",
+      "춥아요"
+     ],
+     "It's so cold today."
+    ],
+    [
+     "음악을 ___. (듣다)",
+     "들어요",
+     [
+      "듣어요",
+      "드어요",
+      "들아요"
+     ],
+     "I listen to music."
+    ],
+    [
+     "저는 잘 ___. (모르다)",
+     "몰라요",
+     [
+      "모르어요",
+      "몰러요",
+      "모라요"
+     ],
+     "I don't really know."
+    ],
+    [
+     "요즘 ___. (바쁘다)",
+     "바빠요",
+     [
+      "바쁘어요",
+      "바뻐요",
+      "바쁘아요"
+     ],
+     "I'm busy these days."
+    ],
+    [
+     "옷을 ___. (입다)",
+     "입어요",
+     [
+      "이워요",
+      "입워요",
+      "이버요"
+     ],
+     "I put on clothes."
+    ]
+   ]
+  },
+  {
+   "id": "g16",
+   "before": "b21",
+   "title": "Numbers 2: native numbers, counters & time",
+   "pattern": "하나 둘 셋 · 한 개 · 세 시 · 스무 살",
+   "why": [
+    "Native Korean numbers count things, people, age and hours. Before a counter, 1–4 and 20 get shorter."
+   ],
+   "form": [
+    [
+     "1–10",
+     "하나 둘 셋 넷 다섯 여섯 일곱 여덟 아홉 열"
+    ],
+    [
+     "Before a counter",
+     "한 · 두 · 세 · 네 · 스무 (20)"
+    ],
+    [
+     "Counters",
+     "개 (things) · 명 (people) · 살 (age) · 시 (o'clock) · 잔 (cups) · 병 (bottles) · 권 (books)"
+    ],
+    [
+     "Time",
+     "hour = native, minute = Sino: 세 시 십 분"
+    ]
+   ],
+   "ex": [
+    [
+     "사과 두 개 주세요.",
+     "Two apples, please."
+    ],
+    [
+     "우리 가족은 네 명이에요.",
+     "There are four people in my family."
+    ],
+    [
+     "저는 서른 살이에요.",
+     "I'm thirty years old."
+    ],
+    [
+     "지금 세 시 반이에요.",
+     "It's 3:30 now."
+    ],
+    [
+     "커피 한 잔 주세요.",
+     "One coffee, please."
+    ],
+    [
+     "책을 세 권 샀어요.",
+     "I bought three books."
+    ]
+   ],
+   "no": [
+    "Minutes, money and dates are Sino-Korean: 십 분, 만 원, 삼월."
+   ],
+   "err": [
+    "하나 개 ✗ → 한 개.",
+    "셋 시 ✗ → 세 시.",
+    "삼 시 ✗ → 세 시."
+   ],
+   "vs": [
+    "세 시 (3 o'clock) vs 삼 분 (3 minutes)."
+   ],
+   "q": [
+    [
+     "사과 ___ 개 주세요. (2)",
+     "두",
+     [
+      "둘",
+      "이",
+      "두울"
+     ],
+     "Two apples, please."
+    ],
+    [
+     "지금 ___ 시예요. (3 o'clock)",
+     "세",
+     [
+      "셋",
+      "삼",
+      "서"
+     ],
+     "It's 3 o'clock."
+    ],
+    [
+     "커피 ___ 잔 주세요. (1)",
+     "한",
+     [
+      "하나",
+      "일",
+      "첫"
+     ],
+     "One coffee, please."
+    ],
+    [
+     "우리 가족은 ___ 명이에요. (4)",
+     "네",
+     [
+      "넷",
+      "사",
+      "너"
+     ],
+     "There are four of us."
+    ],
+    [
+     "지금 세 시 ___. (3:30)",
+     "반이에요",
+     [
+      "삼십 시예요",
+      "서른 분이에요",
+      "셋이에요"
+     ],
+     "It's 3:30."
+    ]
+   ]
+  },
+  {
+   "id": "g24",
+   "before": "b22",
+   "title": "If / when: -(으)면",
+   "pattern": "V/A-(으)면",
+   "why": [
+    "-(으)면 = \"if\" or \"whenever\". The condition always comes first in Korean."
+   ],
+   "form": [
+    [
+     "Vowel or ㄹ stem",
+     "면 → 가면, 살면"
+    ],
+    [
+     "Consonant stem",
+     "으면 → 먹으면, 있으면"
+    ]
+   ],
+   "ex": [
+    [
+     "시간이 있으면 같이 가요.",
+     "If you have time, let's go together."
+    ],
+    [
+     "비가 오면 집에 있을 거예요.",
+     "If it rains, I'll stay home."
+    ],
+    [
+     "피곤하면 쉬세요.",
+     "If you're tired, rest."
+    ],
+    [
+     "이 버튼을 누르면 문이 열려요.",
+     "If you press this button, the door opens."
+    ],
+    [
+     "한국에 가면 김치를 많이 먹을 거예요.",
+     "When I go to Korea, I'll eat lots of kimchi."
+    ],
+    [
+     "모르면 물어보세요.",
+     "If you don't know, ask."
+    ]
+   ],
+   "no": [
+    "For one specific past moment (\"when I went…\") use -(으)ㄹ 때 (Level 2)."
+   ],
+   "err": [
+    "먹면 ✗ → 먹으면.",
+    "살으면 ✗ → 살면 (ㄹ stem)."
+   ],
+   "vs": [
+    "만약 + -(으)면 = \"if, by any chance\" (more hypothetical)."
+   ],
+   "q": [
+    [
+     "시간이 ___ 같이 가요.",
+     "있으면",
+     [
+      "있면",
+      "있어면",
+      "있으면서"
+     ],
+     "If you have time, let's go together."
+    ],
+    [
+     "비가 ___ 집에 있을 거예요.",
+     "오면",
+     [
+      "오으면",
+      "와면",
+      "오니면"
+     ],
+     "If it rains, I'll stay home."
+    ],
+    [
+     "피곤___ 쉬세요.",
+     "하면",
+     [
+      "해면",
+      "하으면",
+      "했면"
+     ],
+     "If you're tired, rest."
+    ],
+    [
+     "모르___ 물어보세요.",
+     "면",
+     [
+      "으면",
+      "어면",
+      "니면"
+     ],
+     "If you don't know, ask."
+    ]
+   ]
+  },
+  {
+   "id": "g23",
+   "before": "b23",
+   "title": "But: -지만",
+   "pattern": "V/A-지만",
+   "why": [
+    "Stem + 지만 = \"but\" inside one sentence. It's the clean, clear contrast."
+   ],
+   "form": [
+    [
+     "Any stem",
+     "어렵다 → 어렵지만 · 비싸다 → 비싸지만"
+    ],
+    [
+     "Past",
+     "-았/었지만 → 추웠지만"
+    ]
+   ],
+   "ex": [
+    [
+     "한국어는 어렵지만 재미있어요.",
+     "Korean is hard but fun."
+    ],
+    [
+     "비싸지만 맛있어요.",
+     "It's expensive but tasty."
+    ],
+    [
+     "피곤하지만 운동해요.",
+     "I'm tired, but I work out."
+    ],
+    [
+     "어제는 추웠지만 오늘은 따뜻해요.",
+     "Yesterday was cold, but today is warm."
+    ],
+    [
+     "미안하지만 시간이 없어요.",
+     "Sorry, but I don't have time."
+    ],
+    [
+     "작지만 편해요.",
+     "It's small but comfortable."
+    ]
+   ],
+   "no": [
+    "For a soft \"but / and\" giving background, Koreans use -는데 (Level 2)."
+   ],
+   "err": [
+    "어려워지만 ✗ → 어렵지만 (no vowel ending, so no irregular change)."
+   ],
+   "vs": [
+    "-지만 (inside a sentence) vs 하지만 (starts a new sentence)."
+   ],
+   "q": [
+    [
+     "한국어는 ___ 재미있어요. (어렵다)",
+     "어렵지만",
+     [
+      "어려워지만",
+      "어렵고만",
+      "어렵지만서"
+     ],
+     "Korean is hard but fun."
+    ],
+    [
+     "비싸___ 맛있어요.",
+     "지만",
+     [
+      "고만",
+      "서만",
+      "니까"
+     ],
+     "It's expensive but tasty."
+    ],
+    [
+     "어제는 ___ 오늘은 따뜻해요. (춥다, past)",
+     "추웠지만",
+     [
+      "춥었지만",
+      "추워지만",
+      "춥지만었"
+     ],
+     "Yesterday was cold, but today is warm."
+    ],
+    [
+     "피곤하___ 운동해요.",
+     "지만",
+     [
+      "아서",
+      "니까",
+      "고서"
+     ],
+     "I'm tired, but I work out."
+    ]
+   ]
+  },
+  {
+   "id": "g28",
+   "before": "b25",
+   "title": "Doing right now: -고 있다",
+   "pattern": "V-고 있어요",
+   "why": [
+    "Stem + 고 있어요 = \"be doing\" (right now, or these days)."
+   ],
+   "form": [
+    [
+     "Any verb stem",
+     "하다 → 하고 있어요 · 먹다 → 먹고 있어요"
+    ],
+    [
+     "Honorific",
+     "-고 계세요 → 요리하고 계세요"
+    ]
+   ],
+   "ex": [
+    [
+     "지금 뭐 하고 있어요?",
+     "What are you doing right now?"
+    ],
+    [
+     "밥을 먹고 있어요.",
+     "I'm eating."
+    ],
+    [
+     "비가 오고 있어요.",
+     "It's raining."
+    ],
+    [
+     "친구를 기다리고 있어요.",
+     "I'm waiting for a friend."
+    ],
+    [
+     "요즘 한국어를 배우고 있어요.",
+     "I'm learning Korean these days."
+    ],
+    [
+     "엄마는 요리하고 계세요.",
+     "Mom is cooking."
+    ]
+   ],
+   "no": [
+    "Not with adjectives: 바쁘고 있어요 ✗ → 바빠요.",
+    "The simple present often works too: 지금 뭐 해요?"
+   ],
+   "err": [
+    "해고 있어요 ✗ → 하고 있어요 (just the stem)."
+   ],
+   "vs": [
+    "-고 있어요 (in progress) vs -았/었어요 (finished)."
+   ],
+   "q": [
+    [
+     "지금 뭐 ___? (하다)",
+     "하고 있어요",
+     [
+      "해고 있어요",
+      "하고 있요",
+      "해 있어요"
+     ],
+     "What are you doing now?"
+    ],
+    [
+     "비가 ___. (오다)",
+     "오고 있어요",
+     [
+      "와고 있어요",
+      "오고 해요",
+      "와고 해요"
+     ],
+     "It's raining."
+    ],
+    [
+     "친구를 ___. (기다리다)",
+     "기다리고 있어요",
+     [
+      "기다려고 있어요",
+      "기다리 있어요",
+      "기다리고 했어요"
+     ],
+     "I'm waiting for a friend."
+    ],
+    [
+     "할머니는 ___. (주무시다)",
+     "주무시고 계세요",
+     [
+      "주무셔고 계세요",
+      "주무시고 계셔요요",
+      "주무세요고 있어요"
+     ],
+     "Grandma is sleeping."
+    ]
+   ]
+  },
+  {
+   "id": "g30",
+   "before": "b26",
+   "title": "From, to, by: 에서·부터 ~ 까지 · (으)로",
+   "pattern": "A에서 B까지 · A부터 B까지 · N(으)로",
+   "why": [
+    "까지 = until / up to. 에서 = from (a place), 부터 = from (a time). (으)로 = by (means) or toward (direction)."
+   ],
+   "form": [
+    [
+     "Place range",
+     "A에서 B까지 → 집에서 회사까지"
+    ],
+    [
+     "Time range",
+     "A부터 B까지 → 9시부터 6시까지"
+    ],
+    [
+     "Means / direction",
+     "vowel or ㄹ + 로 (버스로, 지하철로) · consonant + 으로 (손으로, 오른쪽으로)"
+    ]
+   ],
+   "ex": [
+    [
+     "집에서 회사까지 30분 걸려요.",
+     "It takes 30 minutes from home to work."
+    ],
+    [
+     "9시부터 6시까지 일해요.",
+     "I work from 9 to 6."
+    ],
+    [
+     "지하철로 출근해요.",
+     "I commute by subway."
+    ],
+    [
+     "오른쪽으로 가세요.",
+     "Go to the right."
+    ],
+    [
+     "젓가락으로 먹어요.",
+     "I eat with chopsticks."
+    ],
+    [
+     "서울에서 부산까지 기차로 가요.",
+     "I go from Seoul to Busan by train."
+    ]
+   ],
+   "no": [
+    "ㄹ-final nouns take 로, not 으로: 지하철로, 연필로."
+   ],
+   "err": [
+    "지하철으로 ✗ → 지하철로.",
+    "Mixing up 에 (to a destination) and (으)로 (toward / by means of)."
+   ],
+   "vs": [
+    "학교에 가요 (go to school) vs 학교로 가요 (head toward school)."
+   ],
+   "q": [
+    [
+     "집___ 회사까지 30분 걸려요.",
+     "에서",
+     [
+      "에",
+      "를",
+      "으로"
+     ],
+     "It takes 30 minutes from home to work."
+    ],
+    [
+     "9시___ 6시까지 일해요.",
+     "부터",
+     [
+      "에서",
+      "에",
+      "로"
+     ],
+     "I work from 9 to 6."
+    ],
+    [
+     "지하철___ 출근해요.",
+     "로",
+     [
+      "으로",
+      "에서",
+      "을"
+     ],
+     "I commute by subway."
+    ],
+    [
+     "오른쪽___ 가세요.",
+     "으로",
+     [
+      "로",
+      "에서",
+      "을로"
+     ],
+     "Go to the right."
+    ],
+    [
+     "젓가락___ 먹어요.",
+     "으로",
+     [
+      "로",
+      "에서",
+      "를"
+     ],
+     "I eat with chopsticks."
+    ]
+   ]
+  },
+  {
+   "id": "g27",
+   "before": "b27",
+   "title": "Comparing: 보다 (더) · 제일",
+   "pattern": "A가 B보다 (더) … · 제일 …",
+   "why": [
+    "보다 marks the thing you compare AGAINST (\"than B\"). 더 (more) is optional. 제일 / 가장 = the most."
+   ],
+   "form": [
+    [
+     "Comparison",
+     "A가 B보다 (더) + adjective → 지하철이 버스보다 빨라요"
+    ],
+    [
+     "Superlative",
+     "제일 / 가장 + adjective → 제일 좋아요"
+    ]
+   ],
+   "ex": [
+    [
+     "지하철이 버스보다 빨라요.",
+     "The subway is faster than the bus."
+    ],
+    [
+     "오늘이 어제보다 더 추워요.",
+     "Today is colder than yesterday."
+    ],
+    [
+     "저는 커피보다 차를 더 좋아해요.",
+     "I like tea more than coffee."
+    ],
+    [
+     "제일 좋아하는 음식이 뭐예요?",
+     "What's your favorite food?"
+    ],
+    [
+     "이게 제일 싸요.",
+     "This one is the cheapest."
+    ],
+    [
+     "서울은 부산보다 커요.",
+     "Seoul is bigger than Busan."
+    ]
+   ],
+   "no": [
+    "보다 goes on the \"loser\" of the comparison, not the winner."
+   ],
+   "err": [
+    "Reading 버스보다 as \"more bus\". It means \"than the bus\". Word order is flexible: 버스보다 지하철이 빨라요 means the same."
+   ],
+   "vs": [
+    "더 (more) vs 제일 (most)."
+   ],
+   "q": [
+    [
+     "지하철이 버스___ 빨라요.",
+     "보다",
+     [
+      "더",
+      "제일",
+      "만"
+     ],
+     "The subway is faster than the bus."
+    ],
+    [
+     "오늘이 어제보다 ___ 추워요.",
+     "더",
+     [
+      "보다",
+      "제일",
+      "만큼도"
+     ],
+     "Today is colder than yesterday."
+    ],
+    [
+     "___ 좋아하는 음식이 뭐예요? (most)",
+     "제일",
+     [
+      "더",
+      "보다",
+      "많이"
+     ],
+     "What's your favorite food?"
+    ],
+    [
+     "저는 커피___ 차를 더 좋아해요.",
+     "보다",
+     [
+      "더",
+      "에",
+      "만"
+     ],
+     "I like tea more than coffee."
+    ]
+   ]
+  },
+  {
+   "id": "g29",
+   "before": "b28",
+   "title": "Try & experience: -아/어 보다",
+   "pattern": "V-아/어 보세요 · V-아/어 본 적이 있어요",
+   "why": [
+    "-아/어 보다 = \"try doing\". With 적이 있다/없다 it means \"have (ever) done\"."
+   ],
+   "form": [
+    [
+     "Try (request)",
+     "먹어 보세요 · 해 보세요"
+    ],
+    [
+     "Tried",
+     "먹어 봤어요"
+    ],
+    [
+     "Experience",
+     "가 본 적이 있어요 / 없어요"
+    ]
+   ],
+   "ex": [
+    [
+     "이거 먹어 보세요.",
+     "Try this."
+    ],
+    [
+     "한국 음식을 먹어 봤어요.",
+     "I've tried Korean food."
+    ],
+    [
+     "한국에 가 본 적이 있어요?",
+     "Have you ever been to Korea?"
+    ],
+    [
+     "김치를 만들어 봤어요.",
+     "I tried making kimchi."
+    ],
+    [
+     "스키를 타 본 적이 없어요.",
+     "I've never skied."
+    ],
+    [
+     "한번 해 보세요!",
+     "Give it a try!"
+    ]
+   ],
+   "no": [
+    "보다 here doesn't mean \"see\"; it means \"try\"."
+   ],
+   "err": [
+    "먹고 보세요 ✗ → 먹어 보세요.",
+    "가 볼 적 ✗ → 가 본 적."
+   ],
+   "vs": [
+    "먹어 봤어요 (I tried it) vs 먹었어요 (I ate it)."
+   ],
+   "q": [
+    [
+     "이거 ___. (먹다, try)",
+     "먹어 보세요",
+     [
+      "먹고 보세요",
+      "먹 보세요",
+      "먹어 봐세요"
+     ],
+     "Try this."
+    ],
+    [
+     "한국에 ___ 적이 있어요? (가다)",
+     "가 본",
+     [
+      "가 볼",
+      "가는",
+      "갔 본"
+     ],
+     "Have you ever been to Korea?"
+    ],
+    [
+     "스키를 타 본 적이 ___. (never)",
+     "없어요",
+     [
+      "안 있어요",
+      "못 있어요",
+      "아니에요"
+     ],
+     "I've never skied."
+    ],
+    [
+     "한번 ___! (하다)",
+     "해 보세요",
+     [
+      "하 보세요",
+      "해 봐세요",
+      "하고 보세요"
+     ],
+     "Give it a try!"
+    ]
+   ]
+  },
+  {
+   "id": "h01",
+   "before": "c01",
+   "title": "Wearing: 입다 · 쓰다 · 신다 · 끼다 · 하다",
+   "pattern": "입다 / 쓰다 / 신다 / 끼다 / 하다 (+ -고 있다)",
+   "why": [
+    "English uses \"wear\" for everything. Korean picks the verb by WHERE the item goes on your body.",
+    "With -고 있다 these verbs describe what someone is wearing (a state), which is how you describe people."
+   ],
+   "form": [
+    [
+     "Clothes on the body",
+     "입다 → 셔츠, 바지, 코트를 입어요"
+    ],
+    [
+     "Head / face",
+     "쓰다 → 모자, 안경을 써요"
+    ],
+    [
+     "Feet",
+     "신다 → 신발, 양말을 신어요"
+    ],
+    [
+     "Fingers / hands",
+     "끼다 → 반지, 장갑을 껴요"
+    ],
+    [
+     "Accessories",
+     "하다 → 목걸이, 목도리를 해요"
+    ],
+    [
+     "Is wearing (state)",
+     "-고 있다 → 모자를 쓰고 있어요"
+    ],
+    [
+     "Take off",
+     "벗다 (clothes, shoes, hat) · 빼다 (ring, gloves)"
+    ]
+   ],
+   "ex": [
+    [
+     "오늘은 청바지를 입었어요.",
+     "Today I wore jeans."
+    ],
+    [
+     "저는 안경을 써요.",
+     "I wear glasses."
+    ],
+    [
+     "운동화를 신고 학교에 가요.",
+     "I put on sneakers and go to school."
+    ],
+    [
+     "결혼반지를 끼고 있어요.",
+     "He's wearing a wedding ring."
+    ],
+    [
+     "추워요. 목도리를 하세요.",
+     "It's cold. Put on a scarf."
+    ],
+    [
+     "그 사람은 검은색 모자를 쓰고 있어요.",
+     "That person is wearing a black hat."
+    ]
+   ],
+   "no": [
+    "Never 입다 for hats, glasses or shoes.",
+    "You will also hear 안경을 끼다 and 반지를 하다 in daily speech; the verbs above are the standard ones."
+   ],
+   "err": [
+    "모자를 입어요 ✗ → 모자를 써요.",
+    "신발을 입어요 ✗ → 신발을 신어요."
+   ],
+   "vs": [
+    "코트를 입어요 (I put on / wear a coat) vs 코트를 입고 있어요 (I'm wearing a coat right now)."
+   ],
+   "q": [
+    [
+     "모자를 ___.",
+     "써요",
+     [
+      "입어요",
+      "신어요",
+      "껴요"
+     ],
+     "I put on a hat."
+    ],
+    [
+     "양말을 ___.",
+     "신어요",
+     [
+      "입어요",
+      "써요",
+      "껴요"
+     ],
+     "I put on socks."
+    ],
+    [
+     "코트를 ___.",
+     "입어요",
+     [
+      "써요",
+      "신어요",
+      "껴요"
+     ],
+     "I put on a coat."
+    ],
+    [
+     "장갑을 ___.",
+     "껴요",
+     [
+      "입어요",
+      "신어요",
+      "써요"
+     ],
+     "I put on gloves."
+    ],
+    [
+     "그 사람은 모자를 ___. (is wearing)",
+     "쓰고 있어요",
+     [
+      "입고 있어요",
+      "신고 있어요",
+      "끼고 있어요"
+     ],
+     "That person is wearing a hat."
+    ]
+   ]
+  },
+  {
+   "id": "h18",
+   "before": "c02",
+   "title": "…, right? -지요 / -죠",
+   "pattern": "V/A-지요? · -죠?",
+   "why": [
+    "-죠 (short for -지요) checks something you believe the listener knows or agrees with: \"It's hot, right?\". It sounds friendly and natural."
+   ],
+   "form": [
+    [
+     "Verb / adjective stem",
+     "덥다 → 덥죠? · 맛있다 → 맛있죠?"
+    ],
+    [
+     "Past",
+     "봤죠? · 했죠?"
+    ],
+    [
+     "Noun after a consonant",
+     "N이죠 → 시험이죠?"
+    ],
+    [
+     "Noun after a vowel",
+     "N죠 → 의사죠?"
+    ]
+   ],
+   "ex": [
+    [
+     "오늘 정말 덥죠?",
+     "It's really hot today, isn't it?"
+    ],
+    [
+     "이 옷 예쁘죠?",
+     "This outfit is pretty, right?"
+    ],
+    [
+     "한국어 어렵죠?",
+     "Korean is hard, right?"
+    ],
+    [
+     "내일 시험이죠?",
+     "The exam is tomorrow, right?"
+    ],
+    [
+     "어제 그 드라마 봤죠?",
+     "You watched that drama yesterday, right?"
+    ],
+    [
+     "네, 맞죠.",
+     "Yes, that's right."
+    ]
+   ],
+   "no": [
+    "Not for real questions where you have no idea: 더워요? (Is it hot?)."
+   ],
+   "err": [
+    "더워죠 ✗ → 덥죠 (the irregular change only happens before a vowel: 더워요).",
+    "Nouns: 시험죠 ✗ → 시험이죠."
+   ],
+   "vs": [
+    "더워요? (asking) vs 덥죠? (expecting a yes)."
+   ],
+   "q": [
+    [
+     "오늘 정말 ___? (덥다)",
+     "덥죠",
+     [
+      "더워죠",
+      "덥이죠",
+      "더죠"
+     ],
+     "It's really hot today, right?"
+    ],
+    [
+     "이 옷 ___? (예쁘다)",
+     "예쁘죠",
+     [
+      "예뻐죠",
+      "예쁜죠",
+      "예쁘이죠"
+     ],
+     "This outfit is pretty, right?"
+    ],
+    [
+     "어제 그 영화 ___? (보다, past)",
+     "봤죠",
+     [
+      "봐죠",
+      "볼죠",
+      "보죠었"
+     ],
+     "You watched that movie yesterday, right?"
+    ],
+    [
+     "내일 시험___?",
+     "이죠",
+     [
+      "죠이",
+      "이에죠",
+      "있죠"
+     ],
+     "The exam is tomorrow, right?"
+    ]
+   ]
+  },
+  {
+   "id": "h02",
+   "before": "c03",
+   "title": "Going to do & planning: -(으)러 · -(으)려고",
+   "pattern": "V-(으)러 가다/오다 · V-(으)려고 해요",
+   "why": [
+    "-(으)러 gives the purpose of going or coming: \"I go (in order) to eat\".",
+    "-(으)려고 하다 means \"I plan / intend to\". -(으)려고 + another verb means \"in order to\"."
+   ],
+   "form": [
+    [
+     "Vowel or ㄹ stem",
+     "사러, 놀러 · 보려고, 살려고"
+    ],
+    [
+     "Consonant stem",
+     "먹으러 · 먹으려고"
+    ],
+    [
+     "-(으)러 + movement verb",
+     "가다, 오다, 다니다"
+    ],
+    [
+     "Plan",
+     "-(으)려고 해요 → 보려고 해요"
+    ]
+   ],
+   "ex": [
+    [
+     "점심 먹으러 가요.",
+     "I'm going to eat lunch."
+    ],
+    [
+     "옷을 사러 백화점에 갔어요.",
+     "I went to the department store to buy clothes."
+    ],
+    [
+     "친구가 우리 집에 놀러 왔어요.",
+     "A friend came over to hang out."
+    ],
+    [
+     "주말에 영화를 보려고 해요.",
+     "I'm planning to watch a movie this weekend."
+    ],
+    [
+     "살을 빼려고 운동해요.",
+     "I work out to lose weight."
+    ],
+    [
+     "한국어를 배우러 한국에 갈 거예요.",
+     "I'll go to Korea to learn Korean."
+    ]
+   ],
+   "no": [
+    "-(으)러 only before movement verbs (가다, 오다…). Otherwise use -(으)려고: 공부하려고 책을 샀어요."
+   ],
+   "err": [
+    "먹러 ✗ → 먹으러.",
+    "공부하러 책을 샀어요 ✗ (사다 isn't movement) → 공부하려고."
+   ],
+   "vs": [
+    "먹으러 가요 (I'm going in order to eat) vs 먹으려고 해요 (I'm planning to eat)."
+   ],
+   "q": [
+    [
+     "점심 ___ 가요. (먹다)",
+     "먹으러",
+     [
+      "먹러",
+      "먹어러",
+      "먹을러"
+     ],
+     "I'm going to eat lunch."
+    ],
+    [
+     "옷을 ___ 백화점에 갔어요. (사다)",
+     "사러",
+     [
+      "사으러",
+      "살러",
+      "사서러"
+     ],
+     "I went to the department store to buy clothes."
+    ],
+    [
+     "주말에 영화를 ___ 해요. (plan to watch)",
+     "보려고",
+     [
+      "보러",
+      "보으려고",
+      "봐려고"
+     ],
+     "I'm planning to watch a movie this weekend."
+    ],
+    [
+     "친구가 집에 ___ 왔어요. (놀다)",
+     "놀러",
+     [
+      "놀으러",
+      "노러",
+      "놀아러"
+     ],
+     "A friend came over to hang out."
+    ]
+   ]
+  },
+  {
+   "id": "h03",
+   "before": "c04",
+   "title": "When: -(으)ㄹ 때",
+   "pattern": "V/A-(으)ㄹ 때 · -았/었을 때 · N 때",
+   "why": [
+    "-(으)ㄹ 때 = \"when / at the time that…\". It turns a whole action into a time expression."
+   ],
+   "form": [
+    [
+     "Vowel or ㄹ stem",
+     "갈 때 · 살 때"
+    ],
+    [
+     "Consonant stem",
+     "먹을 때 · 있을 때"
+    ],
+    [
+     "Past moment",
+     "-았/었을 때 → 한국에 갔을 때"
+    ],
+    [
+     "Noun",
+     "N 때 → 점심 때"
+    ]
+   ],
+   "ex": [
+    [
+     "밥 먹을 때 텔레비전을 봐요.",
+     "I watch TV when I eat."
+    ],
+    [
+     "피곤할 때 커피를 마셔요.",
+     "I drink coffee when I'm tired."
+    ],
+    [
+     "한국에 갔을 때 김치를 많이 먹었어요.",
+     "When I went to Korea, I ate a lot of kimchi."
+    ],
+    [
+     "어렸을 때 부산에 살았어요.",
+     "When I was little, I lived in Busan."
+    ],
+    [
+     "시간이 있을 때 전화하세요.",
+     "Call me when you have time."
+    ],
+    [
+     "점심 때 만나요.",
+     "Let's meet at lunchtime."
+    ]
+   ],
+   "no": [
+    "Not after 오늘, 아침, 저녁 etc.: 아침에 (not 아침 때).",
+    "\"If\" (maybe it happens) is -(으)면."
+   ],
+   "err": [
+    "먹ㄹ 때 ✗ → 먹을 때.",
+    "Past: 한국에 갈 때 = on the way to Korea; 갔을 때 = when I was there."
+   ],
+   "vs": [
+    "-(으)ㄹ 때 (at the time when) vs -(으)면 (if / whenever)."
+   ],
+   "q": [
+    [
+     "밥 ___ 때 텔레비전을 봐요. (먹다)",
+     "먹을",
+     [
+      "먹ㄹ",
+      "먹는",
+      "먹은"
+     ],
+     "I watch TV when I eat."
+    ],
+    [
+     "피곤___ 때 커피를 마셔요.",
+     "할",
+     [
+      "한",
+      "하는",
+      "해"
+     ],
+     "I drink coffee when I'm tired."
+    ],
+    [
+     "한국에 ___ 때 김치를 많이 먹었어요. (when I was there)",
+     "갔을",
+     [
+      "갈",
+      "간",
+      "가는"
+     ],
+     "When I went to Korea, I ate a lot of kimchi."
+    ],
+    [
+     "시간이 ___ 때 전화하세요. (있다)",
+     "있을",
+     [
+      "있는",
+      "있은",
+      "있ㄹ"
+     ],
+     "Call me when you have time."
+    ]
+   ]
+  },
+  {
+   "id": "h04",
+   "before": "c05",
+   "title": "Other people's feelings: -아/어하다",
+   "pattern": "A-아/어하다 (슬퍼하다, 무서워하다)",
+   "why": [
+    "Feeling adjectives (기쁘다, 슬프다, 무섭다…) describe YOUR own feeling. To describe what another person feels, as seen from outside, add -아/어하다. It becomes a verb and takes 을/를."
+   ],
+   "form": [
+    [
+     "Same vowel rule",
+     "슬프다 → 슬퍼하다 · 무섭다 → 무서워하다"
+    ],
+    [
+     "You already know two",
+     "좋다 → 좋아하다 · 싫다 → 싫어하다"
+    ],
+    [
+     "하다 adjectives",
+     "행복하다 → 행복해하다"
+    ]
+   ],
+   "ex": [
+    [
+     "저는 슬퍼요.",
+     "I'm sad."
+    ],
+    [
+     "동생이 슬퍼해요.",
+     "My sibling is sad."
+    ],
+    [
+     "저는 뱀이 무서워요.",
+     "I'm scared of snakes."
+    ],
+    [
+     "아이가 개를 무서워해요.",
+     "The child is afraid of dogs."
+    ],
+    [
+     "친구가 선물을 정말 좋아했어요.",
+     "My friend really liked the present."
+    ],
+    [
+     "할머니가 아기를 귀여워하세요.",
+     "Grandma adores the baby."
+    ]
+   ],
+   "no": [
+    "For your own feeling now, use the adjective: 저는 무서워요."
+   ],
+   "err": [
+    "아이가 개가 무서워해요 ✗ → 개를 (with -아/어하다 the object takes 을/를)."
+   ],
+   "vs": [
+    "(저는) 개가 무서워요 (I'm scared of dogs) vs 아이가 개를 무서워해요 (the child fears dogs)."
+   ],
+   "q": [
+    [
+     "동생이 ___. (슬프다)",
+     "슬퍼해요",
+     [
+      "슬프해요",
+      "슬픈해요",
+      "슬퍼하요"
+     ],
+     "My sibling is sad."
+    ],
+    [
+     "아이가 개___ 무서워해요.",
+     "를",
+     [
+      "가",
+      "에",
+      "와"
+     ],
+     "The child is afraid of dogs."
+    ],
+    [
+     "저는 뱀이 ___. (I'm scared)",
+     "무서워요",
+     [
+      "무서워해요",
+      "무섭어요",
+      "무서해요"
+     ],
+     "I'm scared of snakes."
+    ],
+    [
+     "친구가 선물을 ___. (liked)",
+     "좋아했어요",
+     [
+      "좋았어요",
+      "좋아요했어요",
+      "좋했어요"
+     ],
+     "My friend liked the present."
+    ]
+   ]
+  },
+  {
+   "id": "h19",
+   "before": "c05",
+   "title": "Oh, it's…! -네요",
+   "pattern": "V/A-네요",
+   "why": [
+    "-네요 reacts to something you just noticed or experienced: \"Oh, it's delicious!\". You'll hear it constantly in dramas."
+   ],
+   "form": [
+    [
+     "Any stem",
+     "맛있다 → 맛있네요 · 춥다 → 춥네요"
+    ],
+    [
+     "Past",
+     "많이 컸네요"
+    ],
+    [
+     "Nouns",
+     "학생이네요 · 의사네요"
+    ],
+    [
+     "ㄹ stem drops ㄹ",
+     "멀다 → 머네요 · 살다 → 사네요"
+    ]
+   ],
+   "ex": [
+    [
+     "와, 이 음식 정말 맛있네요!",
+     "Wow, this food is really delicious!"
+    ],
+    [
+     "오늘 날씨가 춥네요.",
+     "It's cold today, huh."
+    ],
+    [
+     "한국어를 잘하시네요!",
+     "You speak Korean well!"
+    ],
+    [
+     "비가 오네요.",
+     "Oh, it's raining."
+    ],
+    [
+     "집이 정말 머네요.",
+     "Your house is really far."
+    ],
+    [
+     "여기 사람이 많네요.",
+     "There are a lot of people here."
+    ]
+   ],
+   "no": [
+    "Not for facts you already knew and are just stating: use -아/어요."
+   ],
+   "err": [
+    "멀네요 ✗ → 머네요.",
+    "추워네요 ✗ → 춥네요 (no vowel ending, no irregular change)."
+   ],
+   "vs": [
+    "맛있어요 (stating) vs 맛있네요 (discovering, reacting)."
+   ],
+   "q": [
+    [
+     "와, 이 음식 정말 ___! (맛있다)",
+     "맛있네요",
+     [
+      "맛있어네요",
+      "맛있는네요",
+      "맛있으네요"
+     ],
+     "Wow, this food is really delicious!"
+    ],
+    [
+     "오늘 날씨가 ___. (춥다)",
+     "춥네요",
+     [
+      "추워네요",
+      "추운네요",
+      "춥으네요"
+     ],
+     "It's cold today."
+    ],
+    [
+     "집이 정말 ___. (멀다)",
+     "머네요",
+     [
+      "멀네요",
+      "멀으네요",
+      "멀어네요"
+     ],
+     "Your house is really far."
+    ],
+    [
+     "여기 사람이 ___. (많다)",
+     "많네요",
+     [
+      "많아네요",
+      "만네요",
+      "많은네요"
+     ],
+     "There are a lot of people here."
+    ]
+   ]
+  },
+  {
+   "id": "h05",
+   "before": "c06",
+   "title": "It seems… / I think…: -(으)ㄴ/는 것 같다",
+   "pattern": "V-는 것 같아요 · A-(으)ㄴ 것 같아요 · -(으)ㄹ 것 같아요",
+   "why": [
+    "Koreans soften opinions and guesses with 것 같다 (\"it seems / I think\"), even when they're fairly sure. It sounds polite and humble."
+   ],
+   "form": [
+    [
+     "Verb, now",
+     "-는 것 같아요 → 비가 오는 것 같아요"
+    ],
+    [
+     "Adjective",
+     "-(으)ㄴ 것 같아요 → 비싼 것 같아요, 작은 것 같아요"
+    ],
+    [
+     "있다 / 없다",
+     "-는 것 같아요 → 재미있는 것 같아요"
+    ],
+    [
+     "Verb, past",
+     "-(으)ㄴ 것 같아요 → 집에 간 것 같아요"
+    ],
+    [
+     "Guess about later",
+     "-(으)ㄹ 것 같아요 → 추울 것 같아요"
+    ]
+   ],
+   "ex": [
+    [
+     "그 사람은 착한 것 같아요.",
+     "He seems kind."
+    ],
+    [
+     "밖에 비가 오는 것 같아요.",
+     "It seems to be raining outside."
+    ],
+    [
+     "이 영화는 재미있는 것 같아요.",
+     "This movie seems fun."
+    ],
+    [
+     "민수 씨는 집에 간 것 같아요.",
+     "I think Minsu went home."
+    ],
+    [
+     "내일은 추울 것 같아요.",
+     "I think it'll be cold tomorrow."
+    ],
+    [
+     "이 옷은 좀 작은 것 같아요.",
+     "I think these clothes are a bit small."
+    ]
+   ],
+   "no": [
+    "Not for things you know 100% and want to say directly (facts, schedules)."
+   ],
+   "err": [
+    "좋는 것 같아요 ✗ → 좋은 (adjective).",
+    "재미있은 것 같아요 ✗ → 재미있는."
+   ],
+   "vs": [
+    "오는 것 같아요 (it seems to be raining, from what I see) vs 올 것 같아요 (I guess it will rain)."
+   ],
+   "q": [
+    [
+     "그 사람은 ___ 것 같아요. (착하다)",
+     "착한",
+     [
+      "착하는",
+      "착해",
+      "착하은"
+     ],
+     "He seems kind."
+    ],
+    [
+     "밖에 비가 ___ 것 같아요. (raining now)",
+     "오는",
+     [
+      "온는",
+      "와는",
+      "오은"
+     ],
+     "It seems to be raining outside."
+    ],
+    [
+     "이 영화는 ___ 것 같아요. (재미있다)",
+     "재미있는",
+     [
+      "재미있은",
+      "재미있어",
+      "재미있할"
+     ],
+     "This movie seems fun."
+    ],
+    [
+     "내일은 ___ 것 같아요. (춥다, guess)",
+     "추울",
+     [
+      "춥을",
+      "춥는",
+      "춥울"
+     ],
+     "I think it'll be cold tomorrow."
+    ]
+   ]
+  },
+  {
+   "id": "h06",
+   "before": "c07",
+   "title": "Become: -아/어지다",
+   "pattern": "A-아/어지다",
+   "why": [
+    "Adjective + 아/어지다 shows a change: \"become / get (warmer, slimmer…)\"."
+   ],
+   "form": [
+    [
+     "Same vowel rule",
+     "많다 → 많아지다 · 따뜻하다 → 따뜻해지다"
+    ],
+    [
+     "Irregulars apply",
+     "쉽다 → 쉬워지다 · 예쁘다 → 예뻐지다"
+    ],
+    [
+     "Past",
+     "날씬해졌어요"
+    ]
+   ],
+   "ex": [
+    [
+     "날씨가 따뜻해졌어요.",
+     "The weather got warm."
+    ],
+    [
+     "운동해서 날씬해졌어요.",
+     "I got slim from working out."
+    ],
+    [
+     "요즘 사람이 많아졌어요.",
+     "There are more people these days."
+    ],
+    [
+     "한국어가 쉬워졌어요.",
+     "Korean has become easier."
+    ],
+    [
+     "방이 깨끗해졌어요.",
+     "The room got clean."
+    ],
+    [
+     "얼굴이 빨개졌어요.",
+     "Her face turned red."
+    ]
+   ],
+   "no": [
+    "With adjectives only here (with verbs it means something else, later).",
+    "For children growing up, Koreans say 많이 컸어요."
+   ],
+   "err": [
+    "날씬하지다 ✗ → 날씬해지다.",
+    "쉽어졌어요 ✗ → 쉬워졌어요."
+   ],
+   "vs": [
+    "따뜻해요 (it is warm) vs 따뜻해졌어요 (it got warm)."
+   ],
+   "q": [
+    [
+     "날씨가 ___. (따뜻하다, became)",
+     "따뜻해졌어요",
+     [
+      "따뜻하졌어요",
+      "따뜻졌어요",
+      "따뜻해줬어요"
+     ],
+     "The weather got warm."
+    ],
+    [
+     "운동해서 ___. (날씬하다, became)",
+     "날씬해졌어요",
+     [
+      "날씬졌어요",
+      "날씬하졌어요",
+      "날씬해했어요"
+     ],
+     "I got slim from working out."
+    ],
+    [
+     "요즘 사람이 ___. (많다, became)",
+     "많아졌어요",
+     [
+      "많어졌어요",
+      "많졌어요",
+      "많아줬어요"
+     ],
+     "There are more people these days."
+    ],
+    [
+     "한국어가 ___. (쉽다, became)",
+     "쉬워졌어요",
+     [
+      "쉽어졌어요",
+      "쉬어졌어요",
+      "쉽졌어요"
+     ],
+     "Korean has become easier."
+    ]
+   ]
+  },
+  {
+   "id": "h07",
+   "before": "c08",
+   "title": "Background & soft but: -(으)ㄴ/는데",
+   "pattern": "V-는데 · A-(으)ㄴ데 · N인데",
+   "why": [
+    "-는데 gives background for what comes next (\"I'm going to the market, do you need anything?\") or a soft contrast (\"It's expensive, but…\"). It's one of the most used endings in spoken Korean."
+   ],
+   "form": [
+    [
+     "Verb, 있다 / 없다",
+     "-는데 → 가는데, 있는데"
+    ],
+    [
+     "Adjective",
+     "-(으)ㄴ데 → 비싼데, 좋은데"
+    ],
+    [
+     "Past",
+     "-았/었는데 → 봤는데"
+    ],
+    [
+     "Noun",
+     "N인데 → 학생인데"
+    ]
+   ],
+   "ex": [
+    [
+     "이 식당은 비싼데 맛있어요.",
+     "This restaurant is expensive, but it's tasty."
+    ],
+    [
+     "지금 마트에 가는데 뭐 필요해요?",
+     "I'm going to the mart now. Do you need anything?"
+    ],
+    [
+     "비가 오는데 우산이 없어요.",
+     "It's raining and I don't have an umbrella."
+    ],
+    [
+     "어제 그 영화를 봤는데 정말 재미있었어요.",
+     "I saw that movie yesterday, and it was really fun."
+    ],
+    [
+     "저는 학생인데 회사에서도 일해요.",
+     "I'm a student, and I also work at a company."
+    ],
+    [
+     "배가 고픈데 같이 밥 먹을까요?",
+     "I'm hungry. Shall we eat together?"
+    ]
+   ],
+   "no": [
+    "For a clear, strong \"but\" use -지만."
+   ],
+   "err": [
+    "비싸는데 ✗ → 비싼데 (adjective).",
+    "재미있은데 ✗ → 재미있는데."
+   ],
+   "vs": [
+    "-지만 (clear contrast) vs -는데 (background / soft contrast)."
+   ],
+   "q": [
+    [
+     "이 식당은 ___ 맛있어요. (비싸다)",
+     "비싼데",
+     [
+      "비싸는데",
+      "비쌀데",
+      "비싸데"
+     ],
+     "This restaurant is expensive, but tasty."
+    ],
+    [
+     "지금 마트에 ___ 뭐 필요해요? (가다)",
+     "가는데",
+     [
+      "간데",
+      "갈데",
+      "가데"
+     ],
+     "I'm going to the mart now. Need anything?"
+    ],
+    [
+     "비가 ___ 우산이 없어요. (오다)",
+     "오는데",
+     [
+      "온데",
+      "올데",
+      "와는데"
+     ],
+     "It's raining and I don't have an umbrella."
+    ],
+    [
+     "배가 ___ 같이 밥 먹을까요? (고프다)",
+     "고픈데",
+     [
+      "고프는데",
+      "고플데",
+      "고파는데"
+     ],
+     "I'm hungry. Shall we eat together?"
+    ]
+   ]
+  },
+  {
+   "id": "h08",
+   "before": "c09",
+   "title": "Before & after: -기 전에 · -(으)ㄴ 후에",
+   "pattern": "V-기 전에 · V-(으)ㄴ 후에 · N 전에 / 후에",
+   "why": [
+    "Two time connectors you'll use every day to tell your routine and stories in order."
+   ],
+   "form": [
+    [
+     "Before",
+     "V-기 전에 → 자기 전에 · N 전에 → 수업 전에"
+    ],
+    [
+     "After (vowel / ㄹ stem)",
+     "V-ㄴ 후에 → 본 후에 · 만든 후에"
+    ],
+    [
+     "After (consonant stem)",
+     "V-은 후에 → 먹은 후에"
+    ],
+    [
+     "After (noun)",
+     "N 후에 → 수업 후에"
+    ]
+   ],
+   "ex": [
+    [
+     "자기 전에 양치해요.",
+     "I brush my teeth before bed."
+    ],
+    [
+     "밥을 먹기 전에 손을 씻으세요.",
+     "Wash your hands before eating."
+    ],
+    [
+     "운동한 후에 물을 많이 마셔요.",
+     "I drink a lot of water after working out."
+    ],
+    [
+     "수업 후에 도서관에 가요.",
+     "I go to the library after class."
+    ],
+    [
+     "결혼하기 전에 서울에 살았어요.",
+     "Before getting married, I lived in Seoul."
+    ],
+    [
+     "영화를 본 후에 같이 저녁 먹어요.",
+     "Let's have dinner together after the movie."
+    ]
+   ],
+   "no": [
+    "The tense goes on the main verb: 먹기 전에 (never 먹었기 전에)."
+   ],
+   "err": [
+    "먹은 전에 ✗ → 먹기 전에.",
+    "먹기 후에 ✗ → 먹은 후에."
+   ],
+   "vs": [
+    "-(으)ㄴ 후에 = -(으)ㄴ 다음에 (more casual) ≈ -고 나서 (Level 2, lesson coming)."
+   ],
+   "q": [
+    [
+     "자___ 전에 양치해요.",
+     "기",
+     [
+      "은",
+      "는",
+      "고"
+     ],
+     "I brush my teeth before bed."
+    ],
+    [
+     "운동___ 후에 물을 많이 마셔요.",
+     "한",
+     [
+      "하기",
+      "하는",
+      "할"
+     ],
+     "I drink a lot of water after working out."
+    ],
+    [
+     "밥을 ___ 전에 손을 씻으세요. (먹다)",
+     "먹기",
+     [
+      "먹은",
+      "먹을",
+      "먹는"
+     ],
+     "Wash your hands before eating."
+    ],
+    [
+     "영화를 ___ 후에 저녁 먹어요. (보다)",
+     "본",
+     [
+      "보기",
+      "볼",
+      "보는"
+     ],
+     "Let's have dinner after the movie."
+    ]
+   ]
+  },
+  {
+   "id": "h09",
+   "before": "c10",
+   "title": "Adjective → adverb: -게",
+   "pattern": "A-게 (크게, 맛있게)",
+   "why": [
+    "Add 게 to an adjective stem to say HOW something is done: \"loudly\", \"deliciously\"."
+   ],
+   "form": [
+    [
+     "Any adjective stem",
+     "크다 → 크게 · 맛있다 → 맛있게 · 늦다 → 늦게"
+    ],
+    [
+     "Some have their own adverb",
+     "빠르다 → 빨리 · 많다 → 많이 · 조용하다 → 조용히 (조용하게 also ok)"
+    ]
+   ],
+   "ex": [
+    [
+     "좀 크게 말해 주세요.",
+     "Please speak a bit louder."
+    ],
+    [
+     "맛있게 드세요!",
+     "Enjoy your meal!"
+    ],
+    [
+     "예쁘게 입었네요!",
+     "You're dressed nicely!"
+    ],
+    [
+     "재미있게 놀았어요.",
+     "I had fun."
+    ],
+    [
+     "쉽게 말해 주세요.",
+     "Please say it simply."
+    ],
+    [
+     "어제 늦게 일어났어요.",
+     "I got up late yesterday."
+    ]
+   ],
+   "no": [
+    "Don't add 게 to words that are already adverbs (빨리, 많이)."
+   ],
+   "err": [
+    "커게 ✗ → 크게 (just the stem + 게)."
+   ],
+   "vs": [
+    "큰 집 (a big house: before a noun) vs 크게 말해요 (speak loudly: how)."
+   ],
+   "q": [
+    [
+     "좀 ___ 말해 주세요. (크다)",
+     "크게",
+     [
+      "커게",
+      "큰게",
+      "크히"
+     ],
+     "Please speak a bit louder."
+    ],
+    [
+     "___ 드세요! (맛있다)",
+     "맛있게",
+     [
+      "맛있이",
+      "맛있는게",
+      "맛있어게"
+     ],
+     "Enjoy your meal!"
+    ],
+    [
+     "어제 ___ 일어났어요. (늦다)",
+     "늦게",
+     [
+      "늦이",
+      "늦은게",
+      "늦어게"
+     ],
+     "I got up late yesterday."
+    ],
+    [
+     "___ 놀았어요. (재미있다)",
+     "재미있게",
+     [
+      "재미있이",
+      "재미있는게",
+      "재미있어게"
+     ],
+     "I had fun."
+    ]
+   ]
+  },
+  {
+   "id": "h10",
+   "before": "c11",
+   "title": "Please don't: -지 마세요",
+   "pattern": "V-지 마세요 · (casual) V-지 마",
+   "why": [
+    "Stem + 지 마세요 = \"please don't…\". It's the polite way to tell someone not to do something."
+   ],
+   "form": [
+    [
+     "Polite",
+     "V-지 마세요 → 가지 마세요"
+    ],
+    [
+     "Casual",
+     "V-지 마 → 울지 마"
+    ],
+    [
+     "하다 verbs",
+     "걱정하지 마세요"
+    ]
+   ],
+   "ex": [
+    [
+     "걱정하지 마세요.",
+     "Don't worry."
+    ],
+    [
+     "여기서 사진을 찍지 마세요.",
+     "Don't take pictures here."
+    ],
+    [
+     "늦지 마세요!",
+     "Don't be late!"
+    ],
+    [
+     "그 개를 만지지 마세요.",
+     "Don't touch that dog."
+    ],
+    [
+     "울지 마.",
+     "Don't cry. (casual)"
+    ],
+    [
+     "포기하지 마세요!",
+     "Don't give up!"
+    ]
+   ],
+   "no": [
+    "\"You don't have to\" is different: -지 않아도 돼요 (next lessons)."
+   ],
+   "err": [
+    "안 가세요 ≠ don't go (it means \"you're not going?\"). Use 가지 마세요."
+   ],
+   "vs": [
+    "가세요 (please go) vs 가지 마세요 (please don't go)."
+   ],
+   "q": [
+    [
+     "___ 마세요. (걱정하다)",
+     "걱정하지",
+     [
+      "걱정하고",
+      "걱정해",
+      "걱정 안"
+     ],
+     "Don't worry."
+    ],
+    [
+     "여기서 사진을 ___ 마세요. (찍다)",
+     "찍지",
+     [
+      "찍고",
+      "찍어",
+      "찍게"
+     ],
+     "Don't take pictures here."
+    ],
+    [
+     "늦___ 마세요!",
+     "지",
+     [
+      "고",
+      "게",
+      "어"
+     ],
+     "Don't be late!"
+    ],
+    [
+     "울지 ___. (casual: don't cry)",
+     "마",
+     [
+      "말",
+      "마세",
+      "마다"
+     ],
+     "Don't cry."
+    ]
+   ]
+  },
+  {
+   "id": "h11",
+   "before": "c13",
+   "title": "I'll (for you): -(으)ㄹ게요",
+   "pattern": "V-(으)ㄹ게요",
+   "why": [
+    "-(으)ㄹ게요 = \"I'll…\" as a promise or decision made with the listener in mind: ordering food, offering help, saying when you'll come back."
+   ],
+   "form": [
+    [
+     "Vowel or ㄹ stem",
+     "갈게요 · 만들게요"
+    ],
+    [
+     "Consonant stem",
+     "먹을게요"
+    ],
+    [
+     "Only about yourself",
+     "제가 할게요"
+    ]
+   ],
+   "ex": [
+    [
+     "내일 다시 올게요.",
+     "I'll come back tomorrow."
+    ],
+    [
+     "저는 사과 주스로 할게요.",
+     "I'll have apple juice."
+    ],
+    [
+     "제가 도와줄게요.",
+     "I'll help you."
+    ],
+    [
+     "늦지 않을게요.",
+     "I won't be late."
+    ],
+    [
+     "여기서 기다릴게요.",
+     "I'll wait here."
+    ],
+    [
+     "먼저 갈게요.",
+     "I'll go first. (I'm leaving.)"
+    ]
+   ],
+   "no": [
+    "Never about other people: 민수가 갈게요 ✗.",
+    "Not for predictions: 내일 비가 올게요 ✗ → 올 거예요."
+   ],
+   "err": [
+    "할께요 ✗ (common misspelling) → 할게요.",
+    "먹ㄹ게요 ✗ → 먹을게요."
+   ],
+   "vs": [
+    "-(으)ㄹ게요 (I'll — promise / decision for you) vs -(으)ㄹ 거예요 (plan or prediction)."
+   ],
+   "q": [
+    [
+     "내일 다시 ___. (오다, I'll)",
+     "올게요",
+     [
+      "오을게요",
+      "올께요",
+      "와게요"
+     ],
+     "I'll come back tomorrow."
+    ],
+    [
+     "저는 사과 주스로 ___. (I'll have)",
+     "할게요",
+     [
+      "하을게요",
+      "할께요",
+      "해게요"
+     ],
+     "I'll have apple juice."
+    ],
+    [
+     "제가 ___. (I'll help you)",
+     "도와줄게요",
+     [
+      "도와주을게요",
+      "도와줄께요",
+      "돕을게요"
+     ],
+     "I'll help you."
+    ],
+    [
+     "내일 비가 ___. (prediction)",
+     "올 거예요",
+     [
+      "올게요",
+      "오을게요",
+      "와게요"
+     ],
+     "It'll probably rain tomorrow."
+    ]
+   ]
+  },
+  {
+   "id": "h12",
+   "before": "c14",
+   "title": "May / must not: -아/어도 되다 · -(으)면 안 되다",
+   "pattern": "V-아/어도 돼요 · V-(으)면 안 돼요 · 안 V-아/어도 돼요",
+   "why": [
+    "Permission and prohibition: \"Can I…?\", \"You can't…\", \"You don't have to…\"."
+   ],
+   "form": [
+    [
+     "May",
+     "V-아/어도 돼요 → 앉아도 돼요?"
+    ],
+    [
+     "Must not",
+     "V-(으)면 안 돼요 → 먹으면 안 돼요"
+    ],
+    [
+     "Don't have to",
+     "안 V-아/어도 돼요 → 안 와도 돼요"
+    ]
+   ],
+   "ex": [
+    [
+     "여기 앉아도 돼요?",
+     "May I sit here?"
+    ],
+    [
+     "사진을 찍어도 돼요?",
+     "Can I take a picture?"
+    ],
+    [
+     "네, 찍어도 돼요.",
+     "Yes, you can."
+    ],
+    [
+     "여기서 음식을 먹으면 안 돼요.",
+     "You can't eat here."
+    ],
+    [
+     "내일은 안 와도 돼요.",
+     "You don't have to come tomorrow."
+    ],
+    [
+     "이 옷 입어 봐도 돼요?",
+     "Can I try this on?"
+    ]
+   ],
+   "no": [
+    "Spelling: 돼요, never 되요."
+   ],
+   "err": [
+    "앉으도 ✗ → 앉아도 (vowel rule).",
+    "먹면 안 돼요 ✗ → 먹으면."
+   ],
+   "vs": [
+    "-아/어야 돼요 (must) vs -아/어도 돼요 (may) vs -(으)면 안 돼요 (must not)."
+   ],
+   "q": [
+    [
+     "여기 ___ 돼요? (앉다)",
+     "앉아도",
+     [
+      "앉어도",
+      "앉으도",
+      "앉고도"
+     ],
+     "May I sit here?"
+    ],
+    [
+     "여기서 음식을 ___ 안 돼요. (먹다)",
+     "먹으면",
+     [
+      "먹면",
+      "먹어면",
+      "먹어도"
+     ],
+     "You can't eat here."
+    ],
+    [
+     "내일은 안 ___ 돼요. (오다, don't have to)",
+     "와도",
+     [
+      "오도",
+      "와야",
+      "오면"
+     ],
+     "You don't have to come tomorrow."
+    ],
+    [
+     "사진을 찍어도 ___?",
+     "돼요",
+     [
+      "되요",
+      "해요",
+      "있어요"
+     ],
+     "Can I take a picture?"
+    ]
+   ]
+  },
+  {
+   "id": "h13",
+   "before": "c16",
+   "title": "Doing as a noun: -는 것 · -기",
+   "pattern": "V-는 것 · V-기",
+   "why": [
+    "To talk about an activity as a thing (\"I like cooking\", \"Speaking is hard\"), turn the verb into a noun with -는 것 or -기."
+   ],
+   "form": [
+    [
+     "-는 것 (any activity)",
+     "요리하는 것을 좋아해요 (spoken: 요리하는 걸)"
+    ],
+    [
+     "-기 (skills, lists, with 쉽다 / 어렵다)",
+     "말하기, 듣기 · 읽기 쉬워요"
+    ],
+    [
+     "Spoken short forms",
+     "것을 → 걸 · 것이 → 게 · 것이에요 → 거예요"
+    ]
+   ],
+   "ex": [
+    [
+     "저는 요리하는 것을 좋아해요.",
+     "I like cooking."
+    ],
+    [
+     "저는 음악 듣는 것을 좋아해요.",
+     "I like listening to music."
+    ],
+    [
+     "한국어는 말하기가 어려워요.",
+     "In Korean, speaking is hard."
+    ],
+    [
+     "이 책은 읽기 쉬워요.",
+     "This book is easy to read."
+    ],
+    [
+     "운동하는 것이 건강에 좋아요.",
+     "Exercising is good for your health."
+    ],
+    [
+     "친구와 여행하는 걸 좋아해요.",
+     "I like traveling with friends."
+    ]
+   ],
+   "no": [
+    "If a noun already exists, just use it: 수영을 좋아해요 (swimming)."
+   ],
+   "err": [
+    "요리하는 좋아해요 ✗ → 요리하는 것을 좋아해요.",
+    "듣다 is irregular before vowels only: 듣는 것 (not 들는 것)."
+   ],
+   "vs": [
+    "-는 것 (general) vs -기 (skills, with easy/hard, lists)."
+   ],
+   "q": [
+    [
+     "저는 요리하는 ___ 좋아해요.",
+     "것을",
+     [
+      "기를",
+      "는것을",
+      "을"
+     ],
+     "I like cooking."
+    ],
+    [
+     "이 책은 ___ 쉬워요. (읽다)",
+     "읽기",
+     [
+      "읽는",
+      "읽은",
+      "읽고"
+     ],
+     "This book is easy to read."
+    ],
+    [
+     "한국어는 ___가 어려워요. (speaking)",
+     "말하기",
+     [
+      "말하는",
+      "말한",
+      "말해"
+     ],
+     "In Korean, speaking is hard."
+    ],
+    [
+     "음악 ___ 것을 좋아해요. (듣다)",
+     "듣는",
+     [
+      "들는",
+      "듣기",
+      "들은"
+     ],
+     "I like listening to music."
+    ]
+   ]
+  },
+  {
+   "id": "h14",
+   "before": "c17",
+   "title": "Because (emphatic): -기 때문에",
+   "pattern": "V/A-기 때문에 · N 때문에 · N이기 때문에",
+   "why": [
+    "-기 때문에 gives a reason with emphasis. It's common in writing, news and serious explanations."
+   ],
+   "form": [
+    [
+     "Any stem",
+     "-기 때문에 → 오기 때문에"
+    ],
+    [
+     "Past",
+     "-았/었기 때문에 → 걸었기 때문에"
+    ],
+    [
+     "Because of (noun)",
+     "N 때문에 → 비 때문에"
+    ],
+    [
+     "Because it is (noun)",
+     "N이기 때문에 → 학생이기 때문에"
+    ]
+   ],
+   "ex": [
+    [
+     "비가 오기 때문에 집에 있어요.",
+     "Because it's raining, I'm staying home."
+    ],
+    [
+     "시간이 없기 때문에 택시를 탔어요.",
+     "I took a taxi because I had no time."
+    ],
+    [
+     "어제 많이 걸었기 때문에 다리가 아파요.",
+     "My legs hurt because I walked a lot yesterday."
+    ],
+    [
+     "내일 시험이 있기 때문에 공부해야 해요.",
+     "I have to study because I have an exam tomorrow."
+    ],
+    [
+     "비 때문에 늦었어요.",
+     "I was late because of the rain."
+    ],
+    [
+     "학생이기 때문에 할인을 받았어요.",
+     "I got a discount because I'm a student."
+    ]
+   ],
+   "no": [
+    "Like -아/어서, not before commands or suggestions (use -(으)니까)."
+   ],
+   "err": [
+    "비가 때문에 ✗ → 비 때문에 (noun) or 비가 오기 때문에 (clause)."
+   ],
+   "vs": [
+    "-아/어서 (everyday) · -기 때문에 (emphatic, formal) · -(으)니까 (before requests)."
+   ],
+   "q": [
+    [
+     "비가 ___ 때문에 집에 있어요.",
+     "오기",
+     [
+      "와서",
+      "오는",
+      "온"
+     ],
+     "Because it's raining, I'm staying home."
+    ],
+    [
+     "어제 많이 ___ 때문에 다리가 아파요. (걷다, past)",
+     "걸었기",
+     [
+      "걷었기",
+      "걸기",
+      "걷기었"
+     ],
+     "My legs hurt because I walked a lot yesterday."
+    ],
+    [
+     "___ 때문에 늦었어요. (because of the rain)",
+     "비",
+     [
+      "비가",
+      "비를",
+      "비가 오"
+     ],
+     "I was late because of the rain."
+    ],
+    [
+     "학생___ 때문에 할인을 받았어요.",
+     "이기",
+     [
+      "기",
+      "이어서",
+      "인"
+     ],
+     "I got a discount because I'm a student."
+    ]
+   ]
+  },
+  {
+   "id": "h15",
+   "before": "c18",
+   "title": "While: -(으)면서",
+   "pattern": "V-(으)면서",
+   "why": [
+    "-(으)면서 = doing two things at the same time (\"I study while listening to music\")."
+   ],
+   "form": [
+    [
+     "Vowel or ㄹ stem",
+     "보면서 · 만들면서"
+    ],
+    [
+     "Consonant stem",
+     "먹으면서"
+    ],
+    [
+     "Irregulars apply",
+     "듣다 → 들으면서 · 걷다 → 걸으면서"
+    ]
+   ],
+   "ex": [
+    [
+     "음악을 들으면서 공부해요.",
+     "I study while listening to music."
+    ],
+    [
+     "밥을 먹으면서 텔레비전을 봐요.",
+     "I watch TV while eating."
+    ],
+    [
+     "걸으면서 전화해요.",
+     "I talk on the phone while walking."
+    ],
+    [
+     "노래를 부르면서 요리해요.",
+     "I cook while singing."
+    ],
+    [
+     "그녀는 웃으면서 말했어요.",
+     "She said it with a smile."
+    ],
+    [
+     "운전하면서 휴대폰을 보지 마세요.",
+     "Don't look at your phone while driving."
+    ]
+   ],
+   "no": [
+    "Both actions must be done by the same person."
+   ],
+   "err": [
+    "듣으면서 ✗ → 들으면서.",
+    "먹면서 ✗ → 먹으면서."
+   ],
+   "vs": [
+    "-(으)면서 (at the same time) vs -고 (one after the other)."
+   ],
+   "q": [
+    [
+     "음악을 ___ 공부해요. (듣다)",
+     "들으면서",
+     [
+      "듣으면서",
+      "듣면서",
+      "들면서"
+     ],
+     "I study while listening to music."
+    ],
+    [
+     "밥을 ___ 텔레비전을 봐요. (먹다)",
+     "먹으면서",
+     [
+      "먹면서",
+      "먹어면서",
+      "먹고면서"
+     ],
+     "I watch TV while eating."
+    ],
+    [
+     "노래를 ___ 요리해요. (부르다)",
+     "부르면서",
+     [
+      "부르으면서",
+      "불러면서",
+      "불으면서"
+     ],
+     "I cook while singing."
+    ],
+    [
+     "운전___ 휴대폰을 보지 마세요.",
+     "하면서",
+     [
+      "해면서",
+      "하으면서",
+      "한면서"
+     ],
+     "Don't look at your phone while driving."
+    ]
+   ]
+  },
+  {
+   "id": "h16",
+   "before": "c19",
+   "title": "After finishing: -고 나서",
+   "pattern": "V-고 나서",
+   "why": [
+    "-고 나서 = \"after (finishing) doing\": first one thing is complete, then the next."
+   ],
+   "form": [
+    [
+     "Any verb stem",
+     "먹고 나서 · 하고 나서"
+    ],
+    [
+     "Tense",
+     "only on the last verb: 먹고 나서 양치했어요"
+    ]
+   ],
+   "ex": [
+    [
+     "밥을 먹고 나서 양치해요.",
+     "I brush my teeth after eating."
+    ],
+    [
+     "숙제를 하고 나서 게임을 해요.",
+     "I play games after doing my homework."
+    ],
+    [
+     "운동하고 나서 물을 마셔요.",
+     "I drink water after working out."
+    ],
+    [
+     "영화가 끝나고 나서 저녁을 먹었어요.",
+     "We had dinner after the movie ended."
+    ],
+    [
+     "퇴근하고 나서 친구를 만났어요.",
+     "I met a friend after work."
+    ],
+    [
+     "손을 씻고 나서 드세요.",
+     "Eat after washing your hands."
+    ]
+   ],
+   "no": [
+    "Never put the past inside: 먹었고 나서 ✗."
+   ],
+   "err": [
+    "먹은 나서 ✗ → 먹고 나서."
+   ],
+   "vs": [
+    "-고 나서 ≈ -(으)ㄴ 후에 (after). -고 alone can also just mean \"and\"."
+   ],
+   "q": [
+    [
+     "밥을 ___ 나서 양치해요. (먹다)",
+     "먹고",
+     [
+      "먹은",
+      "먹어",
+      "먹기"
+     ],
+     "I brush my teeth after eating."
+    ],
+    [
+     "운동___ 나서 물을 마셔요.",
+     "하고",
+     [
+      "한",
+      "해",
+      "하기"
+     ],
+     "I drink water after working out."
+    ],
+    [
+     "숙제를 하고 ___ 게임을 해요.",
+     "나서",
+     [
+      "나고",
+      "난서",
+      "나면서"
+     ],
+     "I play games after doing my homework."
+    ],
+    [
+     "손을 ___ 나서 드세요. (씻다)",
+     "씻고",
+     [
+      "씻은",
+      "씻어",
+      "씻기"
+     ],
+     "Eat after washing your hands."
+    ]
+   ]
+  },
+  {
+   "id": "h17",
+   "before": "c20",
+   "title": "Casual speech (반말)",
+   "pattern": "-아/어 · N(이)야 · -자 · 응 / 아니",
+   "why": [
+    "With close friends, younger people and family, Koreans drop the polite 요. Dramas are full of it, so understanding it is essential."
+   ],
+   "form": [
+    [
+     "Statements & questions",
+     "drop 요: 가요 → 가 · 먹었어요 → 먹었어"
+    ],
+    [
+     "Nouns",
+     "이에요/예요 → 이야/야: 학생이야, 친구야"
+    ],
+    [
+     "Yes / no",
+     "네 → 응 · 아니요 → 아니"
+    ],
+    [
+     "Let's",
+     "-자 → 가자, 먹자"
+    ],
+    [
+     "Don't",
+     "-지 마 → 하지 마"
+    ],
+    [
+     "I / you",
+     "나 · 너 (not 저)"
+    ]
+   ],
+   "ex": [
+    [
+     "뭐 해?",
+     "What are you doing?"
+    ],
+    [
+     "밥 먹었어?",
+     "Did you eat?"
+    ],
+    [
+     "나 지금 바빠.",
+     "I'm busy right now."
+    ],
+    [
+     "이건 내 가방이야.",
+     "This is my bag."
+    ],
+    [
+     "응, 알았어.",
+     "Yeah, got it."
+    ],
+    [
+     "같이 가자!",
+     "Let's go together!"
+    ]
+   ],
+   "no": [
+    "Never with strangers, elders or bosses unless they invite you (말 편하게 하세요). Using it wrongly sounds rude."
+   ],
+   "err": [
+    "Mixing levels: 저는 바빠 ✗ → 나는 바빠 (casual) or 저는 바빠요 (polite)."
+   ],
+   "vs": [
+    "가요 (polite) vs 가 (casual) vs 갑니다 (formal)."
+   ],
+   "q": [
+    [
+     "밥 ___? (casual: did you eat?)",
+     "먹었어",
+     [
+      "먹었어요",
+      "먹었습니다",
+      "먹었냐요"
+     ],
+     "Did you eat?"
+    ],
+    [
+     "나는 학생___. (casual)",
+     "이야",
+     [
+      "야",
+      "이에요",
+      "이요"
+     ],
+     "I'm a student."
+    ],
+    [
+     "___, 알았어. (casual yes)",
+     "응",
+     [
+      "네",
+      "예",
+      "그래요"
+     ],
+     "Yeah, got it."
+    ],
+    [
+     "같이 ___! (let's go, casual)",
+     "가자",
+     [
+      "가요자",
+      "가세요",
+      "갈자"
+     ],
+     "Let's go together!"
+    ]
+   ]
+  }
+ ]
 }

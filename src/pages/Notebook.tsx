@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { db, today, type Note } from '../db'
-import { GRAMMAR_BY_ID, type Unit } from '../content'
+import { GRAMMAR_BY_ID, UNITS, type Unit } from '../content'
 import { PlayBtn } from '../components/Ko'
 import { notesOf, pathOverview, UNIT_BY_ID, isLearned, type LevelInfo } from '../progress'
 
@@ -15,15 +15,31 @@ interface Task {
   items: Item[]
 }
 
-/** Builds notebook tasks from what the unit taught (stable for each unit). */
-export function makeTasks(unit: Unit, notes: Note[]): Task[] {
+/** The grammar lesson right before a unit in the path (the pattern to practice with its words). */
+function recentGrammar(unit: Unit) {
+  const i = UNITS.findIndex((u) => u.id === unit.id)
+  for (let k = i - 1; k >= 0; k--) if (UNITS[k].kind === 'grammar') return GRAMMAR_BY_ID.get(UNITS[k].id)
+  return undefined
+}
+/** The vocabulary unit right before a grammar lesson (words to build sentences with). */
+function previousVocab(unit: Unit) {
+  const i = UNITS.findIndex((u) => u.id === unit.id)
+  for (let k = i - 1; k >= 0; k--) if (UNITS[k].kind === 'vocab' && UNITS[k].level > 0) return UNITS[k]
+  return UNITS.find((u) => u.id === 'b01')
+}
+
+/**
+ * Notebook tasks you can check yourself (no AI needed), built from what the unit taught:
+ * copying aloud, dictation, writing full sentences with an answer key, and building your own sentence with a model to compare.
+ */
+export async function makeTasks(unit: Unit, notes: Note[]): Promise<Task[]> {
   const letters = notes.filter((n) => n.kind === 'letter')
   const readings = notes.filter((n) => n.kind === 'reading')
   const words = notes.filter((n) => n.kind === 'word' && n.ex?.ko)
   const grammar = notes.filter((n) => n.kind === 'grammar' && n.ex)
   if (letters.length)
     return [
-      { title: 'Write each letter 5 times', how: 'Say its sound out loud every time you write it. Follow the stroke order: top to bottom, left to right.', items: letters.map((n) => ({ prompt: `${n.ko}  (${n.en})`, play: n.ex?.ko })) },
+      { title: 'Write each letter 5 times', how: 'Say its sound out loud every time. Stroke order: top to bottom, left to right.', items: letters.map((n) => ({ prompt: n.ko, play: n.ex?.ko })) },
       { title: 'Syllable dictation', how: 'Play, write the syllable you hear, then check.', items: letters.filter((_, i) => i % 2 === 0).slice(0, 8).map((n, i) => ({ prompt: `#${i + 1}`, play: n.ex?.ko, answer: n.ex?.ko })) },
     ]
   if (readings.length)
@@ -33,15 +49,27 @@ export function makeTasks(unit: Unit, notes: Note[]): Task[] {
     ]
   if (grammar.length) {
     const g = GRAMMAR_BY_ID.get(unit.id)
+    const pv = previousVocab(unit)
+    const vocab = pv ? ((await notesOf([pv.id])) as Note[]).filter((n) => n.kind === 'word') : []
     return [
-      { title: 'Write it in Korean', how: `Use ${g?.pattern ?? 'the pattern'}. Write the whole sentence, then check and correct in another color.`, items: grammar.slice(0, 5).map((n) => ({ prompt: n.en, play: n.ex!.ko, answer: n.ex!.ko })) },
-      { title: 'About your life', how: `Write 3 TRUE sentences about yourself using ${g?.pattern ?? 'this pattern'}. Short and simple is perfect.`, items: [{ prompt: 'Example: ' + (g?.ex[0]?.[0] ?? '') + ' — ' + (g?.ex[0]?.[1] ?? '') }] },
+      { title: 'Copy 3 times, out loud', how: 'Write each sentence 3 times while saying it. Underline the grammar part.', items: (g?.ex ?? []).slice(0, 2).map(([ko, en]) => ({ prompt: `${ko}  (${en})`, play: ko })) },
+      { title: 'Write the full sentence', how: 'Write the WHOLE sentence with the right form, then check. Correct mistakes in another color.', items: grammar.slice(0, 5).map((n) => ({ prompt: `${n.ko}  (${n.en})`, play: n.ex!.ko, answer: n.ex!.ko })) },
+      {
+        title: 'Build your own sentence',
+        how: `For each word, write one sentence using ${g?.pattern ?? 'this pattern'}. Then compare with the model: did you use the word, the pattern, and the right particles?`,
+        items: vocab.slice(0, 3).map((n, k) => ({ prompt: `${n.ko.split(' / ')[0]} (${n.en})`, answer: `Model with the pattern: ${g?.ex[(k + 2) % (g?.ex.length || 1)]?.[0] ?? ''}  ·  Model with the word: ${n.ex?.ko ?? ''}` })),
+      },
     ]
   }
+  const g = recentGrammar(unit)
   return [
-    { title: 'Dictation', how: 'Play each sentence (🐢 if needed), write it, then check and correct in another color.', items: words.slice(0, 4).map((n, i) => ({ prompt: `#${i + 1}`, play: n.ex!.ko, answer: n.ex!.ko })) },
-    { title: 'Write it in Korean', how: 'Translate into Korean. Then check: small differences (word order, particles) are normal; note them.', items: words.slice(4, 7).map((n) => ({ prompt: n.ex!.en, play: n.ex!.ko, answer: n.ex!.ko })) },
-    { title: 'Your own sentences', how: 'Write 3 sentences about your life using at least one of these words each.', items: [{ prompt: words.slice(7, 12).map((n) => `${n.ko.split(' / ')[0]} (${n.en})`).join(' · ') || words.slice(0, 5).map((n) => n.ko).join(' · ') }] },
+    { title: 'Copy 3 times, out loud', how: 'Write each sentence 3 times while saying it. Underline the new word.', items: words.slice(0, 3).map((n) => ({ prompt: `${n.ex!.ko}  (${n.ex!.en})`, play: n.ex!.ko })) },
+    { title: 'Dictation', how: 'Play each sentence (🐢 if needed), write it, then check and correct in another color.', items: words.slice(3, 7).map((n, i) => ({ prompt: `#${i + 1}`, play: n.ex!.ko, answer: n.ex!.ko })) },
+    {
+      title: 'Build your own sentence',
+      how: g ? `Write one sentence with each word, using ${g.pattern} (your latest grammar). Then compare with the model sentence.` : 'Write one sentence with each word. Then compare with the model sentence.',
+      items: words.slice(7, 11).map((n) => ({ prompt: `${n.ko.split(' / ')[0]} (${n.en})`, answer: `Model: ${n.ex!.ko} (${n.ex!.en})` })),
+    },
   ]
 }
 
@@ -67,7 +95,7 @@ export function NotebookList({ go }: { go: (r: string) => void }) {
   return (
     <div className="page">
       <h1>✍️ Notebook</h1>
-      <p className="muted small">Handwriting makes words stick: you have to recall every letter. Each unit you finish gets a short notebook task (~10 min). Write by hand, then check here and correct in another color.</p>
+      <p className="muted small">Handwriting makes words stick: you have to recall every letter. Each unit you finish gets a short notebook task (~10 min): copy out loud, dictation, full sentences and your own sentences. Everything has an answer or a model to check yourself, so no one needs to correct it.</p>
       {open.length === 0 && <p className="muted">Finish your first unit to get your first notebook task.</p>}
       <div className="units">
         {open.map((r) => (
@@ -90,10 +118,9 @@ export function Notebook({ unitId, go }: { unitId: string; go: (r: string) => vo
   const unit = UNIT_BY_ID.get(unitId)
   const [tasks, setTasks] = useState<Task[] | null>(null)
   const [shown, setShown] = useState<Set<string>>(new Set())
-  const [msg, setMsg] = useState('')
 
   useEffect(() => {
-    if (unit) notesOf([unitId]).then((n) => setTasks(makeTasks(unit, n)))
+    if (unit) notesOf([unitId]).then((n) => makeTasks(unit, n)).then(setTasks)
   }, [unitId]) // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!unit) return <div className="page">Unit not found.</div>
@@ -105,12 +132,6 @@ export function Notebook({ unitId, go }: { unitId: string; go: (r: string) => vo
     await db.kv.put({ key: 'writes', value: w })
     await db.kv.put({ key: 'writeDay', value: today() })
     go('#/next')
-  }
-
-  const copyPrompt = () => {
-    const lines = tasks.map((t, i) => `${i + 1}. ${t.title}: ${t.how}\n` + t.items.map((it, k) => `   ${k + 1}) ${it.prompt}${it.answer ? `  → model: ${it.answer}` : ''}`).join('\n')).join('\n')
-    const p = `I'm learning Korean (beginner, around TOPIK 1). I'll send a photo of my handwritten notebook for these tasks:\n${lines}\n\nPlease: (1) read my handwriting and tell me if any letter is badly formed, (2) correct spelling, particles and grammar, (3) for my own sentences, give a natural version. Explain each mistake in one line in English. Be encouraging but precise.`
-    navigator.clipboard.writeText(p).then(() => setMsg('Copied. In the Claude app: paste it, attach a photo of your notebook, send.'))
   }
 
   return (
@@ -151,14 +172,6 @@ export function Notebook({ unitId, go }: { unitId: string; go: (r: string) => vo
           </div>
         </section>
       ))}
-      <section className="card">
-        <h3>Want a correction?</h3>
-        <p className="small muted">Free with your Claude plan: copy this prompt, then send it with a photo of your notebook in the Claude app.</p>
-        <button className="btn small" onClick={copyPrompt}>
-          Copy correction prompt
-        </button>
-        {msg && <p className="ok small">{msg}</p>}
-      </section>
       <button className="btn primary big block" onClick={done}>
         I wrote it ✓
       </button>

@@ -3,6 +3,7 @@ import { db, getSettings, isStudied, today, type DayLog, type Settings } from '.
 import { buildSession, revive, type Session } from '../srs'
 import { getPlacements, nextTestDate, type PlacementResult } from '../placement'
 import { exportBackup } from '../backup'
+import { todayPlan, type PlanItem } from '../progress'
 import { nextStep, pathOverview, skipPlacement, stepLabel, stepRoute, updateUnit, type Step, type UnitInfo } from '../progress'
 
 // Approximate vocabulary targets (estimates from TOPIK word lists; recalibrated by the monthly test).
@@ -37,6 +38,7 @@ export function Dashboard({ go }: { go: (r: string) => void }) {
   const [step, setStep] = useState<Step | null>(null)
   const [unit, setUnit] = useState<UnitInfo | undefined>()
   const [backupDue, setBackupDue] = useState(false)
+  const [plan, setPlan] = useState<PlanItem[]>([])
 
   useEffect(() => {
     ;(async () => {
@@ -66,6 +68,7 @@ export function Dashboard({ go }: { go: (r: string) => void }) {
       setLast(lastTest)
       setStep(await nextStep())
       setUnit((await pathOverview()).current)
+      setPlan(await todayPlan())
       const lb = (await db.kv.get('lastBackup'))?.value as string | undefined
       const nRev = await db.reviews.count()
       setBackupDue(nRev > 20 && (!lb || Date.now() - new Date(lb).getTime() > 7 * 86400e3))
@@ -143,6 +146,26 @@ export function Dashboard({ go }: { go: (r: string) => void }) {
             )}
           </div>
         </div>
+        {plan.length > 0 && (
+          <div className="card today">
+            <div className="row between">
+              <strong>Today</strong>
+              <span className="muted small">
+                {plan.filter((p) => !p.bonus && p.done).length}/{plan.filter((p) => !p.bonus).length} essentials done
+              </span>
+            </div>
+            {plan.map((p, k) => (
+              <a key={k} className={`todo ${p.done ? 'done' : ''} ${p.href ? '' : 'nolink'}`} href={p.href ?? undefined}>
+                <span className="todo-box">{p.done ? '✓' : p.bonus ? '+' : '○'}</span>
+                <span className="todo-text">
+                  {p.label}
+                  {p.detail && <span className="muted small"> · {p.detail}</span>}
+                </span>
+                {p.bonus && !p.done && <span className="tag">good day</span>}
+              </a>
+            ))}
+          </div>
+        )}
         {unit && (
           <button className="card link unit-now" onClick={() => go('#/path')}>
             <div className="row between">

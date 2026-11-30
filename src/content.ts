@@ -5,7 +5,7 @@ import hangulDeck from '../content/decks/hangul.json'
 import curriculumSrc from '../content/curriculum.txt?raw'
 import grammarSrc from '../content/grammar.json'
 
-export const CONTENT_VERSION = 3
+export const CONTENT_VERSION = 4
 
 export interface Unit {
   id: string

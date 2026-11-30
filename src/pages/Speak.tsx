@@ -61,25 +61,88 @@ function diff(target: string, said: string) {
   })
 }
 
+// One microphone stream for the whole page: opening the mic for every take loses the first syllables on phones.
+let sharedStream: MediaStream | null = null
+async function micStream() {
+  if (sharedStream && sharedStream.getTracks().some((t) => t.readyState === 'live')) return sharedStream
+  sharedStream = await navigator.mediaDevices.getUserMedia({
+    // phone "call" processing (noise suppression / echo cancellation) can cut quiet speech; keep the voice natural
+    audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: true },
+  })
+  return sharedStream
+}
+export function releaseMic() {
+  sharedStream?.getTracks().forEach((t) => t.stop())
+  sharedStream = null
+}
+
+function pickMime() {
+  const types = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus']
+  return types.find((t) => typeof MediaRecorder !== 'undefined' && MediaRecorder.isTypeSupported?.(t)) ?? ''
+}
+
 function useRecorder() {
   const [rec, setRec] = useState<MediaRecorder | null>(null)
   const [url, setUrl] = useState<string | null>(null)
+  const [level, setLevel] = useState(0)
+  const [secs, setSecs] = useState(0)
   const chunks = useRef<Blob[]>([])
+  const raf = useRef(0)
+  const timer = useRef(0)
+
   const start = async () => {
-    const stream = await navigator.mediaDevices.getUserMedia({ audio: true })
-    const r = new MediaRecorder(stream)
+    stopAllAudio()
+    const stream = await micStream()
+    const mime = pickMime()
+    const r = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream)
     chunks.current = []
-    r.ondataavailable = (e) => chunks.current.push(e.data)
+    r.ondataavailable = (e) => e.data.size && chunks.current.push(e.data)
     r.onstop = () => {
-      stream.getTracks().forEach((t) => t.stop())
-      setUrl(URL.createObjectURL(new Blob(chunks.current, { type: r.mimeType })))
+      cancelAnimationFrame(raf.current)
+      clearInterval(timer.current)
+      setLevel(0)
+      setUrl(URL.createObjectURL(new Blob(chunks.current, { type: r.mimeType || 'audio/webm' })))
       setRec(null)
     }
-    r.start()
+    // live input level, so you can see the mic is hearing you
+    try {
+      const ctx = new AudioContext()
+      const an = ctx.createAnalyser()
+      ctx.createMediaStreamSource(stream).connect(an)
+      const buf = new Uint8Array(an.fftSize)
+      const tick = () => {
+        an.getByteTimeDomainData(buf)
+        let peak = 0
+        for (const v of buf) peak = Math.max(peak, Math.abs(v - 128))
+        setLevel(Math.min(1, peak / 64))
+        raf.current = requestAnimationFrame(tick)
+      }
+      tick()
+      r.addEventListener('stop', () => ctx.close())
+    } catch {
+      /* meter is optional */
+    }
+    setSecs(0)
+    const t0 = Date.now()
+    timer.current = window.setInterval(() => {
+      const s = (Date.now() - t0) / 1000
+      setSecs(s)
+      if (s > 20) r.stop() // safety: max 20 s per take
+    }, 200)
+    r.start(250) // collect data every 250 ms so nothing is lost at the end
     setRec(r)
   }
-  const stop = () => rec?.stop()
-  return { recording: !!rec, url, start, stop, reset: () => setUrl(null) }
+  const stop = () => rec?.state === 'recording' && rec.stop()
+  return { recording: !!rec, url, level, secs, start, stop }
+}
+
+function stopAllAudio() {
+  document.querySelectorAll('audio').forEach((a) => a.pause())
+  try {
+    speechSynthesis.cancel()
+  } catch {
+    /* ignore */
+  }
 }
 
 // ---------- one sentence ----------
@@ -95,6 +158,7 @@ function SpeakItem({ ko, en, hideKo, onDone }: { ko: string; en: string; hideKo?
     setErr('')
     setChecking(true)
     try {
+      releaseMic() // speech recognition needs the microphone for itself
       const said = await recognize()
       setResult({ said, score: said ? similarity(ko, said) : 0 })
       if (!said) setErr("I didn't catch anything. Speak right after tapping, a bit louder.")
@@ -135,19 +199,22 @@ function SpeakItem({ ko, en, hideKo, onDone }: { ko: string; en: string; hideKo?
         <div className="step-row">
           <span className="step-n">2</span>
           {r.recording ? (
-            <button className="btn primary rec" onClick={r.stop}>
-              ■ Stop
-            </button>
+            <>
+              <button className="btn primary rec" onClick={r.stop}>
+                ■ Stop · {r.secs.toFixed(0)}s
+              </button>
+              <span className="meter" aria-label="Microphone level">
+                <span style={{ width: `${Math.round(r.level * 100)}%` }} />
+              </span>
+            </>
           ) : (
-            <button className="btn" onClick={() => r.start().catch(() => setErr('Microphone permission was denied.'))}>
-              ● Record yourself
+            <button className="btn" onClick={() => r.start().catch(() => setErr('Could not open the microphone. Allow microphone access for this site in the browser settings.'))}>
+              ● {r.url ? 'Record again' : 'Record yourself'}
             </button>
           )}
-          {r.url && (
+          {r.url && !r.recording && (
             <>
-              <button className="btn small" onClick={() => new Audio(r.url!).play()}>
-                ▶ My voice
-              </button>
+              <audio className="my-voice" src={r.url} controls preload="auto" />
               <button className="btn small ghost" onClick={async () => { await speakWait(ko); new Audio(r.url!).play() }}>
                 ⇄ Compare
               </button>
@@ -197,6 +264,8 @@ export function Speak({ go }: { go: (r: string) => void }) {
   const [role, setRole] = useState('')
   const [hideKo, setHideKo] = useState(false)
   const [vocab, setVocab] = useState<Note[]>([])
+
+  useEffect(() => () => releaseMic(), [])
 
   useEffect(() => {
     ;(async () => {

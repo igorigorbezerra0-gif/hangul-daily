@@ -194,6 +194,60 @@ export async function nextStep(opts: { extra?: boolean } = {}): Promise<Step> {
   return s
 }
 
+export interface PlanItem {
+  label: string
+  detail?: string
+  href?: string
+  done: boolean
+  bonus?: boolean
+}
+
+/** Everything for today, in order: the checklist on the Home page. */
+export async function todayPlan(): Promise<PlanItem[]> {
+  const [session, ov, settings, day, path, reads, kv] = await Promise.all([
+    buildSession(),
+    pathOverview(),
+    getSettings(),
+    db.days.get(today()),
+    getPath(),
+    getReads(),
+    db.kv.bulkGet(['speakDay', 'writeDay', 'writes']),
+  ])
+  const items: PlanItem[] = []
+  const due = session.queue.length
+  items.push({ label: due ? `Reviews · ${due} cards` : 'Reviews', detail: due ? 'First: protect what you already know' : 'All caught up', href: due ? '#/review' : undefined, done: due === 0 })
+  const cur = ov.current
+  const unitForToday = cur && !isLearned(cur) ? cur : ov.ahead && !isLearned(ov.ahead) ? ov.ahead : undefined
+  if (unitForToday) {
+    if (unitForToday.unit.kind === 'grammar' && !unitForToday.read) {
+      const doneToday = path.lastGrammarDay === today()
+      items.push({ label: `Grammar lesson · ${unitForToday.unit.title}`, detail: doneToday ? 'One per day: next one tomorrow' : '~8 min', href: doneToday ? undefined : `#/grammar/${unitForToday.unit.id}`, done: doneToday })
+    } else {
+      const learned = day?.newCards ?? 0
+      const done = learned >= settings.newPerDay
+      items.push({ label: `New words · ${unitForToday.unit.title}`, detail: `${learned}/${settings.newPerDay} today`, href: done ? undefined : '#/next', done })
+    }
+  } else if (path.lastGrammarDay === today() || (day?.newCards ?? 0) > 0) {
+    items.push({ label: 'Lesson', detail: 'Done for today', done: true })
+  }
+  if (cur && isLearned(cur)) {
+    const at = checkOpensAt(cur)
+    const open = at <= Date.now()
+    items.push({ label: `Unit test · ${cur.unit.title}`, detail: open ? `${PASS * 100}% to pass` : `Opens ${new Date(at).toLocaleString([], { weekday: 'short', hour: '2-digit', minute: '2-digit' })}`, href: open ? `#/check/unit/${cur.unit.id}` : undefined, done: false })
+  }
+  if (ov.examDue) items.push({ label: `Level exam · ${ov.examDue.level.title}`, href: `#/check/level/${ov.examDue.level.n}`, done: false })
+  const text = readingData.texts.find((x) => !reads[x.id] && isTextUnlocked(x.after, ov))
+  if (text) items.push({ label: `Read · ${text.title}`, detail: '~5 min', href: `#/read/${text.id}`, done: false, bonus: true })
+  const spoke = kv[0]?.value === today()
+  const learnedWords = await db.cards.filter((c) => !!c.srs && c.dir === 'recog' && !c.noteId.startsWith('h')).count()
+  if (learnedWords >= 5) items.push({ label: 'Speak · 5 sentences', detail: '~4 min', href: spoke ? undefined : '#/speak', done: spoke, bonus: true })
+  const wrote = kv[1]?.value === today()
+  const writes = (kv[2]?.value as Record<string, number>) ?? {}
+  const w = ov.levels.flatMap((l) => l.units).find((u) => (u.status === 'passed' || isLearned(u)) && !writes[u.unit.id])
+  if (w || wrote) items.push({ label: w && !wrote ? `Notebook · ${w.unit.title}` : 'Notebook', detail: '~10 min, by hand', href: w && !wrote ? `#/write/${w.unit.id}` : undefined, done: wrote, bonus: true })
+  return items
+}
+
 export async function getReads(): Promise<Record<string, { at: number; score: number }>> {
   return ((await db.kv.get('reads'))?.value as Record<string, { at: number; score: number }>) ?? {}
 }
