@@ -51,7 +51,7 @@ async def main():
     results = await asyncio.gather(*jobs)
     # keep only voices that really exist on disk
     for t, f in files.items():
-        f["v"] = [i for i in f["v"] if (OUT / VOICES[i][0] / f"{f['h']}.mp3").exists()]
+        f["v"] = [i for i in f["v"] if (OUT / VOICES[i][0] / f"{f['h']}.mp3").exists() and (OUT / VOICES[i][0] / f"{f['h']}.mp3").stat().st_size > 1000]
     manifest = {"voices": [v for v, _ in VOICES], "files": {t: f for t, f in files.items() if f["v"]}}
     (OUT / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False), "utf-8")
     print(f"done: {sum(results)}/{len(results)} files, {len(manifest['files'])} texts")
