@@ -865,3 +865,15 @@ PC방|PC café|친구들이 PC방에서 게임해요.|My friends play games at t
 김|seaweed / steam|김밥에는 김이 있어요.|Gimbap has seaweed.|Also steam: 김이 나요.|
 평화|peace|세계 평화를 원해요.|I want world peace.||☮️
 소녀|girl|그 소녀는 열 살이에요.|That girl is ten.|소년 = boy.|👧
+
+# 4 | Intermediate and beyond · Everyday decisions
+# @grammar adds a full grammar unit from grammar.json at this point in the path.
+@grammar i01
+@grammar i02
+@grammar i03
+@grammar i04
+@grammar i05
+@grammar i06
+@grammar i07
+@grammar i08
+@grammar i09
