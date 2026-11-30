@@ -1,4 +1,5 @@
-﻿import { db, today, addDayStats } from './db'
+﻿import { markPractice } from './journey'
+import { db, today, addDayStats } from './db'
 import { notesOf, pathOverview, isLearned, type LevelInfo, type UnitInfo } from './progress'
 import { grade } from './srs'
 import { pendingSince, planSession, practiceKey, reviewMisses, type Practice, type Prompt } from './writingWorkshop'
@@ -59,6 +60,7 @@ export async function saveWritingStep(unitId: string, item: Prompt, again: boole
     practice[item.noteId] = { at, again, format: item.format }
     await db.kv.put({ key: practiceKey, value: practice })
     if (last) {
+      await markPractice('writing')
       const writes = await getWrites()
       writes[unitId] = Math.max(writes[unitId] ?? 0, at)
       await db.kv.put({ key: 'writes', value: writes })

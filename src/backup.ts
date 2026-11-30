@@ -1,4 +1,5 @@
 import { db, type Card, type DayLog, type KV, type ReviewLog } from './db'
+import { validSkillKey } from './skillGoals'
 import { checkKey, isCheckIn } from './year'
 import { mergePractice, practiceKey, type Practice } from './writingWorkshop'
 import { hangulGuides } from './hangulGuides'
@@ -86,6 +87,10 @@ export async function importBackup(file: File): Promise<{ cards: number; reviews
     const kv = new Map((data.kv as KV[]).map((k) => [k.key, k.value]))
     const get = async <T,>(k: string) => (await db.kv.get(k))?.value as T | undefined
     for (const [key, value] of kv) {
+      if (validSkillKey(key) && value === 1) {
+        await db.kv.put({ key, value })
+        continue
+      }
       if (guideReadKeys.has(key) && isTimestamp(value)) {
         const local = await get(key)
         if (!isTimestamp(local) || value > local) await db.kv.put({ key, value })

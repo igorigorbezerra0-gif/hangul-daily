@@ -13,6 +13,7 @@ import { Check } from './pages/Check'
 import { YearPlan } from './pages/YearPlan'
 import { Path } from './pages/Path'
 import { Grammar } from './pages/Grammar'
+import { SkillChallenge } from './pages/SkillChallenge'
 import { RuleLibrary } from './pages/RuleLibrary'
 import { Reader, ReaderList } from './pages/Reader'
 import { Speak } from './pages/Speak'
@@ -80,9 +81,10 @@ export function App() {
   if (!ready) return <div className="page">Loading…</div>
 
   const [seg0, seg1, seg2] = route.replace(/^#\//, '').split('/')
-  const navRoute = ({ rules: '#/path', year: '#/path', learn: '#/path', check: '#/path', grammar: '#/path', read: '#/read', drills: '#/hangul', keyboard: '#/hangul', hangul: '#/hangul' } as Record<string, string>)[seg0] ?? route
+  const navRoute = ({ skill: '#/', rules: '#/path', year: '#/path', learn: '#/path', check: '#/path', grammar: '#/path', read: '#/read', drills: '#/hangul', keyboard: '#/hangul', hangul: '#/hangul' } as Record<string, string>)[seg0] ?? route
   let page
   if (seg0 === 'learn') page = <Learn unitId={seg1} go={go} />
+  else if (seg0 === 'skill') page = <SkillChallenge id={seg1} />
   else if (seg0 === 'check') page = <Check mode={seg1 as 'pre' | 'unit' | 'level'} target={seg2} go={go} />
   else if (seg0 === 'next') page = <Next />
   else if (seg0 === 'grammar') page = seg1 ? <Grammar id={seg1} go={go} /> : <RuleLibrary />

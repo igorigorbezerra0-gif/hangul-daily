@@ -1,3 +1,4 @@
+import { markPractice } from './journey'
 import { shuffle } from './shuffle'
 import { db, getSettings, today, type Card, type Note } from './db'
 import { LEVELS, UNITS, UNIT_BY_ID, type Level, type Unit } from './content'
@@ -255,10 +256,13 @@ export async function todayPlan(): Promise<PlanItem[]> {
 export async function getReads(): Promise<Record<string, { at: number; score: number }>> {
   return ((await db.kv.get('reads'))?.value as Record<string, { at: number; score: number }>) ?? {}
 }
-export async function saveRead(id: string, score: number) {
-  const r = await getReads()
-  r[id] = { at: Date.now(), score }
-  await db.kv.put({ key: 'reads', value: r })
+export async function saveRead(id: string, score: number, skill: 'reading' | 'listening' | null = 'reading') {
+  await db.transaction('rw', db.kv, async () => {
+    const r = await getReads()
+    r[id] = { at: Date.now(), score }
+    await db.kv.put({ key: 'reads', value: r })
+    if (skill) await markPractice(skill)
+  })
 }
 export function isTextUnlocked(afterUnit: string, ov: { levels: LevelInfo[] }) {
   const u = ov.levels.flatMap((l) => l.units).find((x) => x.unit.id === afterUnit)
