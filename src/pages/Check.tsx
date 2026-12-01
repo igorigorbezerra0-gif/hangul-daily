@@ -27,7 +27,9 @@ export function Check({ mode, target, go }: { mode: Mode; target: string; go: (r
       if (!level) return
       const pool = await notesOf(level.units.map((u) => u.id))
       const items = mode === 'level' ? pool : await notesOf([target])
-      setQs(makeQuestions(items, pool, mode === 'level' ? 25 : 20))
+      const questions = makeQuestions(items, pool, mode === 'level' ? 25 : 20)
+      setQs(questions.map(q => mode !== 'pre' && q.type === 'prod'
+        ? { ...q, typed: true, options: [] } : q))
     })()
   }, [mode, target]) // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -95,7 +97,7 @@ export function Check({ mode, target, go }: { mode: Mode; target: string; go: (r
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (!q || result) return
+      if (!q || result || q.typed || (e.target as HTMLElement).tagName === 'INPUT') return
       const n = Number(e.key)
       if (n >= 1 && n <= q.options.length + 1) choose([...q.options, IDK][n - 1])
       if (e.key === 'r' && q.play) speak(q.play)
@@ -146,6 +148,7 @@ export function Check({ mode, target, go }: { mode: Mode; target: string; go: (r
         <div className="progress-bar" style={{ width: `${(qi / qs.length) * 100}%` }} />
       </div>
       {q && <QuestionView q={q} chosen={chosen} onChoose={choose} idk={IDK} />}
+      {q?.typed && <button className="btn ghost" disabled={!!chosen} onClick={() => choose(IDK)}>{IDK}</button>}
       <p className="muted small center">
         {mode === 'pre' ? `Don't guess: "I don't know" means you'll learn it properly.` : `Pass mark: ${PASS * 100}%. Results at the end.`}
       </p>
