@@ -14,6 +14,7 @@ import { YearPlan } from './pages/YearPlan'
 import { Path } from './pages/Path'
 import { Grammar } from './pages/Grammar'
 import { SkillChallenge } from './pages/SkillChallenge'
+import { SentencePractice } from './pages/SentencePractice'
 import { RuleLibrary } from './pages/RuleLibrary'
 import { Reader, ReaderList } from './pages/Reader'
 import { Speak } from './pages/Speak'
@@ -92,6 +93,7 @@ export function App() {
   else if (seg0 === 'write') page = seg1 ? <Notebook unitId={seg1} go={go} /> : <NotebookList go={go} />
   else if (seg0 === 'read') page = seg1 ? <Reader id={seg1} go={go} /> : <ReaderList go={go} />
   else switch (route) {
+    case '#/sentences': page = <SentencePractice />; break
     case '#/rules': page = <RuleLibrary />; break
     case '#/year': page = <YearPlan />; break
     case '#/path': page = <Path go={go} />; break

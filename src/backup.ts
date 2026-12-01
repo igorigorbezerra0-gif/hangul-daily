@@ -1,5 +1,6 @@
 import { db, type Card, type DayLog, type KV, type ReviewLog } from './db'
 import { validSkillKey } from './skillGoals'
+import { isSentenceMark } from './sentencePractice'
 import { checkKey, isCheckIn } from './year'
 import { mergePractice, practiceKey, type Practice } from './writingWorkshop'
 import { hangulGuides } from './hangulGuides'
@@ -87,6 +88,12 @@ export async function importBackup(file: File): Promise<{ cards: number; reviews
     const kv = new Map((data.kv as KV[]).map((k) => [k.key, k.value]))
     const get = async <T,>(k: string) => (await db.kv.get(k))?.value as T | undefined
     for (const [key, value] of kv) {
+      if (isSentenceMark(key, value)) {
+        const local = await get<number>(key)
+        // Preserve evidence that support was needed if two devices disagree on the first try.
+        await db.kv.put({ key, value: local === 0 ? 0 : value })
+        continue
+      }
       if (validSkillKey(key) && value === 1) {
         await db.kv.put({ key, value })
         continue
@@ -112,9 +119,11 @@ export async function importBackup(file: File): Promise<{ cards: number; reviews
       }
       await db.kv.put({ key: 'writes', value: writes })
     }
-    const writeDay = kv.get('writeDay')
-    if (typeof writeDay === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(writeDay) && writeDay > ((await get<string>('writeDay')) ?? '')) {
-      await db.kv.put({ key: 'writeDay', value: writeDay })
+    for (const key of ['writeDay', 'speakDay']) {
+      const day = kv.get(key)
+      if (typeof day === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(day) && day > ((await get<string>(key)) ?? '')) {
+        await db.kv.put({ key, value: day })
+      }
     }
     const placements = [...((await get<PlacementResult[]>('placements')) ?? []), ...((kv.get('placements') as PlacementResult[]) ?? [])]
     const uniq = [...new Map(placements.map((p) => [p.at, p])).values()].sort((a, b) => a.at - b.at)
