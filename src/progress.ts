@@ -1,4 +1,5 @@
-import { markPractice } from './journey'
+import { loadSentences, markPractice } from './journey'
+import { roundSize } from './sentencePractice'
 import { shuffle } from './shuffle'
 import { db, getSettings, today, type Card, type Note } from './db'
 import { LEVELS, UNITS, UNIT_BY_ID, type Level, type Unit } from './content'
@@ -118,6 +119,7 @@ export type Step =
   | { kind: 'grammar'; unit: UnitInfo }
   | { kind: 'read'; textId: string; title: string }
   | { kind: 'speak' }
+  | { kind: 'sentences' }
   | { kind: 'write'; unitId: string; title: string }
   | { kind: 'check'; unit: UnitInfo }
   | { kind: 'wait'; unit?: UnitInfo; level?: LevelInfo; at: number; reason: string }
@@ -184,6 +186,11 @@ export async function nextStep(opts: { extra?: boolean } = {}): Promise<Step> {
     return { kind: 'wait', unit: cur, at, reason: `Test of "${cur.unit.title}"` }
   }
   const s = core()
+  // Keep due tests and reviews first. A learner with diagnosed gaps can use the forms before adding more words.
+  if (s.kind !== 'check' && placements.at(-1)?.weakGrammar?.length && !session.returnMode) {
+    const practice = await loadSentences()
+    if (practice.tasks.some(practice.needsFromPlacement) && practice.todayCount < roundSize) return { kind: 'sentences' }
+  }
   if (s.kind === 'done' || s.kind === 'wait') {
     // nothing new to learn right now: read an unlocked text instead
     const reads = await getReads()
@@ -244,6 +251,12 @@ export async function todayPlan(): Promise<PlanItem[]> {
   if (ov.examDue) items.push({ label: `Level exam · ${ov.examDue.level.title}`, href: `#/check/level/${ov.examDue.level.n}`, done: false })
   const text = readingData.texts.find((x) => !reads[x.id] && isTextUnlocked(x.after, ov))
   if (text) items.push({ label: `Read · ${text.title}`, detail: '~5 min', href: `#/read/${text.id}`, done: false, bonus: true })
+  const sentences = await loadSentences()
+  if (sentences.tasks.length || sentences.todayCount) items.push({
+    label: 'Write sentences from memory', detail: sentences.todayCount >= roundSize
+      ? 'Daily round complete · continue for extra practice' : `${sentences.todayCount}/${roundSize} situations today`,
+    href: sentences.tasks.length ? '#/sentences' : '#/skill/writing', done: sentences.todayCount >= roundSize || !sentences.tasks.length,
+  })
   const spoke = speakDay?.value === today()
   const learnedWords = await db.cards.filter((c) => !!c.srs && c.dir === 'recog' && !c.noteId.startsWith('h')).count()
   if (learnedWords >= 5) items.push({ label: 'Speak · 5 sentences', detail: '~4 min', href: spoke ? undefined : '#/speak', done: spoke, bonus: true })
@@ -278,6 +291,7 @@ export function stepRoute(s: Step): string {
     case 'learn': return `#/learn/${s.unit.unit.id}`
     case 'grammar': return `#/grammar/${s.unit.unit.id}`
     case 'read': return `#/read/${s.textId}`
+    case 'sentences': return '#/sentences'
     case 'speak': return '#/speak'
     case 'write': return `#/write/${s.unitId}`
     case 'check': return `#/check/unit/${s.unit.unit.id}`
@@ -288,7 +302,8 @@ export function stepRoute(s: Step): string {
 
 export function stepLabel(s: Step): { title: string; sub: string } {
   switch (s.kind) {
-    case 'placement': return { title: 'Take the placement test', sub: '~10 min · finds your level so you skip what you know' }
+    case 'sentences': return { title: 'Write sentences from memory', sub: 'Use a grammar point from your placement test in a new situation. You can ask for a word hint.' }
+    case 'placement': return { title: 'Take the placement test', sub: '~10 min · samples your starting skills' }
     case 'review': return { title: `Review · ${s.count} cards`, sub: s.returnMode ? 'Welcome back! A light session, easiest first.' : 'Reviews first: they protect what you already learned.' }
     case 'precheck': return { title: `Unit ${s.unit.unit.title}: quick check`, sub: 'Already know some of these? Words you get right are skipped. 2–3 min.' }
     case 'learn': return { title: `Learn ${s.count} new · ${s.unit.unit.title}`, sub: `${s.unit.introduced}/${s.unit.total} learned in this unit` }
@@ -337,7 +352,7 @@ export function clozeOf(n: Note): string | null {
   return n.ex.ko.slice(0, i) + '_____' + n.ex.ko.slice(end)
 }
 
-export function makeQuestions(items: Note[], pool: Note[], max = 20): Question[] {
+export function makeQuestions(items: Note[], pool: Note[], max = 20, wordRound?: 'recognize' | 'write'): Question[] {
   const picked = shuffle(items).slice(0, max)
   const types: QType[] = ['recog', 'listen', 'prod', 'cloze']
   return picked.map((n, i) => {
@@ -350,13 +365,14 @@ export function makeQuestions(items: Note[], pool: Note[], max = 20): Question[]
       return { note: n, type: t, prompt: '', play: n.ex?.ko, options: shuffle([n.ko, ...distract((x) => x.ko, n.ko)]), answer: n.ko }
     }
     if (n.kind === 'grammar') {
-      return { note: n, type: 'cloze', prompt: n.ko, play: n.ex?.ko, options: shuffle([n.rom!, ...(n.opts ?? [])]), answer: n.rom! }
+      return { note: n, type: 'cloze', prompt: n.ko, options: shuffle([n.rom!, ...(n.opts ?? [])]), answer: n.rom! }
     }
     if (n.kind === 'reading') {
       // not "pick the spelling" (all options look alike): understand WHY it sounds that way
       return { note: n, type: 'recog', prompt: `${n.ko} → ${n.rom}`, play: n.ko, options: shuffle([n.info!, ...distract((x) => x.info ?? '', n.info!)]), answer: n.info! }
     }
-    let t = types[i % types.length]
+    if (wordRound === 'write') return { note: n, type: 'prod', typed: true, prompt: n.en, options: [], answer: n.ko }
+    let t = wordRound === 'recognize' ? 'recog' : types[i % types.length]
     const cloze = clozeOf(n)
     if (t === 'cloze' && !cloze) t = 'prod'
     switch (t) {
@@ -367,7 +383,7 @@ export function makeQuestions(items: Note[], pool: Note[], max = 20): Question[]
       case 'prod':
         return { note: n, type: t, prompt: n.en, options: shuffle([n.ko, ...distract((x) => x.ko, n.ko)]), answer: n.ko }
       default:
-        return { note: n, type: 'cloze', prompt: cloze!, play: n.ex!.ko, options: shuffle([n.ko, ...distract((x) => x.ko, n.ko)]), answer: n.ko }
+        return { note: n, type: 'cloze', prompt: cloze!, options: shuffle([n.ko, ...distract((x) => x.ko, n.ko)]), answer: n.ko }
     }
   })
 }

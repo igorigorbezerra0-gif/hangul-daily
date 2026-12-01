@@ -75,7 +75,8 @@ function promptFor(n: Note, format: Format): Prompt {
       return { ...base, title: 'Syllable dictation', cue: 'Write the syllable you hear.', audio: n.ex.ko,
         context: hint && `Use the vowel made from ${hint}.`, model: n.ex.ko, check: `Find ${n.ko} in the block. Check the position of the vowel.` }
     }
-    return { ...base, format: 'recall', title: 'Recall a letter', cue: `Write the ${vowel ? 'vowel' : 'consonant'} for “${n.en}”.`,
+    return { ...base, format: 'recall', title: vowel ? 'Find the vowel' : 'Find the initial consonant',
+      cue: n.ex ? `Look at ${n.ex.ko}. Write only its ${vowel ? 'vowel' : 'first consonant'} as a single Hangul letter.` : `Write the letter for “${n.en}”.`,
       context: hint && `Build it from ${hint}.`, model: n.ko, meaning: n.ex && `As in ${n.ex.ko}`, check: 'Compare the direction and number of strokes.' }
   }
   if (n.kind === 'reading') {
@@ -104,7 +105,7 @@ function promptFor(n: Note, format: Format): Prompt {
   if (format === 'translate') return { ...base, title: 'From English to Korean', cue: n.ex?.en || n.en,
     context: grammar ? `Use the lesson pattern · ${n.info}` : 'Write the meaning in Korean.', model, check: 'Compare who does what, the time, and the ending. Other phrasings can express the same meaning.' }
   return { ...base, title: 'Write your own example', cue: `Use ${focus} in an example of your own.`,
-    context: 'Choose a person, place or detail from your life.', model, meaning: n.ex?.en || n.en, personal: true,
+    context: grammar ? 'Write one complete sentence. Choose who or what it is about, then use the pattern to say something about them.' : 'Write one complete sentence. Put this word into a message you could send to a friend.', model, meaning: n.ex?.en || n.en, personal: true,
     check: `Find the form of ${focus} in your writing. Check how it fits with the words around it. Read the result aloud for meaning.` }
 }
 

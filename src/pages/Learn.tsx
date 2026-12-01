@@ -1,4 +1,3 @@
-import { shuffle } from '../shuffle'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { db, getSettings, today, type Card, type Note } from '../db'
 import { grade, type Grade } from '../srs'
@@ -67,8 +66,7 @@ export function Learn({ unitId, go }: { unitId: string; go: (r: string) => void 
     const notes = items.map((x) => x.note)
     // two questions per word: meaning, then production (letters: sound + listening)
     // round 2: production questions are typed (real writing in Korean, not just choosing)
-    const round2 = makeQuestions(notes, pool, 99).map((q) => (q.type === 'prod' ? { ...q, typed: true } : q))
-    const mix = shuffle([...makeQuestions(notes, pool, 99), ...round2])
+    const mix = [...makeQuestions(notes, pool, 99, 'recognize'), ...makeQuestions(notes, pool, 99, 'write')]
     setQs(mix)
     setQi(0)
     setPhase('quiz')
@@ -195,7 +193,7 @@ export function Learn({ unitId, go }: { unitId: string; go: (r: string) => void 
 
 /** Same answer when spacing / punctuation differ; any variant of "아빠 / 아버지" counts. */
 export function sameKorean(typed: string, answer: string) {
-  const norm = (x: string) => x.replace(/[^가-힣a-zA-Z0-9]/g, '')
+  const norm = (x: string) => x.normalize('NFC').replace(/[\s\p{P}]/gu, '')
   const t = norm(typed)
   return !!t && [answer, ...answer.split(' / ')].some((v) => norm(v) === t)
 }
@@ -260,7 +258,7 @@ export function QuestionView({ q, chosen, onChoose, feedback, idk }: { q: Questi
         <div className="big-ko">{q.prompt}</div>
       )}
       {q.typed ? (
-        <TypedAnswer q={q} chosen={chosen} onChoose={onChoose} />
+        <TypedAnswer key={q.note.id + q.type} q={q} chosen={chosen} onChoose={onChoose} />
       ) : (
       <div className={`options ${opts.some((o) => o.length > 22) ? 'one-col' : ''}`}>
         {opts.map((o, k) => (

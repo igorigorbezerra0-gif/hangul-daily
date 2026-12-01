@@ -1,4 +1,24 @@
-import { db, today } from './db'
+import { addDayStats, db, today } from './db'
+import { getPlacements } from './placement'
+import { planSentences, sentenceKey, sentencePrefix } from './sentencePractice'
+
+export async function loadSentences() {
+  const [rows, placements] = await Promise.all([db.kv.where('key').startsWith(sentencePrefix).toArray(), getPlacements()])
+  return planSentences(rows, today(), placements.at(-1)?.weakGrammar)
+}
+
+export function saveSentence(id: string, independent: boolean) {
+  return db.transaction('rw', [db.kv, db.days], async () => {
+    const key = sentenceKey(id, today())
+    const previous = await db.kv.get(key)
+    if (previous) return previous.value
+    const value = independent ? 1 : 0
+    await db.kv.put({ key, value })
+    await markPractice('writing')
+    await addDayStats({ completed: true })
+    return value
+  })
+}
 import { dayKey, passKey, validSkillKey, type Skill } from './skillGoals'
 import { checkKey, checkPrefix, isCheckIn, type CheckIn } from './year'
 
